@@ -32,7 +32,7 @@ You have **unrestricted tools** — work from the repository, but you may also r
 
 ## Step 1 — Evidence
 
-Read the newest of: weekly/daily increments and any prior-week revisions in the numerical time series under `data/processed/`; and your own prior `reasoning/<date>_future-underreporting-full.md` (a prior, not to copy). These carry the reporting-dynamics signal — backlog dumps, right-truncation of the latest point, report-date-vs-onset-date gaps, testing scale-up. Use `Glob`/`Grep` to find the latest of each.
+Read the newest of: weekly/daily increments and any prior-week revisions in the numerical time series under `data/processed/`; and your own prior `reasoning/<date>_future-underreporting-full.md` (a prior, not to copy). These carry the reporting-dynamics signal — backlog dumps, right-truncation of the latest point, report-date-vs-onset-date gaps, testing scale-up. Use `Glob`/`Grep` for the latest of each.
 
 ## Step 2 — Frame
 

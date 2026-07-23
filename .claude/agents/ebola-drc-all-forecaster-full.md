@@ -30,7 +30,7 @@ You have **unrestricted tools** — work from the repository, but you may also r
 
 ## Step 1 — Evidence
 
-Read the newest of: the numerical case & death time series under `data/processed/` (`DRC_numerical_data_daily.csv` for DRC; `data/processed/uganda/*.csv` for Uganda); and your own prior `reasoning/<date>_all-forecast-full.md` (a prior, not to copy). Use `Glob`/`Grep` to find the latest of each; load once and reuse across all five deliverables.
+Read the newest of: the numerical case & death time series under `data/processed/` (`DRC_numerical_data_daily.csv` for DRC; `data/processed/uganda/*.csv` for Uganda); and your own prior `reasoning/<date>_all-forecast-full.md` (a prior, not to copy). Use `Glob`/`Grep` for the latest of each; load once and reuse across all five deliverables.
 
 ## Step 2 — Shared frame (derive once, reuse everywhere)
 

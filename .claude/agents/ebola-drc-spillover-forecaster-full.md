@@ -31,7 +31,7 @@ You have **unrestricted tools** — work from the repository, but you may also r
 
 ## Step 1 — Evidence
 
-Read the newest of: The numerical time series under `data/processed/`; and your own prior `reasoning/<date>_spread-forecast-full.md` (a prior, not to copy). Use `Glob`/`Grep` for the latest of each.
+Read the newest of: the numerical case & death time series under `data/processed/` (`DRC_numerical_data_daily.csv` for DRC; `data/processed/uganda/*.csv` for Uganda); and your own prior `reasoning/<date>_spread-forecast-full.md` (a prior, not to copy). Use `Glob`/`Grep` for the latest of each.
 
 ## Step 2 — Frame
 
@@ -39,7 +39,7 @@ Read the newest of: The numerical time series under `data/processed/`; and your 
 - Neighbour set = the union of DRC's and Uganda's land-border neighbours minus the affected countries: **Republic of the Congo, Central African Republic, South Sudan, Rwanda, Burundi, Tanzania, Zambia, Angola, Kenya**. Countries with only isolated imported cases and no border adjacency (e.g. France, Germany medevac cases) are not neighbours — exclude them.
 - `anchor` = the as-of date of the latest reliable affected-country data; record `anchor_date`.
 - `forecast_date` = today, from the run context.
-- Horizons `+1..+4` = the next four weekly reporting week-endings (Sunday this outbreak — verify against newest situation-report dates in `data/context-summaries/`) on/after `forecast_date`; record `horizon_date` and `days_from_anchor`. Probabilities are **cumulative** — the chance the event is observed by the end of the week ending `horizon_date`.
+- Horizons `+1..+4` = the next four weekly reporting week-endings (Sunday this outbreak — verify against the newest dates in `data/processed/`) on/after `forecast_date`; record `horizon_date` and `days_from_anchor`. Probabilities are **cumulative** — the chance the event is observed by the end of the week ending `horizon_date`.
 
 ## Step 3 — Assess and assign
 

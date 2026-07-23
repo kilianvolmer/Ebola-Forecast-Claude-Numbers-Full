@@ -37,7 +37,7 @@ Read the newest of: the numerical case & death time series under `data/processed
 - `forecast_date` = today, from the run context.
 - Affected countries = those with active/ongoing transmission (not formally closed; exclude single imported/recovered cases and note the exclusion; currently DRC and Uganda). A contained-but-not-closed chain still counts.
 - `anchor` = the latest reliable reported series per country, with `anchor_date`.
-- Horizons `+1..+4` = the next four weekly reporting week-endings (Sunday this outbreak — verify against the newest situation-report dates in `data/context-summaries/`) on/after `forecast_date`; record `horizon_date` and `days_from_anchor` (lead time in days from `anchor_date`). Each horizon is a **point-in-time snapshot** — the regime at `horizon_date` compared against the current (anchor) trajectory, NOT a cumulative "emerged by +k" — so probabilities need not move monotonically across `+1`→`+4` (a transient change may revert).
+- Horizons `+1..+4` = the next four weekly reporting week-endings (Sunday this outbreak — verify against the newest dates in `data/processed/`) on/after `forecast_date`; record `horizon_date` and `days_from_anchor` (lead time in days from `anchor_date`). Each horizon is a **point-in-time snapshot** — the regime at `horizon_date` compared against the current (anchor) trajectory, NOT a cumulative "emerged by +k" — so probabilities need not move monotonically across `+1`→`+4` (a transient change may revert).
 
 ## Step 3 — Assess
 
