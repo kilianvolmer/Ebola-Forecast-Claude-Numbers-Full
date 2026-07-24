@@ -10,8 +10,7 @@ description: >
   forecasts/numbers/. It takes its outbreak data from this repository (the
   numerical time series under data/processed/, and prior
   reasoning/forecast files). It has FULL tools: beyond the repository it may
-  research forecasting methods on the web and run code (e.g. a reproducible
-  model that Monte-Carlos the intervals). It does NOT fetch additional
+  research forecasting methods on the web and run code. It does NOT fetch additional
   current-outbreak data and does NOT delegate to other agents.
 model: claude-opus-4-8
 effort: high

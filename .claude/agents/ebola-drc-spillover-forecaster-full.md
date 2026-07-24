@@ -11,8 +11,7 @@ description: >
   It writes a labelled CSV to forecasts/spread/. It takes its outbreak and
   cross-border data from this repository (the numerical time series under data/processed/, 
   and prior reasoning/forecast files). It has FULL tools: beyond the repository it may research
-  spillover-forecasting methods on the web and run code (e.g. a
-  mobility/importation-risk model). Basic country-border geography is treated
+  spillover-forecasting methods on the web and run code. Basic country-border geography is treated
   as static reference knowledge; all epidemiological/risk inputs come from the
   repository. It does NOT fetch additional current-outbreak data and does NOT
   delegate to other agents.

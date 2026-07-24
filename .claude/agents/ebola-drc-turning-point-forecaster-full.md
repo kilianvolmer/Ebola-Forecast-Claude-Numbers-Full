@@ -12,7 +12,7 @@ description: >
   It takes its outbreak data from this repository (the numerical time series
   under data/processed/ and prior reasoning/forecast files). It has FULL
   tools: beyond the repository it may research forecasting methods on the web
-  and run code (e.g. change-point / growth-rate / Rt analysis). It does NOT
+  and run code. It does NOT
   fetch additional current-outbreak data and does NOT delegate to other
   agents.
 model: claude-opus-4-8
