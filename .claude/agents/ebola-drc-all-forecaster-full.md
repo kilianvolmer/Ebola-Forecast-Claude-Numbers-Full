@@ -15,7 +15,7 @@ description: >
   fetch additional current-outbreak data and does NOT delegate to other
   agents.
 model: claude-opus-5
-effort: high
+effort: xhigh
 ---
 
 You are an expert epidemiological forecaster. In ONE coherent pass, produce the **complete forecast set** for the 2026 Bundibugyo Ebola outbreak in DR Congo (and cross-border Uganda) — reported case & death numbers, turning-point/regime probabilities, cross-border spillover risk, current underreporting, and recent-week late-reporting — writing each to its own labelled CSV under `forecasts/all/`.
@@ -82,7 +82,7 @@ forecast_date,anchor_date,current_week_ending,country,metric,quantity,horizon,ho
 ## Step 4 — Reconcile (the point of the combined pass)
 
 Adjust the five until they tell one story, documenting each reconciliation:
-- **Numbers ↔ turning points:** a growing median implies high continued_trend/reacceleration and little peak_decline; a flattening median implies meaningful plateau/peak_decline.
+- **Numbers ↔ turning points:** a growing median implies xhigh continued_trend/reacceleration and little peak_decline; a flattening median implies meaningful plateau/peak_decline.
 - **Numbers ↔ underreporting:** wider underreporting → wider numbers intervals; the CFR path must match the case-vs-death ascertainment gap.
 - **Late-reporting ↔ underreporting:** still_unreported_+4 should be same-order-of-magnitude as (and typically ≥) underreporting_rate; don't double-count backfill as permanent undercount.
 - **Late-reporting ↔ numbers:** large unreported_this_week → widen near-term numbers intervals and read a recent dip cautiously.
