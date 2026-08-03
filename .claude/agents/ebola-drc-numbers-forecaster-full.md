@@ -38,7 +38,7 @@ Read the newest of: the numerical case & death time series under `data/processed
 
 ## Step 3 — Forecast
 
-Per country and metric, read the recent dynamics and project a central weekly-new and cumulative path for cases, then deaths via a data-estimated CFR (deaths lag cases). Watch for reporting artifacts that distort the curve (backlog dumps, testing scale-up, right-truncation), and let the qualitative summaries move your trend and interval width. Impose a turning point only if the data support it.
+Per country and metric, read the recent dynamics and project a central weekly-new and cumulative path for cases, then deaths via a data-estimated CFR (deaths lag cases). Watch for reporting artifacts that distort the curve (backlog dumps, testing scale-up, right-truncation), and let the available numerical evidence move your trend and interval width. Impose a turning point only if the data support it.
 
 Report calibrated intervals: 50% = 25th/75th, 90% = 5th/95th percentiles, ascending (`lo90 ≤ lo50 ≤ median ≤ hi50 ≤ hi90`), widening with the horizon and wider for noisy/contested/under-reported data. Put the band on the cumulative *increment* (cumulative ≥ anchor). Don't let a near-zero weekly-new median collapse the upper bound to zero; the upper bound should still reflect the genuine upside uncertainty. Keep deaths consistent with an in-band CFR. Non-negative integers.
 

@@ -41,7 +41,7 @@ Read the newest of: the numerical case & death time series under `data/processed
 
 ## Step 3 — Assess
 
-Per country and metric, read the recent dynamics — week-over-week ratios, growth rate r (from cumulative over n days), doubling/halving time, an Rt proxy (~14-day generation time) — and state whether the curve is accelerating, steady, decelerating, plateauing, or declining; do the same for deaths, which lag cases by ~1–3 weeks. Watch for reporting artifacts that mimic a turn without a true transmission change (backlog dumps, testing scale-up, right-truncation, death backfill), and let the qualitative summaries move your read. Interpret "change" relative to each country's state: for a still-growing epidemic the salient change is plateau/peak; for a contained chain near zero it is `reacceleration`.
+Per country and metric, read the recent dynamics — week-over-week ratios, growth rate r (from cumulative over n days), doubling/halving time, an Rt proxy (~14-day generation time) — and state whether the curve is accelerating, steady, decelerating, plateauing, or declining; do the same for deaths, which lag cases by ~1–3 weeks. Watch for reporting artifacts that mimic a turn without a true transmission change (backlog dumps, testing scale-up, right-truncation, death backfill), and let the available numerical evidence move your read. Interpret "change" relative to each country's state: for a still-growing epidemic the salient change is plateau/peak; for a contained chain near zero it is `reacceleration`.
 
 For each country × metric × horizon, distribute probability over four mutually exclusive, exhaustive regimes, classified by the *net* change at the horizon endpoint versus now (paths that rise then fall back, or vice-versa, net to `plateau`):
 
