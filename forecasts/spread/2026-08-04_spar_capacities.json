@@ -1,0 +1,211 @@
+{
+ "Angola": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-angola-submitted2024",
+  "caps": {
+   "1": 40,
+   "2": 93,
+   "3": 60,
+   "4": 56,
+   "5": 80,
+   "6": 60,
+   "7": 47,
+   "8": 47,
+   "9": 27,
+   "10": 67,
+   "11": 47,
+   "12": 40,
+   "13": 40
+  }
+ },
+ "Burundi": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-burundi-submitted2024",
+  "caps": {
+   "1": 40,
+   "2": 33,
+   "3": 40,
+   "4": 40,
+   "5": 80,
+   "6": 30,
+   "7": 40,
+   "8": 47,
+   "9": 40,
+   "10": 33,
+   "11": 20,
+   "12": 20,
+   "13": 20
+  }
+ },
+ "Central African Republic": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-central-african-republic-submitted2024",
+  "caps": {
+   "1": 20,
+   "2": 47,
+   "3": 40,
+   "4": 36,
+   "5": 60,
+   "6": 20,
+   "7": 47,
+   "8": 60,
+   "9": 20,
+   "10": 33,
+   "11": 20,
+   "12": 40,
+   "13": 20
+  }
+ },
+ "Republic of the Congo": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-congo-submitted2024",
+  "caps": {
+   "1": 30,
+   "2": 47,
+   "3": 30,
+   "4": 32,
+   "5": 80,
+   "6": 30,
+   "7": 33,
+   "8": 40,
+   "9": 33,
+   "10": 20,
+   "11": 33,
+   "12": 40,
+   "13": 20
+  }
+ },
+ "DRC": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-democratic-republic-congo-submitted2024",
+  "caps": {
+   "1": 40,
+   "2": 33,
+   "3": 50,
+   "4": 52,
+   "5": 60,
+   "6": 40,
+   "7": 47,
+   "8": 27,
+   "9": 33,
+   "10": 40,
+   "11": 40,
+   "12": 20,
+   "13": 20
+  }
+ },
+ "Kenya": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-kenya-submitted2024",
+  "caps": {
+   "1": 20,
+   "2": 67,
+   "3": 50,
+   "4": 64,
+   "5": 80,
+   "6": 40,
+   "7": 67,
+   "8": 67,
+   "9": 40,
+   "10": 67,
+   "11": 60,
+   "12": 80,
+   "13": 40
+  }
+ },
+ "Rwanda": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-rwanda-submitted2024",
+  "caps": {
+   "1": 20,
+   "2": 73,
+   "3": 60,
+   "4": 72,
+   "5": 80,
+   "6": 30,
+   "7": 73,
+   "8": 53,
+   "9": 40,
+   "10": 80,
+   "11": 67,
+   "12": 60,
+   "13": 40
+  }
+ },
+ "South Sudan": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-south-sudan-submitted2024",
+  "caps": {
+   "1": 30,
+   "2": 33,
+   "3": 20,
+   "4": 44,
+   "5": 80,
+   "6": 40,
+   "7": 60,
+   "8": 73,
+   "9": 20,
+   "10": 53,
+   "11": 27,
+   "12": 80,
+   "13": 40
+  }
+ },
+ "Uganda": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-uganda-submitted2024",
+  "caps": {
+   "1": 60,
+   "2": 73,
+   "3": 60,
+   "4": 76,
+   "5": 80,
+   "6": 50,
+   "7": 80,
+   "8": 73,
+   "9": 33,
+   "10": 80,
+   "11": 67,
+   "12": 60,
+   "13": 40
+  }
+ },
+ "Tanzania": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-united-republic-tanzania-submitted2024",
+  "caps": {
+   "1": 30,
+   "2": 60,
+   "3": 60,
+   "4": 72,
+   "5": 80,
+   "6": 40,
+   "7": 80,
+   "8": 53,
+   "9": 60,
+   "10": 80,
+   "11": 67,
+   "12": 60,
+   "13": 80
+  }
+ },
+ "Zambia": {
+  "spar_year": 2024,
+  "url": "https://extranet.who.int/sph/spar-zambia-submitted2024",
+  "caps": {
+   "1": 50,
+   "2": 47,
+   "3": 50,
+   "4": 60,
+   "5": 70,
+   "6": 40,
+   "7": 73,
+   "8": 33,
+   "9": 60,
+   "10": 73,
+   "11": 67,
+   "12": 80,
+   "13": 80
+  }
+ }
+}
