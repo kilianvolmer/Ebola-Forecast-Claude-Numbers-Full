@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""
+Ascertainment (underreporting) nowcast, 2026 Bundibugyo EVD outbreak.
+forecast_date 2026-08-04.  Present-state nowcast keyed to per-country anchor_date.
+
+Builds ONE Monte-Carlo distribution for the reporting rate rho = reported/true per
+country x metric, then emits the three coherent monotone transforms:
+    reporting_rate       = rho
+    underreporting_rate  = 1 - rho
+    underreporting_factor= 1 / rho
+
+Outbreak figures: data/processed/ only.  Benchmarks: cited in reasoning/2026-08-04.
+"""
+
+import csv
+import datetime as dt
+import os
+
+import numpy as np
+
+SEED = 20260804
+N = 400_000
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_CSV = os.path.join(REPO, "forecasts", "underreporting", "2026-08-04_full.csv")
+
+FORECAST_DATE = "2026-08-04"
+ANCHOR = {"DRC": "2026-08-02", "Uganda": "2026-07-28"}
+
+# ---- anchor values, read back from the repository so nothing is hard-coded blind
+DRC_C, DRC_D = 3802.0, 1707.0          # confirmed cases / confirmed deaths 2026-08-02
+UG_C, UG_D = 20.0, 2.0                 # confirmed cases / deaths 2026-07-28
+
+rng = np.random.default_rng(SEED)
+
+
+def beta_ms(mean, sd, n=N):
+    """Beta draws parameterised by mean and sd."""
+    v = sd**2
+    assert v < mean * (1 - mean), "sd too large for this mean"
+    k = mean * (1 - mean) / v - 1.0
+    return rng.beta(mean * k, (1 - mean) * k, n)
+
+
+def logit(p):
+    return np.log(p / (1 - p))
+
+
+def expit(x):
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+def q(x):
+    return {k: float(np.quantile(x, p))
+            for k, p in (("lo90", .05), ("lo50", .25), ("median", .50),
+                         ("hi50", .75), ("hi90", .95))}
+
+
+def show(name, x):
+    s = q(x)
+    print(f"  {name:26s} med {s['median']:.3f}  50% [{s['lo50']:.3f},{s['hi50']:.3f}]"
+          f"  90% [{s['lo90']:.3f},{s['hi90']:.3f}]")
+    return s
+
+
+# =============================================================== DRC
+print("DRC")
+
+# --- p_obs: delay-adjusted CFR among ASCERTAINED cases.
+# From scripts/underreporting_cfr_deconv_2026-08-04.py and ..._cfr_diag_...:
+#   Nishiura at anchor 0.488 | back-calc full 0.485 | mature 0.512 | last-4wk 0.536
+#   joint Poisson MLE at kappa_hat=0.50 -> 0.487 ; kappa=0.6 -> 0.516 ; kappa=0.8 -> 0.576
+#   post-mortem-confirmation mixture (phi 0.2-0.5) -> 0.468-0.480
+#   longer/onset-basis delays (7.5/6.8 ; 9.0/5.0) -> 0.529-0.554
+# Centre 0.510 with 90% ~ [0.435, 0.615]; logit-normal.
+P_OBS_MED, P_OBS_SD_LOGIT = 0.510, 0.222
+p_obs = expit(logit(P_OBS_MED) + rng.normal(0, P_OBS_SD_LOGIT, N))
+show("p_obs (adj CFR, asc.)", p_obs)
+
+# --- p_bench: CFR that would be seen under complete ascertainment.
+# Pooled historical Bundibugyo-virus CFR = (42+34)/(131+62) = 76/193 = 0.394
+# (CDC History of Ebola Outbreaks: Uganda 2007 131/42; DRC 2012 62/34).
+p_bench = beta_ms(0.400, 0.065)
+show("p_bench (BDBV CFR)", p_bench)
+
+# --- D2: death reporting rate = (confirmed / known) x (known / true)
+# confirmed/known: DRC 2018-20 Zaire 158 probable of 2299 deaths -> 0.931 (modern, mature)
+#                  Uganda 2007 BDBV 17 confirmed deaths of 42 -> 0.405
+#                  DRC 2012 Isiro BDBV ~13 confirmed of 34 -> ~0.38-0.46
+#   2026 sits between: modern INSP/INRB lab + post-mortem swabbing pipeline
+#   (14 466 investigations) but ~15x the daily case load of 2018-20 and a
+#   confirmed-only ledger that structurally excludes probable deaths.
+d_conf_known = beta_ms(0.860, 0.070)
+# known/true: deaths that never generate any alert (concealed / unsafe burials,
+#   insecure & M23-affected zones, remote areas).  68% of DRC EVD deaths occur
+#   outside ETCs (WHO DON 2019-05-16); community BDBV deaths that escape testing
+#   are real deaths (Isiro probable-case CFR 93.8%).  No in-repo measurement -> wide.
+d_known_true = beta_ms(0.850, 0.075)
+rho_d_drc = expit(logit(np.clip(d_conf_known * d_known_true, 1e-6, 1 - 1e-6))
+                  + rng.normal(0, 0.10, N))
+rho_d_drc = np.clip(rho_d_drc, 1e-4, 0.99)
+show("rho_d DRC", rho_d_drc)
+
+# --- D1: cases from the CFR ratio.  p_obs = (rho_d/rho_c) p_true  =>
+#     rho_c = rho_d * p_bench / p_obs
+rho_c_d1 = np.clip(rho_d_drc * p_bench / p_obs, 1e-4, 0.98)
+show("D1 rho_c (CFR route)", rho_c_d1)
+
+# --- D4: analogue prior on EVD case reporting rate (external epidemics)
+#   Gignoux capture-recapture Montserrado 2014: 227/876 -> 0.26 (CI 0.20-0.37)
+#   Meltzer MMWR 2014 correction factor 2.5     -> 0.40
+#   Dalziel 2018 districts mid-epidemic 0.27-0.68, late >=0.83 (Scarpino 0.83)
+#   PLOS NTD 2019 DRC North Kivu assumption      0.68-0.96
+#   JID 2022 PREVAIL: 17% of symptomatic contacts had unrecognised EVD -> ~0.83 ceiling
+# DRC 2026 is pulled UP from West-Africa mid-epidemic (standing INRB/INSP
+# surveillance, daily national SitReps, 14 466 active investigations) but DOWN from
+# the DRC-2018-20 range: 3802 confirmed in 80 days ~ 48/day (77/day currently) vs
+# 3481 over ~23 months ~ 5/day in 2018-20, in a still-growing, insecure setting.
+rho_c_d4 = beta_ms(0.585, 0.135)
+show("D4 rho_c (analogue)", rho_c_d4)
+
+# cross-check (reported, not used in the primary path): D4 + CFR ratio implies
+print(f"  [check] D4-implied rho_d = rho_c_D4 * p_obs/p_bench median "
+      f"{np.median(np.clip(rho_c_d4 * p_obs / p_bench, 0, 1)):.3f} "
+      f"vs D2 build {np.median(rho_d_drc):.3f}")
+
+# --- combine case signals on the logit scale + structural shock (D3 widening)
+w1, w2 = 0.60, 0.40
+lc = w1 * logit(np.clip(rho_c_d1, 1e-4, 0.98)) + w2 * logit(np.clip(rho_c_d4, 1e-4, 0.98))
+rho_c_drc = np.clip(expit(lc + rng.normal(0, 0.18, N)), 1e-4, 0.97)
+show("rho_c DRC (combined)", rho_c_drc)
+
+print(f"  implied true cases  {DRC_C / np.median(rho_c_drc):7.0f} "
+      f"(90% {DRC_C / np.quantile(rho_c_drc, .95):.0f}-{DRC_C / np.quantile(rho_c_drc, .05):.0f})"
+      f"  vs {DRC_C:.0f} reported")
+print(f"  implied true deaths {DRC_D / np.median(rho_d_drc):7.0f} "
+      f"(90% {DRC_D / np.quantile(rho_d_drc, .95):.0f}-{DRC_D / np.quantile(rho_d_drc, .05):.0f})"
+      f"  vs {DRC_D:.0f} reported")
+print(f"  implied true crude CFR {np.median((DRC_D / rho_d_drc) / (DRC_C / rho_c_drc)):.3f} "
+      f"(reported crude {DRC_D / DRC_C:.3f})")
+
+# =============================================================== Uganda
+print("\nUganda")
+# CFR route gives NO evidence of case under-ascertainment: p_obs = 2/20 = 0.10,
+# far BELOW p_bench 0.40 (all 20 outcomes resolved: 18 recoveries + 2 deaths).
+# Estimate rests on surveillance performance: 594/604 alerts verified (98.3%),
+# 821/831 contacts completed 21-day follow-up (98.8%), 0 active contacts,
+# 0 admissions, 2482 tested = 124 tests per confirmed case, 5465 travellers screened,
+# and 37 days with zero new confirmed cases at the anchor.
+# Residual risk: a wholly undetected chain, and unascertained importations that
+# self-resolved (2105 inbound / 1714 outbound travellers); JID 2022 ~0.83 ceiling.
+rho_c_ug = beta_ms(0.865, 0.088)
+show("rho_c Uganda", rho_c_ug)
+
+# Deaths: outcome recording among known cases is complete, so missed deaths can only
+# come from entirely missed cases, which are selected towards mild illness.
+missed_cases = UG_C * (1.0 / np.clip(rho_c_ug, 1e-3, 1) - 1.0)
+cfr_missed = beta_ms(0.20, 0.08)      # below the 0.40 BDBV benchmark: fatal cases alert
+p_found = beta_ms(0.55, 0.15)         # post-mortem detection in a declared-outbreak district
+missed_deaths = missed_cases * cfr_missed * (1.0 - p_found)
+rho_d_ug = np.clip(UG_D / (UG_D + missed_deaths), 1e-4, 0.995)
+show("rho_d Uganda", rho_d_ug)
+
+print(f"  implied true cases  {UG_C / np.median(rho_c_ug):5.1f} "
+      f"(90% {UG_C / np.quantile(rho_c_ug, .95):.1f}-{UG_C / np.quantile(rho_c_ug, .05):.1f})"
+      f"  vs {UG_C:.0f} reported")
+print(f"  implied true deaths {UG_D / np.median(rho_d_ug):5.1f} "
+      f"(90% {UG_D / np.quantile(rho_d_ug, .95):.1f}-{UG_D / np.quantile(rho_d_ug, .05):.1f})"
+      f"  vs {UG_D:.0f} reported")
+
+# =============================================================== write CSV
+rows = []
+for country, metric, draws in (
+    ("DRC", "cases", rho_c_drc),
+    ("DRC", "deaths", rho_d_drc),
+    ("Uganda", "cases", rho_c_ug),
+    ("Uganda", "deaths", rho_d_ug),
+):
+    s = q(draws)
+    # round the reporting rate FIRST, then derive the other two from the rounded
+    # values with the tails flipped, so the three rows agree exactly as printed.
+    r = {k: round(v, 3) for k, v in s.items()}
+    a = ANCHOR[country]
+    rows.append([FORECAST_DATE, a, country, metric, "reporting_rate",
+                 f"{r['median']:.3f}", f"{r['lo50']:.3f}", f"{r['hi50']:.3f}",
+                 f"{r['lo90']:.3f}", f"{r['hi90']:.3f}"])
+    rows.append([FORECAST_DATE, a, country, metric, "underreporting_rate",
+                 f"{1 - r['median']:.3f}", f"{1 - r['hi50']:.3f}", f"{1 - r['lo50']:.3f}",
+                 f"{1 - r['hi90']:.3f}", f"{1 - r['lo90']:.3f}"])
+    rows.append([FORECAST_DATE, a, country, metric, "underreporting_factor",
+                 f"{1 / r['median']:.2f}", f"{1 / r['hi50']:.2f}", f"{1 / r['lo50']:.2f}",
+                 f"{1 / r['hi90']:.2f}", f"{1 / r['lo90']:.2f}"])
+
+os.makedirs(os.path.dirname(OUT_CSV), exist_ok=True)
+with open(OUT_CSV, "w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(["forecast_date", "anchor_date", "country", "metric", "quantity",
+                "median", "lo50", "hi50", "lo90", "hi90"])
+    w.writerows(rows)
+print(f"\nwrote {OUT_CSV}  ({len(rows)} rows)")
