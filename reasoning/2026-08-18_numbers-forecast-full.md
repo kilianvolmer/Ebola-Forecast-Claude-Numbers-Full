@@ -310,8 +310,8 @@ CFR among RESOLVED cases:        2325/(2325+1040) = 0.6909
   component** — the case rate feeding deaths in window *k* is `(1−w)·rate_k + w·rate_{k−1}` with
   `w ~ Beta(2, 8)` (mean 0.20), unchanged in form from last week.
 * CFR level per draw ~ **N(0.535, 0.045)**, weekly drift ~ N(0, 0.010), clipped to [0.32, 0.72]. The centre is
-  raised from 0.503 because the incremental CFR has drifted up for three straight weeks
-  (0.500 → 0.500 → 0.525 → 0.557 partial) and the trailing-14 read is 0.558; 0.535 sits between the trailing-21
+  raised from 0.503 because the last three weekly readings rise
+  (**0.500 → 0.525 → 0.557 partial**) and the trailing-14 read is 0.558; 0.535 sits between the trailing-21
   (0.527) and trailing-14 (0.558) and above the 4-block mean (0.528). On a near-flat curve the lag mixture
   barely moves it, giving an implied incremental CFR of **0.529–0.537** on the median path.
 * Batch-dump cases convert at CFR ~ N(**0.67**, 0.08) (observed 199/296 = 0.672 inside the 07-22 step).
@@ -337,7 +337,7 @@ with window totals taken as exact integrals of `I(t)` on a 0.25-day grid.
 | `r_inf` | N(**−0.008**, **0.022**) /d | Asymptotic growth. Centre implies ×0.946/week, a mild decline, motivated by the monotone deceleration of r (+0.0373 → +0.0143 → +0.0072) and by accelerating recoveries. 90% span [−0.044, +0.028]/d; **36% of draws have r_inf > 0** (growth persists). |
 | `tau` | lognormal(log **14** d, 0.45) | fitted 9.3–12.4 d; M1's serial interval 15.3 d; 90% ≈ [6.7, 29.3] d |
 | reporting staleness `L` | 0/1/2/3 d w.p. **0.857/0.071/0.048/0.024**, persistent per draw | **Measured, not assumed**: for every calendar day in the last 42, the age of the newest usable record. Mean 0.238 d. All **6** of the last 6 Sundays carry a same-day record, so this is conservative for Sunday horizons. |
-| batch dump | per 7 days: Bernoulli(**0.12**) × lognormal(log 290, 0.60) cases, scaled to window length | empirical base rate 1 dump in 13.5 weeks = 0.074/wk, uplifted ~1.6× because 14,673 suspected cases remain a large reservoir; median size 290 ≈ the one observed excess (296) |
+| batch dump | per 7 days: Bernoulli(**0.12**) × lognormal(log 290, 0.60) cases, scaled to window length | empirical base rate 1 dump in the 93-day (13.3-week) series = 0.075/wk, uplifted ~1.6× because 14,673 suspected cases remain a large reservoir; median size 290 ≈ the one observed excess (296) |
 | count noise | negative binomial (gamma-Poisson) with **empirically estimated daily dispersion**: cases **k = 9.00**, deaths **k = 11.00**; a window of *n* days uses k = n·k_daily | estimated on the 21 genuinely observed consecutive-day increments in the last 28 days: var/mean 9.94 (cases) / 4.77 (deaths) ⇒ k_daily 9.71 / 12.41; the 21-day reads are 9.06 / 11.07. The **wider** of each pair is adopted. ⇒ ~13% CV on a weekly case total against a 9.95% sd of the log residual of weekly totals about a 3-week centred trend. |
 | regime noise | ×lognormal(0, **0.075**) | shared multiplicative reporting-regime noise applied to cases and deaths together so they stay correlated; **raised from 0.06** after a week in which the feed lost 3 days, transposed two columns and dumped a catch-up day |
 | CFR | §4.5 | deaths = NB(CFR·(lag-mixed case rate)·window + CFR_batch·batch); cumulative deaths capped at cumulative cases |
