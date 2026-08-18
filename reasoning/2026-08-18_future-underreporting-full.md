@@ -349,7 +349,7 @@ Poisson noise.
   as the dominant loss channel. The lengthening is driven by the 08-09 death-only batch, the
   death-batch share rising 16.6% → 18.7%, the accelerating apparent-CFR drift and the 4-week pooled
   d/c ratio rising again (§3.5). Net effect: deaths have a **bigger head and a fatter tail** than
-  cases — below, q₀ 0.120 vs 0.096 and q₃₊ 0.269 vs 0.170 — and their implied mean delay now
+  cases — below, q₀ 0.120 vs 0.096 and q₃₊ 0.289 vs 0.183 — and their implied mean delay now
   **exceeds** the case delay by 1.9 d, where last week it exceeded it by only 0.8 d. This is
   precisely the "death attribution backfills differently from case confirmation" effect, and it is
   now measured rather than assumed.
@@ -454,7 +454,7 @@ case delay down, modestly.
 
 **(b) Regularised deconvolution.** Non-negative deconvolution with a second-difference Tikhonov
 penalty gives terminal weekly occurrence growth **1.06–1.08 for cases** (λ ∈ {0.001 … 0.15},
-N_last 622–729, essentially unchanged across three orders of magnitude of λ) and **1.06–1.09 for
+N_last 620–728, essentially unchanged across three orders of magnitude of λ) and **1.06–1.09 for
 deaths**; the de-dumped variants agree (1.06–1.08 / 1.08–1.09). As last week I read the λ-invariance
 as the penalty pinning the terminal slope to the trend rather than as information — but note that
 this run the deconvolution and the direct 2-week block reading (1.044–1.077/wk) *agree*, whereas
@@ -478,7 +478,7 @@ The sharper version uses the **true** cohorts (§7). Its optimum has *not* follo
 
 | r | 0.87 | 0.90 | **0.93** | 0.96 | 0.99 | 1.02 | 1.05 | 1.08 | 1.14 |
 |---|---|---|---|---|---|---|---|---|---|
-| gap | 11.8% | 6.7% | **1.6%** | 3.5% | 8.5% | 13.6% | 18.6% | 23.7% | 33.8% |
+| gap | 12.3% | 7.1% | **1.9%** | 3.3% | 8.5% | 13.7% | 18.8% | 24.0% | 34.3% |
 
 with a minimum at **r = 0.94** (gap 0.17%); on 4-week-pooled flows **r = 0.96** (0.31%); on the
 de-dumped death flow (removing the 08-09 batch) **r = 1.04** (0.22%). So the check brackets 1.00
@@ -660,7 +660,7 @@ Two consequences for whoever combines these outputs:
 | within-week growth r | 0.93 (0.78–1.12) | **1.00 (0.86–1.16)** | report flow reversed (461 → 736, ratio 1.597); 2-week de-dumped block 1.044–1.077/wk; deconvolution 1.06–1.08 now *agrees* with the block reading; **all** convolution residuals flipped sign; CFR triangulation stayed at 0.94–0.96 and is the dissenting reading (§5c) |
 | DRC cases w_slow / μ₁ / μ₂ | 0.19 / 7.5 / 25 | **0.175 / 7.3 / 24** | case-batch share 13.4% → 11.8%; 24 dump-free days for cases; residual sign flip |
 | DRC deaths w_slow / μ₂ | 0.43 / 20.5 | **0.45 / 21.0** | *lengthened* — first time in this file's history: a death-only batch on 08-09 (+59), death-batch share 16.6% → 18.7%, apparent-CFR drift accelerated +0.00187 → +0.00214/day, 4-week pooled d/c up again |
-| implied mean delay, cases / deaths | 11.0 / 11.7 d | **10.3 / 12.2 d** | the two metrics now move in opposite directions; deaths overtake cases |
+| implied mean delay, cases / deaths | 10.9 / 11.7 d | **10.3 / 12.2 d** | the two metrics now move in opposite directions; deaths overtake cases |
 | Uganda cut-off model | stalled renewal, G₁ > 14 d | **stalled renewal, G₁ > 21 d, gap prior median 14 → 16 d** | dashboard as-of unchanged for a third scrape; "Updated 21 days ago" |
 | implied CFR_asc from the specs | 0.480 (below p_obs 0.508) | **0.536 (above p_obs 0.515)** | r revision; the tension has reversed sign again and is now analysed structurally in §5c |
 | w_never source | `underreporting/2026-08-11_full.csv` | **`underreporting/2026-08-18_full.csv` (same date, same anchors)** | the dedicated estimator has been re-run for today |
