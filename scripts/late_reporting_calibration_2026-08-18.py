@@ -166,7 +166,7 @@ def M_multiplier(q, r):
 
 
 # candidate central specifications for 2026-08-18 (see reasoning file section 4)
-SPEC_C = dict(mu1=7.5, cv1=0.65, mu2=24.0, cv2=0.50, w2=0.18, lag=1.25)
+SPEC_C = dict(mu1=7.3, cv1=0.65, mu2=24.0, cv2=0.50, w2=0.175, lag=1.25)
 SPEC_D = dict(mu1=5.0, cv1=0.70, mu2=21.0, cv2=0.55, w2=0.45, lag=1.25)
 
 

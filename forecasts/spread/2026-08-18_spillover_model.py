@@ -29,12 +29,12 @@ reasoning/2026-08-18_spread-forecast-full.md:
       (540 -> 540 -> 475).  With 2026-08-09 now observed (4,381) the realised
       week ending 08-09 is 579, and the six observed days of the anchor week
       (08-09 -> 08-15, +564, ~94/day) pro-rate to 658.  Backlog-adjusted the
-      series reads 540 -> 540 -> 579 -> 658: incidence resumed growth at
-      ~+7%/week rather than turning down.  The 4-week source projection rises
-      2,504 -> ~2,830 (+13%).  W_ADJ moves 0.70 -> 0.65: the 2026-07-22 backlog
-      week has now aged out of the five-week fit window, so the raw and
-      adjusted fits no longer encode different views (2,785 vs 2,705 over four
-      weeks, a 3% spread) and the weight is nearly immaterial.
+      series reads 540 -> 540 -> 579 -> 658: incidence resumed growth rather
+      than turning down.  The 4-week source projection rises 2,504 -> 2,781
+      (+11%).  W_ADJ moves 0.70 -> 0.65: the 2026-07-22 backlog week has now
+      aged to the edge of the five-week fit window, so the raw and adjusted
+      fits no longer encode different views (2,785 vs 2,637 over four weeks, a
+      5% spread against last week's 30%) and the weight is nearly immaterial.
 
   V3  PIPELINE USES REALISED, NOT PRO-RATED, CASE COUNTS.  The undetected
       pipeline represents importations that ALREADY happened, so the pre-anchor
@@ -294,7 +294,7 @@ def loglin_project(inc, nahead=4, damp=0.93, cap=1.45):
 
 # V2: the 2026-07-22 backlog week has aged out of the five-week fit window, so
 # the raw and backlog-adjusted readings no longer encode different views of the
-# trajectory (four-week totals 2,785 vs 2,705, a 3% spread).  W_ADJ steps back
+# trajectory (four-week totals 2,785 vs 2,637, a 5% spread).  W_ADJ steps back
 # toward balance, 0.70 -> 0.65; the projection is now nearly insensitive to it.
 W_ADJ = 0.65
 
