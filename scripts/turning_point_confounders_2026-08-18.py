@@ -183,8 +183,9 @@ print("   ", "  ".join(f"{l}:{g:.3f}" for l, g in zip(LBL, WOW)))
 print(f"  base rate  <0.95 (decline) {b_dec}/{n} = {b_dec/n:.2f} | 0.95-1.05 (plateau) {b_pla}/{n} = {b_pla/n:.2f}"
       f" | 1.05-1.25 (continued) {b_con}/{n} = {b_con/n:.2f} | >1.25 (reaccel) {b_rea}/{n} = {b_rea/n:.2f}")
 print("  NOTE this base rate is backward-looking over a period in which the epidemic grew")
-print("  throughout, so it OVERSTATES continued_trend for a maturing outbreak whose Rt has")
-print("  fallen 2.14 -> 1.53 -> 1.38 -> 1.19 -> 1.18 over five weeks.")
+print("  throughout, so it OVERSTATES continued_trend for a maturing outbreak whose Cori Rt")
+print("  has fallen 1.53 (07-26) -> 1.38 -> 1.19 -> 1.18 and whose change-point-estimated")
+print("  growth stepped down from R ~ 2.14 to R ~ 1.22 around 2026-07-26.")
 
 print("\n" + "=" * 84)
 print("E.  REGIME BANDS AND FORWARD SIMULATION")
@@ -257,9 +258,9 @@ Judgement adjustments applied when emitting the CSV (documented in the reasoning
     not mechanisms) but kept high in absolute terms because two mechanisms are live: the
     14,673-strong investigation backlog (last read 08-05) and the demonstrated batch-dump
     and template-change behaviour of the sitrep pipeline.
-  * plateau is raised above the simulation: Rt has descended 2.14 -> 1.18 and is now within
-    ~18% of 1, and this outbreak already ran a 4-week flat regime in June. A plateau here is
-    a persistent STATE, not a random-walk coincidence.
+  * plateau is raised above the simulation: Cori Rt has descended 1.53 -> 1.38 -> 1.19 ->
+    1.18 and is now within ~18% of 1, and this outbreak already ran a 4-week flat regime in
+    June. A plateau here is a persistent STATE, not a random-walk coincidence.
 """)
 
 print("=" * 84)
