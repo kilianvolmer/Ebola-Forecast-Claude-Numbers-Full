@@ -192,17 +192,27 @@ def section1(rows):
     print("  national_suspected_cases_in_isolation column, whose August range is")
     print("  570-896: 634 (08-12), 749 (08-13), 777 (08-14).  The 08-30 value 39")
     print("  matches nothing and is simply discarded.\n")
+    a = dt.date(2026, 8, 30)
+    md = {k: max_daily(rows, k) for k in COLS}
+    pt = {k: prev_trusted(rows, k, a) for k in COLS}
     print("  Note on 2026-08-30, the anchor row.  39 sits below every")
-    print("  indicator's lower bracket (confirmed >= 5945, deaths >= 2862,")
-    print("  recovered >= 1327) so it is unassignable and is dropped.  6100")
-    print("  clears every lower bracket, so the brackets ALONE leave it")
-    print("  ambiguous; the rate cap resolves it.  Calling it deaths would mean")
-    print("  a one-day rise of +3,238 against a series whose largest daily rise")
-    print("  in deaths is 95, and would put deaths above confirmed (a CFR of")
-    print("  ~100% against the 48% the series carries).  Calling it recovered")
-    print("  would mean +4,773 against a largest-ever daily rise of 54.  Only")
-    print("  confirmed survives: +155 over two days = 77.5/day, against the")
-    print("  73.6/day the same week actually ran at.\n")
+    print(f"  indicator's lower bracket (confirmed >= {pt['confirmed'][1]}, "
+          f"deaths >= {pt['deaths'][1]}, recovered >= {pt['recovered'][1]}),")
+    print("  so it is unassignable and is dropped.  6100 clears every lower")
+    print("  bracket, so the brackets ALONE leave it ambiguous; the rate cap is")
+    print("  what resolves it.  Largest daily rise ever observed, by indicator:")
+    for k in COLS:
+        gap = 6100 - pt[k][1]
+        days = (a - pt[k][0]).days
+        print(f"     {k:10s} max daily rise {md[k]:6.0f}; calling 6100 {k} "
+              f"means +{gap:.0f} over {days} d = {gap/days:.0f}/day "
+              f"({gap/days/md[k]:.1f}x that maximum)")
+    print("  Confirmed is the only one inside its cap, and it is also the only")
+    print("  assignment consistent with deaths <= confirmed and recovered <=")
+    print("  confirmed (6100 as deaths would put the CFR near 100% against the")
+    print("  ~48% the series carries).  The surviving reading, confirmed = 6100,")
+    print("  implies +155 over two days = 77.5/day, against the 73.6/day the")
+    print("  same week actually ran at.\n")
 
     print("  OUT-OF-SAMPLE TEST of the 2026-08-25 run's reconstruction.")
     print("  That run reconstructed, from data ending 2026-08-22:")

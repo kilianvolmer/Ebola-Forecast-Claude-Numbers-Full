@@ -39,14 +39,14 @@ NDRAW = 200_000
 # ---------------------------------------------------------------------------
 # DRC parameters -- every value is justified in the reasoning document
 # ---------------------------------------------------------------------------
-I0_MED, I0_LSD = 74.0, 0.11        # daily reported confirmed cases at the anchor
+I0_MED, I0_LSD = 74.0, 0.14        # daily reported confirmed cases at the anchor
 R0_MU, R0_SD = -0.014, 0.016       # growth rate now, per day
 RINF_MU, RINF_SD = -0.018, 0.027   # asymptotic growth rate, per day
 TAU_MED, TAU_LSD = 14.0, 0.45      # damping timescale, days (~ the serial interval)
 
 K_CASES_DAILY = 10.0               # NB dispersion per day (wider than every point estimate)
 K_DEATHS_DAILY = 12.0
-REGIME_LSD = 0.072                 # shared reporting-regime noise, cases & deaths together
+REGIME_LSD = 0.085                 # shared reporting-regime noise, cases & deaths together
 
 STALE_P = np.array([0.818, 0.114, 0.045, 0.023])   # measured age of newest cases record
 DUMP_P_WEEK = 0.11                 # P(a backlog dump lands) per 7 days
