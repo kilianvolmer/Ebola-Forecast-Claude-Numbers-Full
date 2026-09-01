@@ -215,7 +215,7 @@ Monday, so the first week-ending Sunday on/after it is 2026-09-06.
 
 `+0` = anchor_date, so `cumulative(+k) = anchor + Σ new(+1..+k)`. The DRC anchor is a **Friday**, so the DRC
 `+1` window is **9 days** (2026-08-29 … 09-06) and +2/+3/+4 are clean 7-day weeks — the +1 `new` row is
-therefore not directly comparable with the others; §5 gives 7-day equivalents. Uganda's anchor is 34 days
+therefore not directly comparable with the others; §5 gives 7-day equivalents. Uganda's anchor is 35 days
 old, so its +1 window is 40 days and already contains **2,503 DRC confirmed cases reported 2026-07-28 →
 08-28** as fixed, known importation exposure (DRC cumulative at 07-28 interpolated as 3,441.7 between
 07-27 = 3,360 and 07-30 = 3,605).
@@ -542,8 +542,9 @@ deaths cumulative  50%   101 -> 195 -> 294 ->  403      90%   347 ->  539 ->  75
 
 At +4 the 90% band is **+14.8%/−8.8%** of the median on cases and +16.9%/−9.8% on deaths, against last week's
 +16.3%/−10.5% and +19%/−12%. In absolute terms the +4 band spans an average of **38.3 to 99.8 confirmed
-cases/day** over the 30 days from the anchor — i.e. from a decline of roughly ×0.78/week to sustained growth
-of roughly ×1.11/week; the +1 band spans 50.9 to 113.6/day. The residual tightening relative to last week
+cases/day** over the 30 days from the anchor, which as a sustained exponential from I₀ = 74.0/day is
+**×0.704/week to ×1.143/week** (median ×0.913); the +1 band spans 50.9 to 113.6/day. The residual tightening
+relative to last week
 comes entirely from the structure of the data, not from a judgement call: **2 of the 9 days of the +1 window
 are already reported and are conditioned on**, the feed produced a usable figure on every one of the last 23
 days with no hole, and the 14-day dispersion estimates fell sharply (cases var/mean 8.46 → 3.93). It is
@@ -646,12 +647,12 @@ Resulting posterior probabilities:
 
 | | +1 | +2 | +3 | +4 |
 |---|---|---|---|---|
-| P(any new reported confirmed case) | 0.186 | 0.209 | 0.233 | 0.256 |
+| P(any new reported confirmed case) | 0.185 | 0.209 | 0.233 | 0.256 |
 | P(any new reported death) | 0.072 | 0.083 | 0.095 | 0.107 |
-| P(cumulative cases ≥ 21) | 0.186 | 0.209 | 0.233 | **0.256** |
-| P(cumulative cases ≥ 22) | **0.083** | 0.098 | 0.114 | 0.131 |
-| P(cumulative cases ≥ 23) | 0.044 | **0.054** | **0.064** | **0.076** |
-| P(cumulative cases ≥ 24) | 0.025 | 0.031 | 0.038 | 0.047 |
+| P(cumulative cases ≥ 21) | 0.185 | 0.209 | 0.233 | **0.256** |
+| P(cumulative cases ≥ 22) | **0.083** | 0.098 | 0.114 | 0.132 |
+| P(cumulative cases ≥ 23) | 0.044 | **0.054** | **0.064** | **0.077** |
+| P(cumulative cases ≥ 24) | 0.026 | 0.032 | 0.039 | 0.048 |
 | P(cumulative deaths ≥ 3) | **0.072** | **0.083** | **0.095** | **0.107** |
 
 Bold entries are the ones that set a bound. Cumulative cases `hi90` = 22 / 23 / 23 / 23 and cumulative deaths
@@ -669,13 +670,13 @@ path that now generates ~440 rather than ~570 new cases per week of exposure, an
 1. **The turn is read, not imposed — and the median sits at the shallow end of what the data say.** Four
    independent two-week reads give ×0.897/wk (weekly totals — the conservative one), ×0.871 and ×0.849
    (matched clean death blocks), ×0.847 (pooled 16-day fit). The adopted median is **×0.91/wk**, shallower
-   than all four, and 30% of the predictive mass sits above a permanently flat path. Placing the median
+   than all four, and 31% of the predictive mass sits above a permanently flat path. Placing the median
    *inside* rather than at the centre of the evidence range is the deliberate response to §3's error history.
 2. **The largest single risk remains that a reporting artifact is being read as epidemiology.** The defence:
-   the window in question (2026-08-14 → 08-30) has no hole and no dump, 20 of 23 days report, and **deaths
-   fall faster than cases** (×0.849 vs ×0.990 on matched blocks) — which a confirmations-only slowdown would
-   not produce. If it is nonetheless an artifact, every DRC number here is low, and the +4 `hi90` of 8,883
-   (≈ 98 confirmed cases/day sustained for a month) is what covers that.
+   the window in question (2026-08-14 → 08-30) has no hole and no dump, every day reports at least one
+   metric, and **deaths fall faster than cases** (×0.849 vs ×0.990 on matched blocks) — which a
+   confirmations-only slowdown would not produce. If it is nonetheless an artifact, every DRC number here is
+   low, and the +4 `hi90` of **8,938** (≈ 100 confirmed cases/day sustained for a month) is what covers that.
 3. **The isolation stock points the other way and is not in the centre.** Suspected cases in isolation rose
    on 4 of the last 5 readings to a **series high of 896 on 2026-08-28**. Unlike last week's single spike this
    is now a two-week trend. If it reflects a confirmation-throughput bottleneck rather than a widening alert
@@ -686,7 +687,7 @@ path that now generates ~440 rather than ~570 new cases per week of exposure, an
    confirmed, so they are not the anchor; but they are held fixed inside the +1 window and act as floors.
    That is a change from last week's floors-only treatment and it is what makes +1 narrow. **If 6,100 turns
    out not to be cumulative confirmed cases, the +1 row is wrong by construction, not just off-centre.** The
-   justification is (a) 6,100 sits 0.15% from the mirror-extrapolated expectation of 6,090.6 while being
+   justification is (a) 6,100 sits 0.04% from the mirror-extrapolated expectation of 6,097.7 while being
    >100% away from every other slot, and (b) the repair rule has now been confirmed out-of-sample by the
    mirror twice (2026-08-15 and 2026-08-22).
 5. **The label repair is a repair, not an observation.** Ten of the 15 repairable scraper rows needed
@@ -728,8 +729,9 @@ path that now generates ~440 rather than ~570 new cases per week of exposure, an
 13. **Calibration beyond +2 is not claimed to be good.** M5 found real-time EVD forecasts well calibrated only
     one or two (at best three) weeks ahead, and M4 found the *uncontrolled-outbreak-with-reporting-noise*
     scenario poorly predicted by every team in the challenge. The +3/+4 bands are widened accordingly
-    (90% width on cumulative cases 540 → 853 → 1,246 → 1,759) but should be read as indicative rather than
-    validated.
+    (90% width on cumulative cases 564 → 908 → 1,321 → 1,843) but should be read as indicative rather than
+    validated. The +1 row is the only one with a five-round track record (§3), and that record says the
+    *narrow* intervals have been the problem, not the wide ones.
 14. **National aggregate only.** The DRC file has no geographic breakdown, so a national decline can conceal
     one health zone burning out while another ignites. This limits interval calibration more than the median.
 15. **Uganda's upper tail is the thinnest part of this forecast — this is the place where the data were too
@@ -769,29 +771,29 @@ the newest accepted row" — and both floors by an independent bracketing rule. 
 * `lo90 ≤ lo50 ≤ median ≤ hi50 ≤ hi90` at every row; all values non-negative integers
 * 50% and 90% interval widths **non-decreasing with horizon** for every country × metric × type
 * `cumulative(+k) median = anchor + Σ new(+1..+k) medians` exactly for all four series; every cumulative bound ≥ anchor; every DRC cumulative `lo90` ≥ the already-published 6,100 / 2,911
-* implied DRC cumulative CFR in [0.45, 0.53] (0.4861 → 0.4924) and incremental CFR in [0.44, 0.60] (0.526–0.530); the CFR implied by the *corners* of the 90% boxes stays in [0.30, 0.75] (0.391–0.624)
+* implied DRC cumulative CFR in [0.45, 0.53] (0.4862 → 0.4926) and incremental CFR in [0.44, 0.60] (0.527–0.531); the CFR implied by the *corners* of the 90% boxes stays in [0.30, 0.75] (0.387–0.632)
 * cumulative deaths ≤ cumulative cases on the median path
 * every `new` row has `hi90 ≥ 1` and every cumulative `hi90` is strictly above its anchor, so no zero median collapses the upside
-* the DRC +1 median implies 68.4 new confirmed cases/day over 2026-08-30 → 09-06 against a trailing observed 72.8/day — inside the 0.3–1.3× plausibility gate
+* the DRC +1 median implies 68.6 new confirmed cases/day over 2026-08-30 → 09-06 against a trailing observed 72.8/day — inside the 0.3–1.3× plausibility gate
 * every outbreak figure traces to `data/processed/`; every imported parameter carries a citation in §1.3
 
 Post-processing applied, stated precisely so raw and reported numbers can be told apart:
 
 * **Cumulative medians are forced onto the running sum of the weekly-new medians**, as the schema requires,
   and the other four quantiles are shifted by the same offset. The raw unconstrained Monte-Carlo cumulative
-  medians are 6,579 / 7,044 / 7,475 / **7,866** (cases) and 3,198 / 3,446 / 3,678 / **3,891** (deaths), i.e.
-  the forced values sit **0.0% / −0.33% / −0.74% / −1.09%** (cases) and 0.0% / −0.44% / −1.01% / −1.54%
+  medians are 6,580 / 7,047 / 7,479 / **7,869** (cases) and 3,199 / 3,448 / 3,680 / **3,892** (deaths), i.e.
+  the forced values sit **0.0% / −0.33% / −0.74% / −1.09%** (cases) and 0.0% / −0.44% / −0.98% / −1.49%
   (deaths) below them. The gap is structural, not noise: with P(≥1 dump in 30 days) ≈ 0.40, the median of the
   four-window *sum* exceeds the sum of the four window *medians*. Readers wanting the unconstrained cumulative
   predictive should add ~1–1.5% at +3/+4.
 * **Upper bounds raised by the width-monotonicity rule.** The DRC +1 window is 9 days but only 7 of them are
   simulated, and the +2 window is a fully simulated 7 days, so the raw +2 widths are close to the +1 widths
-  and three cells needed lifting: DRC cases `new` +2 `hi90` 793 → **823**; DRC deaths `new` +2 `hi50`
-  286 → **288** and `hi90` 450 → **487**; DRC deaths `new` +3 `hi90` 453 → **454**. Every DRC cumulative row
+  and three cells needed lifting: DRC cases `new` +2 `hi90` 808 → **839**; DRC deaths `new` +2 `hi50`
+  290 → **292** and `hi90` 456 → **491**; DRC deaths `new` +3 `hi90` 458 → **459**. Every DRC cumulative row
   and every DRC +1, +3(cases), +4 row is **unforced**.
 * **Uganda**, distinguishing model output from post-processing: `new` cases `hi90` = 2 is a **genuine q95 at
   +1** (P(≥2 in the window) = 0.083) and is carried to +2/+3/+4 by the anti-collapse floor plus the
-  width-monotonicity rule (raw q95 there is 0 / 0 / 1). `new` deaths `hi90` = 1 is a **genuine q95 at +1**
+  width-monotonicity rule (raw q95 there is 0 / 0 / 1, since P(≥1) = 0.045 / 0.049 / 0.051). `new` deaths `hi90` = 1 is a **genuine q95 at +1**
   (P(≥1) = 0.072) and the anti-collapse floor at +2…+4. Cumulative cases `hi90` = 22/23/23/23, cumulative
   deaths `hi90` = 3 at every horizon, and cumulative cases `hi50` = 21 at +4 are all **genuine quantiles**
   (§7.2).

@@ -231,7 +231,11 @@ for j, (k, h) in enumerate(HORIZ):
     fat = RNG.random(N) < 0.30                    # fresh importation into a closed register
     extra = np.where(fat, RNG.poisson(2.2, N), RNG.poisson(0.25, N))
     ug_new_c[:, j] = seed * (1 + extra)
-    cfr_ug = RNG.beta(2.5, 7.5, N)
+    # CFR for a fresh Uganda importation: Beta(3,7) -> median 0.288, 90% ~[0.11,0.52].
+    # Deliberately spans Uganda's realised 2/20 = 0.10 (n=20, so a wide binomial CI),
+    # the BDBV historical 0.30-0.50 (CEPI) and this outbreak's own ascertainment-
+    # corrected CFR of 0.47 (section 4).
+    cfr_ug = RNG.beta(3.0, 7.0, N)
     ug_new_d[:, j] = RNG.binomial(ug_new_c[:, j], cfr_ug)
 
 ug_cum_c = UG_CASES + np.cumsum(ug_new_c, axis=1)

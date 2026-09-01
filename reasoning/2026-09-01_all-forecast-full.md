@@ -159,7 +159,7 @@ Nothing about current counts was taken from the web.
     of 3,296 Ebola cases and 2,196 (67%) deaths were reported"*; exported to exactly **one** country
     (Uganda), where *"All three Ebola patients died after returning to Uganda, and no additional cases
     have been reported in Uganda since June 12, 2019."* → base rate for §8. The present outbreak is
-    already **1.85× larger in cases** than North Kivu's 16-month total, which is why §4 does not
+    already **1.80× larger in cases** than North Kivu's 16-month total, which is why §4 does not
     import North Kivu's absolute weekly magnitudes.
 13. **How Rt behaves once a response is established** — *Assessing reporting delays and the effective
     reproduction number: The Ebola epidemic in DRC, May 2018–January 2019*, Epidemics,
@@ -309,8 +309,8 @@ The maintained per-indicator GitHub CSVs stop at **2026-08-28**. Days after that
 08-27 before/among them — come from a PDF-grid extraction of the INSP sitrep, and the grid extractor
 assigns indicator labels **by position**: the metadata's `insp_gap_fallbacks` block shows it found
 exactly two values on each recent fallback day and mapped them, blindly, to
-`national_cumulative_confirmed_cases` and `national_cumulative_recovered_cases`. **Six of the last
-ten days are affected.** This is the artefact the run context flags (08-30 showing 39 in the cases
+`national_cumulative_confirmed_cases` and `national_cumulative_recovered_cases`. **Five of the last
+ten days (08-21, 08-23, 08-27, 08-29, 08-30) are affected.** This is the artefact the run context flags (08-30 showing 39 in the cases
 column and 6,100 in the recovered column).
 
 **The repair is *forced*, not chosen.** For each fallback day the extracted values are re-assigned to
@@ -345,10 +345,10 @@ entirely makes the decline *steeper*, not shallower, so the headline does not de
 
 **The 2026-07-22 batch is still de-spiked.** Daily new confirmed 07-20 → 07-23: 50, 63, **369**, 68;
 deaths 32, 34, **236**, 40. Against the neighbour-day baseline (65.5 cases / 37.0 deaths) the excess is
-**+304 confirmed cases and +199 confirmed deaths**, implied batch CFR 236/369 = **0.640** — a
+**+303.5 confirmed cases and +199.0 confirmed deaths**, implied batch CFR 236/369 = **0.640** — a
 retrospective reclassification of community deaths, not a transmission event. All growth estimation
-uses the de-spiked series. The batch also calibrates the forward backlog term: 304 cases and 199
-deaths over the 15.1 outbreak weeks to the anchor ⇒ ~20 cases and ~13 deaths/week of *historic*
+uses the de-spiked series. The batch also calibrates the forward backlog term: 303.5 cases and 199
+deaths over the 15.14 outbreak weeks to the anchor ⇒ ~20 cases and ~13 deaths/week of *historic*
 backlog; the forward term is set ~1.5× that (0.15 × Gamma(2, 100) ⇒ 30 cases/wk; 0.15 × Gamma(2, 65)
 ⇒ 19.5 deaths/wk) because the sitrep pipeline is visibly under strain.
 
@@ -363,7 +363,7 @@ the isolation stock (which updates to 08-28) is used instead.
 | 2026-07-05 | 320.5 | 1.254 | 141.5 | 1.258 | 0.441 |
 | 2026-07-12 | 339.0 | 1.058 | 198.0 | 1.399 | 0.584 |
 | 2026-07-19 | 460.0 | 1.357 | 248.0 | 1.253 | 0.539 |
-| 2026-07-26 | 535.5 (raw 839.5) | 1.164 | 271.0 (raw 470) | 1.093 | 0.506 |
+| 2026-07-26 | 535.5 (raw 839) | 1.164 | 271.0 (raw 470) | 1.093 | 0.506 |
 | 2026-08-02 | 540.0 | 1.008 | 270.0 | 0.996 | 0.500 |
 | 2026-08-09 | 579.0 | 1.072 | 304.0 | 1.126 | 0.525 |
 | 2026-08-16 | **640.0** (exact) | **1.105** | 361.5 | 1.189 | 0.565 |
@@ -401,8 +401,9 @@ Evidence it is **real**:
   cases with no recorded outcome fell **30.57% → 29.54%**; recoveries added **+144** in the seven days
   to the anchor. A decline driven by a *collapsing* denominator would show the mirror image of all
   three.
-* **The rolling 7-day case total falls monotonically for eleven consecutive days**: 656 (08-17), 642,
-  625, 648, 615, 569, 564, 551, 505, 504, 494, **487** (08-28). Deaths likewise: 359 → **256**.
+* **The rolling 7-day case total falls 25.8% over the eleven days to the anchor** — 656 (08-17), 642,
+  625, 648, 615, 569, 564, 551, 505, 504, 494, **487** (08-28) — with one single-day blip (08-20).
+  The rolling 7-day death total does the same: 359 (08-17) → **256** (08-28).
 * **An Rt that has come down to ~0.8 is consistent with both published post-turn EVD shapes** —
   the Sierra Leone grind-down (2.9 → 0.3) and the DRC hover near 0.9.
 
@@ -691,8 +692,8 @@ today?" is `continued_trend + peak_decline`:
 | DRC deaths: P(level materially below now) | **0.70** | 0.64 | 0.61 | **0.59** |
 
 Empirical support for the edges: the eight most recent weekly case ratios are 1.357, 1.164, 1.008,
-1.072, 1.105, 0.881, 0.913 (and 1.058 before them). Under the new bands **two** of the last three
-(0.881, 0.913) sit inside or near `continued_trend`, and the June–July ratios that dominate the older
+1.072, 1.105, 0.881, 0.913 (and 1.058 before them). Under the new bands the **two most recent**
+(0.881, 0.913) both sit inside `continued_trend`, and the June–July ratios that dominate the older
 part of the record all sit in `reacceleration` — which is exactly why `reacceleration` is not driven
 to zero despite a decisively negative current read.
 
@@ -709,8 +710,8 @@ run into the oscillating phase the 2019 DRC study documents.
 Against the prior round: `plateau` **0.12–0.14 → 0.28–0.30**, `reacceleration` 0.24–0.26 →
 **0.11–0.13**, `peak_decline` 0.24–0.29 → 0.23–0.26. The bands themselves moved (they are re-centred
 on ĝ, which fell from 1.0278 to 0.9127), so these are not like-for-like; the like-for-like statement
-is the P(level materially below now) row above, which the prior round would have put at
-0.24 + ~0.05 ≈ 0.29 and this round puts at **0.57–0.61**.
+is the P(level materially below now) row above: last round the whole of that mass sat in the prior's
+`peak_decline` (0.24 at +1, 0.29 at +4), and this round it is **0.61 at +1 and 0.57 at +4**.
 
 **Death regimes use the SAME thresholds.** In this model the death path is a lagged 0.60/0.40 blend of
 the *same* latent case path and the φ level cancels out of the growth ratio, so the death regime is
@@ -736,8 +737,8 @@ each horizon. All 40 rows per country sum correctly and every value is interior 
 underreporting_rate ≤ DRC's, equivalently Uganda's reporting_rate ≥ DRC's). The opposite literal
 reading would contradict every indicator in the repo (Uganda: 98.8% of listed contacts completed
 21-day follow-up, 98.3% of alerts verified, 100% of cases with a resolved outcome; DRC: 29.5% of
-confirmed cases with no recorded outcome, a +304-case retrospective batch on 07-22, and a sitrep
-pipeline that mislabelled six of the last ten days). Flagged so the choice is auditable — same
+confirmed cases with no recorded outcome, a +303.5-case retrospective batch on 07-22, and a sitrep
+pipeline that mislabelled five of the last ten days). Flagged so the choice is auditable — same
 convention as prior rounds.
 
 **Triangulation for DRC cases.** With reported deaths ÷ reported cases on a 7-day lag =
@@ -772,10 +773,10 @@ window has shifted **up** about 0.02–0.03 from last week purely because the ob
   evidence that the case decline is a fall in positivity rather than a fall in testing effort.
 * **External calibration**: PLOS NTD 2018 finds Sierra Leone district reporting rates of 0.27–0.68
   early, rising to ≥0.83 late, and explicitly that *"reporting rates increased over the course of the
-  epidemic in all districts"*. A DRC epidemic now past its peak, at week ~16, whose response has
+  epidemic in all districts"*. A DRC epidemic now past its peak, at week ~15, whose response has
   overtaken incidence, belongs above the middle of that range but not at the top.
 * Against all of that: **the reporting pipeline itself degraded further** — the maintained
-  per-indicator CSVs now stop at the anchor date itself, six of the last ten days are PDF-grid
+  per-indicator CSVs now stop at the anchor date itself, five of the last ten days are PDF-grid
   fallbacks, one of them (08-30) required a three-constraint repair from a two-value garbled grid,
   and the investigations series has been frozen since 08-05. That is a real argument for not revising
   ρ up further than ~0.03, and it is why the interval stays wide (90% span 0.423).
@@ -949,8 +950,8 @@ four of the five, the same 200,000 simulated paths.
    [0.8725, 0.9547) at every horizon, which is why `continued_trend` is modal (0.34–0.35) — checked
    mechanically by the validator, which fails if any other regime is modal for DRC cases. The brief's
    rule is satisfied quantitatively and in the right direction: the median declines, and
-   **P(level materially below now) = continued_trend + peak_decline = 0.57–0.61**, against ~0.29 for
-   the equivalent union last round. `plateau` at 0.28–0.30 is the same hedge that produces the flat
+   **P(level materially below now) = continued_trend + peak_decline = 0.57–0.61**, against the prior
+   round's 0.24–0.29 for the same question. `plateau` at 0.28–0.30 is the same hedge that produces the flat
    upper tail in §4 (new-cases hi90 1,072 against a 645 median at +1) — the shared UP shock branch and
    the mean-reverting drift `m`; `peak_decline` at 0.23–0.26 is the DOWN branch, which is why the
    `+4` new-case lo90 (174) sits far below a pure ĝ-continuation. Uganda's zero median matches
@@ -993,7 +994,7 @@ four of the five, the same 200,000 simulated paths.
    moving the favourable way), so the turn is taken into the median; right-truncation is priced as a
    *partial* hedge on the *rate*, not as a reason to refuse the turn. The 15%-per-block forward batch
    term inflates the upper tail — the asymmetric carrier of the retrospective-reclassification story
-   of §3.1, and the specific way another +304-case batch would show up.
+   of §3.1, and the specific way another ~300-case batch would show up.
 5. **Spillover ↔ the rest.** Same affected set (DRC; Uganda), same anchor date and anchor values, same
    hotspot read (eastern DRC / Ituri, adjacent to Uganda and South Sudan). The importation hazard
    integrates the *simulated* DRC weekly incidence path, so the draws that §5 records as
