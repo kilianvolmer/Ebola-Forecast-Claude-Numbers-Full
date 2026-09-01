@@ -635,21 +635,22 @@ the tails.
 **Uganda.** Weekly importation hazard `1 − (1 − 0.0631)^(w_k·(Λ_k/L₀)^0.55)` — a 6.3% baseline weekly
 probability of ≥1 new confirmed case (§3.9), scaled by the *simulated* DRC incidence so the two
 countries move together; because DRC incidence is now *falling*, the scaling drops below 1 and the
-per-block probabilities decline across horizons (**0.0755 / 0.0585 / 0.0574 / 0.0559**). Onward
+per-block probabilities decline across horizons (**0.0755 / 0.0584 / 0.0574 / 0.0556**). Onward
 transmission is heavily damped by demonstrated containment, but the cluster-size tail is deliberately
 fat (30% of seeded blocks draw Poisson(2.2) extra cases rather than Poisson(0.25)) because a fresh
 importation would land in a district whose contact register is closed. Deaths use a drawn
-CFR ~ Beta(2.5, 7.5) (median 0.234) spanning Uganda's realised 2/20 = 0.10 and the BDBV historical
-0.30–0.50.
+CFR ~ **Beta(3.0, 7.0)** (median 0.288, 90% ≈ [0.11, 0.52]) — deliberately wide enough to span
+Uganda's realised 2/20 = 0.10 (n = 20, so its binomial CI runs ~0.01–0.32), the BDBV historical
+0.30–0.50 (CEPI) and this outbreak's own ascertainment-corrected CFR of 0.471.
 
 Medians are 0 new cases and 0 new deaths at every horizon (cumulative stays 20 / 2), with
 non-degenerate upper bounds: new-cases hi90 = **1** at every horizon; cumulative-cases hi90
-**21/22/22/23**; cumulative-deaths hi90 2/2/3/3. **4-week P(≥1 new confirmed case in Uganda) = 0.225**
-— matching 1 − continued_trend(+4) = 1 − 0.77 in §5, from the same draws. New-*deaths* hi90 is
+**21/22/22/23**; cumulative-deaths hi90 **2/3/3/3**. **4-week P(≥1 new confirmed case in Uganda) = 0.225**
+— matching 1 − continued_trend(+4) = 1 − 0.78 in §5, from the same draws. New-*deaths* hi90 is
 honestly 0 at every weekly horizon: the per-block probabilities of ≥1 fatal confirmed Uganda case are
-**0.0276 / 0.0210 / 0.0207 / 0.0204**, all below 0.05, so 0 genuinely *is* the 95th percentile.
+**0.0325 / 0.0246 / 0.0242 / 0.0232**, all below 0.05, so 0 genuinely *is* the 95th percentile.
 Inflating it would be miscalibration; the risk is carried where it is real — the cumulative-deaths
-band from +3 onward (hi90 = 3).
+band from +2 onward (hi90 = 3).
 
 ---
 
@@ -725,9 +726,9 @@ lagged blend mutes near-term change.
 **Uganda** (baseline regime = zero transmission, 72 days at `forecast_date`): `continued_trend` = no
 new confirmed case at all through +k; `reacceleration` = ≥2 cases in the endpoint block;
 `peak_decline` = a resurgence that peaked (max ≥3) and has more than halved by the endpoint;
-`plateau` = a contained blip. Cases: continued_trend **0.92 / 0.87 / 0.82 / 0.77** (⇒ 4-week
-P(≥1 case) = 0.23, matching §4's simulated 0.225). Deaths: 0.96 / 0.94 / 0.92 / 0.90, again ≤ cases at
-each horizon. All 40 rows per country sum correctly and every value is interior (min 0.01, max 0.96).
+`plateau` = a contained blip. Cases: continued_trend **0.92 / 0.87 / 0.82 / 0.78** (⇒ 4-week
+P(≥1 case) = 0.22, matching §4's simulated 0.2248). Deaths: 0.96 / 0.93 / 0.91 / 0.89, again ≤ cases
+at each horizon. All 40 rows per country sum correctly and every value is interior (min 0.01, max 0.96).
 
 ---
 
@@ -842,7 +843,7 @@ Headline medians:
 
 | country / metric | unreported now | late +1 | +2 | +3 | +4 | still unreported +4 |
 |---|---|---|---|---|---|---|
-| DRC cases | **0.969** | 0.301 | 0.173 | 0.081 | 0.034 | **0.380** |
+| DRC cases | **0.969** | 0.301 | 0.173 | 0.081 | 0.033 | **0.381** |
 | DRC deaths | **0.915** | 0.425 | 0.136 | 0.047 | 0.016 | **0.291** |
 | Uganda cases | 0.933 | 0.557 | 0.164 | 0.033 | 0.006 | **0.173** |
 | Uganda deaths | 0.849 | 0.618 | 0.099 | 0.017 | 0.003 | **0.112** |
@@ -852,7 +853,7 @@ The identities hold **exactly per draw** (algebraically the same random variable
 medians, the published `late_report_fraction` medians are re-derived from the **rounded**
 (u, still₊ₖ) ladder — `late₊ₖ = still₊(k−1) − still₊k` with `still₊₀ ≡ u` — and each row's 50/90%
 limits rescaled by the same factor, so every printed identity holds **exactly at 3 dp**:
-DRC cases 0.301 + 0.173 + 0.081 + 0.034 = **0.589** = 0.969 − 0.380 ✓;
+DRC cases 0.301 + 0.173 + 0.081 + 0.033 = **0.588** = 0.969 − 0.381 ✓;
 DRC deaths 0.425 + 0.136 + 0.047 + 0.016 = 0.624 = 0.915 − 0.291 ✓;
 Uganda cases 0.557 + 0.164 + 0.033 + 0.006 = 0.760 = 0.933 − 0.173 ✓;
 Uganda deaths 0.618 + 0.099 + 0.017 + 0.003 = 0.737 = 0.849 − 0.112 ✓.
@@ -955,8 +956,8 @@ four of the five, the same 200,000 simulated paths.
    upper tail in §4 (new-cases hi90 1,072 against a 645 median at +1) — the shared UP shock branch and
    the mean-reverting drift `m`; `peak_decline` at 0.23–0.26 is the DOWN branch, which is why the
    `+4` new-case lo90 (174) sits far below a pure ĝ-continuation. Uganda's zero median matches
-   continued_trend 0.92 → 0.77, and its 4-week P(≥1 case) of 0.225 is literally 1 −
-   continued_trend(+4) = 0.23 within rounding.
+   continued_trend 0.92 → 0.78, and its 4-week P(≥1 case) of 0.2248 is literally 1 −
+   continued_trend(+4) = 0.22 within rounding.
 2. **Numbers ↔ underreporting.** The §6 posterior is not a bolt-on: its coefficient of variation
    drives the ascertainment random walk inside the numbers simulation (σ_step = 0.5 · CV(ρ_DRC,cases)
    = 0.5 × 0.2032 = **0.1016**, down from 0.1070). The ρ distribution narrowed marginally (CV
@@ -977,12 +978,12 @@ four of the five, the same 200,000 simulated paths.
    revision of ρ_cases; both were revised together from the lag-7 ratio moving 0.5381 → 0.5244.
 3. **Late reporting ↔ underreporting.** They share the ρ draws. `still_unreported_+4` is
    `1 − ρ·F_delay(≈31 d)`, so it converges on — and stays just above — `underreporting_rate` by
-   construction: DRC cases **0.380 vs 0.358** (ratio 1.061); DRC deaths **0.291 vs 0.283** (1.028);
+   construction: DRC cases **0.381 vs 0.358** (ratio 1.064); DRC deaths **0.291 vs 0.283** (1.028);
    Uganda cases **0.173 vs 0.171** (1.012); Uganda deaths **0.112 vs 0.111** (1.009). Backfill is
    therefore never double-counted as permanent undercount: the recoverable part is exactly Σ late
-   (DRC cases **0.589** of the cohort), the permanent part is the residual **0.380**. Same order of
+   (DRC cases **0.588** of the cohort), the permanent part is the residual **0.381**. Same order of
    magnitude everywhere and ≥ in all four cases, as the brief requires. The DRC-cases ratio rose
-   1.036 → 1.061 because μ lengthened 10.2 → 11.2 d, so four weeks now recovers slightly less of the
+   1.036 → 1.064 because μ lengthened 10.2 → 11.2 d, so four weeks now recovers slightly less of the
    tail — a delay effect, correctly propagated.
 4. **Late reporting ↔ numbers.** `unreported_this_week` of **0.969** for DRC cases (up from 0.965) is
    why (a) the `+1` 90% interval is deliberately wide (392–1,072, a 2.73× ratio), (b) `L₀` was set by

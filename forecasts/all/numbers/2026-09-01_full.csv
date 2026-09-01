@@ -28,6 +28,6 @@ forecast_date,anchor_date,days_from_anchor,country,metric,type,horizon,horizon_d
 2026-09-01,2026-08-28,23,Uganda,deaths,new,+3,2026-09-20,0,0,0,0,0
 2026-09-01,2026-08-28,30,Uganda,deaths,new,+4,2026-09-27,0,0,0,0,0
 2026-09-01,2026-08-28,9,Uganda,deaths,cumulative,+1,2026-09-06,2,2,2,2,2
-2026-09-01,2026-08-28,16,Uganda,deaths,cumulative,+2,2026-09-13,2,2,2,2,2
+2026-09-01,2026-08-28,16,Uganda,deaths,cumulative,+2,2026-09-13,2,2,2,2,3
 2026-09-01,2026-08-28,23,Uganda,deaths,cumulative,+3,2026-09-20,2,2,2,2,3
 2026-09-01,2026-08-28,30,Uganda,deaths,cumulative,+4,2026-09-27,2,2,2,2,3
