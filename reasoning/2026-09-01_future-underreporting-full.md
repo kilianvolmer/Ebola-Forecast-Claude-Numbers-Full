@@ -234,7 +234,7 @@ snippet flagged in the 2026-08-25 run remains unused.
 
 | week ending | new confirmed cases | new confirmed deaths | deaths/cases | new recoveries | detected batch excess |
 |---|---|---|---|---|---|
-| 2026-06-27 | 271 | 106 | 0.391 | 78 | +38 c (06-30 falls in the next week) |
+| 2026-06-27 | 271 | 106 | 0.391 | 78 | — |
 | 2026-07-04 | 287 | 146 | 0.509 | 76 | +38 c (06-30) |
 | 2026-07-11 | 365 | 196 | 0.537 | 64 | +40 d (07-06) |
 | 2026-07-18 | 418 | 228 | 0.545 | 148 | — |
@@ -350,7 +350,7 @@ and it is used qualitatively (to lengthen μ₂ slightly and widen w₂), never 
   parameters move only marginally.
 
 Net: the death `w_slow` is cut **0.42 → 0.41**, μ₁ and μ₂ held (5.0 / 20.5). Implied mean delay
-11.5 → **11.4 d**. Deaths still carry a **bigger head and a fatter tail** than cases (q₀ 0.130 vs
+11.5 → **11.4 d** at central parameters (Monte-Carlo median **11.3 d**). Deaths still carry a **bigger head and a fatter tail** than cases (q₀ 0.130 vs
 0.100; q₃₊ 0.255 vs 0.174) — retrospective attribution has slowed further, not stopped.
 
 ### 3.6 Cadence, and revisions
@@ -428,7 +428,8 @@ Poisson noise.
   mature-response DRC EVD benchmarks (11.0 / 11.6 / 11.9 d). The justification for sitting below
   them is unchanged: all three come from **weekly** WHO sitreps, whereas INSP publishes **daily**.
 * **DRC deaths: w_slow 0.42 → 0.41, μ₁ and μ₂ held (11.5 → 11.4 d).** A very small further
-  shortening driven by the continued deceleration of the apparent-CFR drift (+0.00214 → +0.00128 →
+  shortening (central-parameter mean 11.5 → 11.4 d, Monte-Carlo median 11.3 d) driven by the
+  continued deceleration of the apparent-CFR drift (+0.00214 → +0.00128 →
   **+0.00060**/day), the weekly death:case ratio (0.557 → 0.529), a fifth consecutive fall in the
   resolved-outcome CFR (0.6877 → 0.6806) and a genuinely smooth, dump-free, fully observed
   seven-day death series (CV 0.143). The brakes: the 4-week pooled ratio rose on window composition
@@ -695,7 +696,7 @@ by M (r = 0.955: M_c = 1.079, M_d = 1.088) and by (1 − w_never):
   ~**102 / 48 / 27 / 17** = about **193 late death reports** over the four weeks; ~**100** still
   missing at +4, ~**77** permanently.
   Cross-check on the true cohort: 325/781 = **0.416** against 0.400 · 0.955^(−9/7) = **0.424** — a
-  1.8% gap, the §5d minimax residual. (The resolved-outcome 0.681 of §3.5 is the CFR among
+  1.9% gap, i.e. the §5d minimax residual. (The resolved-outcome 0.681 of §3.5 is the CFR among
   **ascertained** cases and must not be applied to the true cohort.)
 * **Week-on-week level.** Under *this* single spec the previous week's cohort re-reads as
   569/1.079/0.604 ≈ **873** cases and 317/1.088/0.762 ≈ **382** deaths, so the crude cohort ratio is
@@ -761,7 +762,7 @@ Two consequences for whoever combines these outputs:
 | within-week growth r | 0.97 (0.85–1.12) | **0.955 (0.84–1.10)** | CFR variants no longer agree (0.965 current week vs 0.940 pooled) → minimax; convolution readings fell to 0.77–0.95; interval widened |
 | DRC cases w_slow / μ₁ / μ₂ | 0.165 / 7.2 / 23.5 | **0.170 / 7.2 / 24.0** (w₂ sd 0.070 → **0.075**) | **first lengthening after three cuts**: the six-day CV 0.098 that justified the last cut re-reads as **0.171** on the completed week; only **2/7** genuine single-day case observations this week; isolation stock at a **series high 896** with stock/confirmations up 1.39 → 1.62; Beesley et al. on non-stationary delay mechanisms |
 | DRC deaths w_slow / μ₂ | 0.42 / 20.5 | **0.41 / 20.5** | apparent-CFR drift +0.00128 → **+0.00060**/day; weekly d:c 0.557 → 0.529; resolved CFR 0.6877 → 0.6806; fully observed dump-free week (CV 0.143). Brakes: 4-week pooled d:c rose 0.5346 → 0.5513 on window composition; a death batch is overdue (18 d vs ~fortnightly) |
-| implied mean delay, cases / deaths | 9.9 / 11.5 d | **10.1 / 11.4 d** | the two channels moved in **opposite** directions; the death−case gap narrowed 1.6 → 1.2 d |
+| implied mean delay, cases / deaths (Monte-Carlo medians) | 9.9 / 11.5 d | **10.1 / 11.3 d** | the two channels moved in **opposite** directions; the death−case gap narrowed 1.6 → 1.2 d |
 | deconvolution | 1.06, λ-invariant (projected gradient) | **1.04–1.06, λ-invariant (proper NNLS)** | solver replaced; the earlier implementation had not converged (it returned 0.48–1.61 across λ before the fix) |
 | Uganda cut-off model | G₁ > 28 d, gap median 20 d, last refresh day −19, s = 0.45 | **G₁ > 35 d, gap median 22 d, last refresh day −26, s = 0.42** | fifth frozen scrape, "Updated 35 days ago"; last run's `total_persons_tested` revision did **not** repeat |
 | w_never source | `underreporting/2026-08-18_full.csv` (one run stale, sd ×1.10) | **`underreporting/2026-09-01_full.csv` (SAME DATE, no inflation)** | the undercount estimator has a same-date output this run; DRC cases 0.413 → **0.400**, deaths 0.260 → **0.246** |
