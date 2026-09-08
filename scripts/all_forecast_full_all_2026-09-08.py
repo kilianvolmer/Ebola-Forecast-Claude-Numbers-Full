@@ -247,12 +247,18 @@ ug_death_blocks = []
 # regime tallies, filled from the SAME draws as the numbers (one simulation, one story)
 tp_counts = {i: dict(continued_trend=0, reacceleration=0, plateau=0, peak_decline=0) for i in range(4)}
 tp_counts_d = {i: dict(continued_trend=0, reacceleration=0, plateau=0, peak_decline=0) for i in range(4)}
-# regime bands, re-cut because the CURRENT regime is itself near-flat (reasoning §5)
-CT_LO, CT_HI = 0.008, 0.055      # continued_trend  : the current mild-growth regime persists
-PL_LO = -0.035                   # plateau          : net near-zero change
-                                 # reacceleration   : ln a >= CT_HI
-                                 # peak_decline     : ln a < PL_LO and still falling at the endpoint
+# Regime bands, re-cut because the CURRENT regime is itself near-flat (reasoning §5).
+# Rule: the "no substantial change" zone is +-1 empirical weekly-volatility unit
+# (sd of the last five weekly log-ratios = 0.1103) about the rising/flat split point,
+# and is divided in two EQUAL halves of 0.055 at ln(1.010) = X1_MU, the hedged central
+# forward step: at or above it the currently measured rise persists (continued_trend);
+# below it the level is flat (plateau).
+BAND = 0.055                     # half-width, = 0.5 x sd(weekly log-ratios, last 5 wk)
+CT_LO = X1_MU                    # +0.00995 : split between "still rising" and "flat"
+CT_HI = CT_LO + BAND             # +0.06495 : reacceleration above this
+PL_LO = CT_LO - BAND             # -0.04505 : peak_decline below this (if still falling)
 assert CT_LO < LN_G < CT_HI, (CT_LO, LN_G, CT_HI)
+assert PL_LO < 0.0 < CT_LO, (PL_LO, CT_LO)   # plateau must contain exact-flat
 
 for _ in range(N):
     # --- latent weekly log-growth path (AR(1) + two-sided regime shock)
@@ -658,8 +664,10 @@ print(f"  phi0 = {PHI0}; anchor check phi0*(0.60*L0 + 0.40*L0/g_hat) = "
 print(f"  rho posteriors: " + ", ".join(f"{k[0]}/{k[1]} Beta({a:.3f},{b:.3f}) med {RHO_MED[k]:.3f}"
                                         for k, (a, b) in RHO_BETA.items()))
 print(f"  CV(rho_DRC,cases) = {CV_RHO_C:.4f} -> ascertainment RW step {ASC_STEP:.4f}")
-print(f"  regime bands: reaccel >= {CT_HI}; continued_trend [{CT_LO},{CT_HI}); "
-      f"plateau [{PL_LO},{CT_LO}); peak_decline < {PL_LO} and e_next<=1.02")
+print(f"  regime bands (ln a_k): reaccel >= {CT_HI:+.5f} (a>={math.exp(CT_HI):.4f}); "
+      f"continued_trend [{CT_LO:+.5f},{CT_HI:+.5f}) (a in [{math.exp(CT_LO):.4f},{math.exp(CT_HI):.4f})); "
+      f"plateau [{PL_LO:+.5f},{CT_LO:+.5f}) (a in [{math.exp(PL_LO):.4f},{math.exp(CT_LO):.4f})); "
+      f"peak_decline < {PL_LO:+.5f} and e_next<=1.02;  ln g_hat={LN_G:+.5f} sits inside continued_trend")
 
 print("\nNUMBERS median path (DRC)")
 print("  hor  win  new_cases  7d-eq  new_deaths  7d-eq  cum_cases  cum_deaths  cumCFR")
