@@ -374,10 +374,12 @@ def emit_numbers(country, metric, new_key, cum_key, anchor, med_new):
         v = acc[new_key][i]
         lo90, lo50, med, hi50, hi90 = band(v)
         med = med_new[i]
-        vals = sorted([max(0, int(round(z))) for z in (lo90, lo50, med, hi50, hi90)])
+        lo50, hi50 = max(0, int(round(lo50))), max(0, int(round(hi50)))
+        lo90, hi90 = max(0, int(round(lo90))), max(0, int(round(hi90)))
+        lo50 = min(lo50, med); lo90 = min(lo90, lo50)
+        hi50 = max(hi50, med); hi90 = max(hi90, hi50)
         out.append(dict(country=country, metric=metric, type="new", h=i,
-                        median=med, lo50=max(vals[1], 0), hi50=vals[3],
-                        lo90=vals[0], hi90=max(vals[4], med, 1 if med == 0 and metric == "cases" and country == "Uganda" else vals[4])))
+                        median=med, lo50=lo50, hi50=hi50, lo90=lo90, hi90=hi90))
     run = 0
     for i in range(4):
         inc = [acc[cum_key][i][j] - anchor for j in range(len(acc[cum_key][i]))]
@@ -407,96 +409,6 @@ for r in rows_num:
 # ==================================================================
 #  3.2 TURNING POINTS
 # ==================================================================
-# regime bands, re-cut because the CURRENT regime is itself near-flat (reasoning §5)
-CT_LO, CT_HI = 0.008, 0.055      # continued_trend  : the current mild-growth regime persists
-PL_LO = -0.035                   # plateau          : net near-zero change
-                                 # reacceleration   : ln a >= CT_HI
-                                 # peak_decline     : ln a < PL_LO and still falling at the endpoint
-assert CT_LO < LN_G < CT_HI, (CT_LO, LN_G, CT_HI)
-
-tp = {}
-for i in range(4):
-    ct = re_ = pl = pd_ = 0
-    A = acc["a"][i]; E = acc["enext"][i]
-    # a and enext were sorted independently above, so recompute pairwise from raw draws
-    tp[i] = None
-tp_counts = {i: dict(continued_trend=0, reacceleration=0, plateau=0, peak_decline=0) for i in range(4)}
-
-# re-run the (cheap) latent-path part paired, so a_k and e_{k+1} stay draw-aligned
-random.seed(20260908)
-lat_paths = []
-for _ in range(N):
-    x = [0.0] * 6
-    x[1] = rnorm(X1_MU, X1_SD)
-    m = rnorm(M_MU, M_SD)
-    for k in range(2, 6):
-        x[k] = AR * x[k - 1] + 0.38 * m + rnorm(0, STEP_SD)
-    u = random.random()
-    if u < P_UP:
-        mag = random.uniform(0.08, 0.30); wk0 = random.randint(1, 4); dec = 0.72
-        for k in range(wk0, 6): x[k] += mag * dec ** (k - wk0)
-    elif u < P_UP + P_DN:
-        mag = -random.uniform(0.08, 0.30); wk0 = random.randint(1, 4); dec = 0.80
-        for k in range(wk0, 6): x[k] += mag * dec ** (k - wk0)
-    l0 = math.exp(rnorm(math.log(L0), L0_LNSD))
-    lam = {}
-    for t in range(-14, 1):
-        lam[t] = (l0 / 7.0) * math.exp(t * LN_G / 7.0)
-    cum = 0.0
-    for t in range(1, 30):
-        wk = min(4, (t - 1) // 7 + 1); cum += x[wk] / 7.0
-        lam[t] = (l0 / 7.0) * math.exp(cum)
-    L7_0 = sum(lam[t] for t in range(-6, 1))
-    aa, ee = [], []
-    for i, d in enumerate(DFA):
-        s = sum(lam[t] for t in range(d - 6, d + 1))
-        aa.append(math.log(s / L7_0) * 7.0 / d)
-        ee.append(math.exp(x[min(5, i + 2)]))
-    lat_paths.append((aa, ee))
-    for i in range(4):
-        la, en = aa[i], ee[i]
-        if la >= CT_HI:                      tp_counts[i]["reacceleration"] += 1
-        elif la >= CT_LO:                    tp_counts[i]["continued_trend"] += 1
-        elif la >= PL_LO:                    tp_counts[i]["plateau"] += 1
-        elif en <= 1.02:                     tp_counts[i]["peak_decline"] += 1
-        else:                                tp_counts[i]["plateau"] += 1   # dropped then bottomed
-
-# deaths: the SAME latent regime, smoothed by the 0.60/0.40 lag blend (phi cancels)
-tp_counts_d = {i: dict(continued_trend=0, reacceleration=0, plateau=0, peak_decline=0) for i in range(4)}
-random.seed(20260908)
-for _ in range(N):
-    x = [0.0] * 6
-    x[1] = rnorm(X1_MU, X1_SD)
-    m = rnorm(M_MU, M_SD)
-    for k in range(2, 6):
-        x[k] = AR * x[k - 1] + 0.38 * m + rnorm(0, STEP_SD)
-    u = random.random()
-    if u < P_UP:
-        mag = random.uniform(0.08, 0.30); wk0 = random.randint(1, 4); dec = 0.72
-        for k in range(wk0, 6): x[k] += mag * dec ** (k - wk0)
-    elif u < P_UP + P_DN:
-        mag = -random.uniform(0.08, 0.30); wk0 = random.randint(1, 4); dec = 0.80
-        for k in range(wk0, 6): x[k] += mag * dec ** (k - wk0)
-    l0 = math.exp(rnorm(math.log(L0), L0_LNSD))
-    lam = {}
-    for t in range(-21, 1):
-        lam[t] = (l0 / 7.0) * math.exp(t * LN_G / 7.0)
-    cum = 0.0
-    for t in range(1, 30):
-        wk = min(4, (t - 1) // 7 + 1); cum += x[wk] / 7.0
-        lam[t] = (l0 / 7.0) * math.exp(cum)
-    def dlev(d):
-        return sum(0.60 * lam[t] + 0.40 * lam[t - 7] for t in range(d - 6, d + 1))
-    D7_0 = dlev(0)
-    for i, d in enumerate(DFA):
-        la = math.log(dlev(d) / D7_0) * 7.0 / d
-        en = math.exp(x[min(5, i + 2)])
-        if la >= CT_HI:                      tp_counts_d[i]["reacceleration"] += 1
-        elif la >= CT_LO:                    tp_counts_d[i]["continued_trend"] += 1
-        elif la >= PL_LO:                    tp_counts_d[i]["plateau"] += 1
-        elif en <= 1.02:                     tp_counts_d[i]["peak_decline"] += 1
-        else:                                tp_counts_d[i]["plateau"] += 1
-
 def norm_regimes(cnt, floor=0.01):
     p = {k: v / N for k, v in cnt.items()}
     for k in p: p[k] = min(0.97, max(floor, p[k]))
