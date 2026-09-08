@@ -21,7 +21,7 @@
 and `national_cumulative_confirmed_deaths` series for DRC, and `cumulative_confirmed_cases` /
 `cumulative_deaths` for Uganda — and the weekly increments, as they will stand in the national reporting feeds
 at each horizon date. Suspected cases and suspected deaths are in the DRC feed and are **excluded** from the
-target (they enter only as an upside argument, §4.7). This is a forecast of **reported counts only**. It is
+target (they enter only as an upside argument, §4.3). This is a forecast of **reported counts only**. It is
 not a forecast of curve-shape change (`forecasts/turning_points/`), of cross-border spillover
 (`forecasts/spread/`), or of true burden net of under-ascertainment (`forecasts/underreporting/`).
 
@@ -31,14 +31,14 @@ ensemble, Jeffreys importation hazard for Uganda — and **three things change m
 
 1. **The label-repair machinery is retired.** The GitHub mirror has caught up to 2026-09-05 and back-filled
    every garbled scraper row the prior had to reconstruct (§1.2). The prior's repairs are confirmed
-   out-of-sample on all six dates it repaired, including the value it *dropped*. The ledger is now clean.
+   out-of-sample on all ten dates it relabelled or dropped, including both values it *dropped*. The ledger is now clean.
 2. **The prior's read of a turn-down is not supported by the completed data and is reversed.** The prior
    stepped its level down to 74.0 cases/day and its growth centre to −0.014/day on a fitting window that has
    since been re-dated and back-filled. On the completed ledger the last five exact weeks read
    **546 / 651 / 569 / 527 / 563** confirmed cases — a five-week plateau with no significant trend. The
    growth centre moves to **−0.0025/day (−1.7%/week)** and the level to **80.43 cases/day**.
 3. **Deaths, not cases, carry the decline signal**, so deaths are driven off a *falling* case-fatality ratio
-   applied to a *flat* case path rather than off their own steep 28-day slope (§4.5).
+   applied to a *flat* case path rather than off their own steep 28-day slope (§4.4).
 
 ---
 
@@ -74,19 +74,24 @@ the GitHub mirror and the INSP-website SitRep parser disagree and the pipeline *
 
 Comparing `data/processed/DRC_numerical_data_daily.csv` at commit `7c8c7d7` against its parent
 (`git show 7c8c7d7~1:…`): **87 of 100 common dates unchanged**, **7 dates appended** (2026-08-07, 08-31,
-09-01 … 09-05), and 13 dates changed. Twelve of the 13 changes are the mirror **replacing** a positional-
-scraper row that the prior had to repair by hand. Every one of the prior's six repaired dates comes back
-exactly as repaired:
+09-01 … 09-05), and 13 dates changed. **Eleven** of the 13 changes are the mirror
+**replacing** a positional-scraper row that the prior had to repair by hand; the other two are the same-date
+source conflicts of §1.1. Every one of the prior's ten relabelled-or-dropped dates comes back exactly as it
+repaired them:
 
 | date | stored last week | prior's repair | mirror now | verdict |
 |---|---|---|---|---|
 | 2026-08-12 | C=4665 D=634 R=2184 | C=4665 **D=2184**, drop 634 | 4665 / **2184**, 634 → isolation | **confirmed** |
 | 2026-08-13 | C=4727 D=749 R=2214 | C=4727 **D=2214**, drop 749 | 4727 / **2214**, 749 → isolation | **confirmed** |
 | 2026-08-14 | C=4843 D=777 R=2272 | C=4843 **D=2272**, drop 777 | 4843 / **2272**, 777 → isolation | **confirmed** |
-| 2026-08-21 | C=2606, R=5458 | **C=5458 D=2606** | **5458 / 2606** | **confirmed** |
+| 2026-08-16 | C=5021, R=1061 | unchanged (no repair needed) | 5021 / 2378 / 1061 | **confirmed** |
+| 2026-08-18 | C=5208, R=2476 | C=5208 **D=2476** | 5208 / **2476** / 1115 | **confirmed** |
+| 2026-08-21 | C=2606, R=5458 | **C=5458 D=2606** | **5458 / 2606** / 1182 | **confirmed** |
 | 2026-08-23 | C=2680, R=1215 | **D=2680** R=1215 | 5584 / **2680** / 1215 | **confirmed** |
+| 2026-08-27 | C=2824, R=1318 | **D=2824** R=1318 | 5863 / **2824** / 1318 | **confirmed** |
 | 2026-08-29 | C=2911, R=1366 | **D=2911** R=1366 | 6041 / **2911** / 1366 | **confirmed** |
 | 2026-08-30 | C=39, R=6100 | **C=6100**, **drop 39** | 6100 / **2950** / 1383 | **confirmed — and 2950 − 2911 = 39**, so the dropped value was new-deaths-in-24-h, exactly as the prior conjectured and correctly refused to use |
+| 2026-08-06 | C=5 D=53 R=3 | all three **dropped** | **4120 / 1887** | **confirmed** — none of 5/53/3 was a cumulative confirmed figure, and the hole is now filled |
 
 The one change that is a genuine **back-revision** is 2026-08-25 deaths 2,755 → 2,744 (§1.1). The one change
 that matters for *this* forecast's inputs is the re-dating at 08-06/07/08: **2026-08-06 goes from the
@@ -130,12 +135,12 @@ All accessed **2026-09-08**. Nothing below contributes a current-outbreak number
 | # | Source | What is used |
 |---|---|---|
 | M1 | Chowell et al., *An ensemble n-sub-epidemic modeling framework for short-term forecasting epidemic trajectories*, PLOS Comput Biol 2022 — https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010602 | The principle that an epidemic trajectory is best forecast as an **ensemble over plausible shapes — plateaus, resurgences, waves** — rather than one fitted curve. §5's four-regime growth mixture is a coarse, explicit version of this. |
-| M2 | WHO Ebola Response Team, *Ebola Virus Disease in West Africa — The First 9 Months*, NEJM 2014 — https://pmc.ncbi.nlm.nih.gov/articles/PMC4235004/ | Incubation **11.4 d**; serial interval = generation time **15.3 ± 9.3 d** (used for the *R* sanity check, §6); **onset-to-death 7.5 ± 6.8 d**; onset-to-discharge 16.4 ± 6.5 d; CFR among definitive outcomes 70.8% (68.6–72.8). The short onset-to-death is what makes a **3-day** reported-death lag credible (§4.5). |
+| M2 | WHO Ebola Response Team, *Ebola Virus Disease in West Africa — The First 9 Months*, NEJM 2014 — https://pmc.ncbi.nlm.nih.gov/articles/PMC4235004/ | Incubation **11.4 d**; serial interval = generation time **15.3 ± 9.3 d** (used for the *R* sanity check, §9); **onset-to-death 7.5 ± 6.8 d**; onset-to-discharge 16.4 ± 6.5 d; CFR among definitive outcomes 70.8% (68.6–72.8). The short onset-to-death is what makes a **3-day** reported-death lag credible (§4.4). |
 | M3 | Kramer/Meltzer et al., *Projections of epidemic transmission … during an ongoing Ebola virus disease outbreak in Northeastern DRC*, 2019 — https://pmc.ncbi.nlm.nih.gov/articles/PMC6695208/ | Precedent for the exact model class used here: a **negative-binomial, log-link regression of additional cases on the new cases of the previous two and four weeks and the ratio of those counts**, projected at 1 / 2 / 4 / 8 weeks. My level–plus–trend parameterisation is that model in exponential form, with NB errors. |
 | M4 | Bleichrodt/Chowell et al., *Retrospective evaluation of short-term forecast performance of ensemble sub-epidemic frameworks and other time-series models: mpox, 2022-23* — https://pmc.ncbi.nlm.nih.gov/articles/PMC10615009/ | Empirical support for M1: the **unweighted ensemble** sub-epidemic model most often gave the best 95% PI coverage and WIS at 1–4 weeks (e.g. 93.1–96.6% at global scale), beating ARIMA/GAM/SLR/Prophet. Reason to prefer a mixture over a single curve, and to err **wide**. |
 | M5 | Chowell et al., *GrowthPredict* toolbox, Sci Rep 2024 — https://www.nature.com/articles/s41598-024-51852-8 | Phenomenological (GGM/GLM) growth models as the appropriate class for reported-count forecasting at these horizons; the damped-trend device used in §5. |
 | M6 | Roddy/MacNeil et al., *Clinical Manifestations and Case Management … Bundibugyo, Uganda, 2007–2008* — https://pmc.ncbi.nlm.nih.gov/articles/PMC3532309/ | Historical **BDBV** benchmark: 93 putative / 56 lab-confirmed cases, 37 deaths; **overall CFR 25%**, **CFR among hospitalised lab-confirmed 42%**; median onset-to-death 9 d (range 3–20); mean 3.5 d onset-to-presentation. Used for the Uganda new-case CFR prior and as the historical CFR yardstick. |
-| M7 | WHO / CEPI BDBV background (surfaced in search, historical statement only): previous BDBV outbreak CFRs **25–40%** | Historical CFR band. Noted as context — the *reported* CFR in this outbreak sits far above it (§4.5) — not used as a constraint. |
+| M7 | WHO / CEPI BDBV background (surfaced in search, historical statement only): previous BDBV outbreak CFRs **25–40%** | Historical CFR band. Noted as context — the *reported* CFR in this outbreak sits far above it (§4.4) — not used as a constraint. |
 | M8 | Althaus, *Ebola superspreading*, Lancet Infect Dis 2015 — https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(15)70135-0/fulltext | EVD offspring distribution is NB with mean 0.95 (0.57–1.34) and **dispersion k = 0.18 (0.10–0.26)**; 72% of individuals infect no-one. Used for Uganda's cluster-size branching process — replacing the prior's k = 0.40 with the published 0.18, which **fattens** the Uganda upper tail. |
 | M9 | WHO end-of-outbreak criteria (42 days = two maximal 21-day incubation periods after the last case's second negative test / safe burial) — https://www.who.int/docs/default-source/inaugural-who-partners-forum/who-recommended-criteria-for-declaring-the-end-of-the-ebola-virus-disease-outbreak.pdf | The rule against which Uganda's 79 case-free days are assessed (§7.1). |
 
@@ -252,7 +257,7 @@ within noise. The 08-08 week (651) is the only local high and it is 13% above th
 08-08 week. The **contemporaneous** weekly deaths/cases ratio falls 0.555 / 0.561 / 0.557 / 0.510 / **0.469**.
 A log-linear regression of those five ratios on week index gives slope **−0.0432/week**, residual sd 0.0378,
 se 0.0120, **t = −3.6** — significant on a small sample. That divergence (flat cases, falling deaths) is the
-central quantitative fact of this round and it is what §4.5 acts on.
+central quantitative fact of this round and it is what §4.4 acts on.
 
 ### 4.2 Growth: interval-censored fits over nine windows, both metrics
 
@@ -366,7 +371,7 @@ implied by M2. So the pool is inflated by an administrative shortfall, most plau
 reporting (weekly R has been flat at 160–212 while incidence ran 527–651). A naive steady-state argument
 — "resolutions must catch up to incidence, so weekly deaths must rise to 0.60 × 563 ≈ 338" — would therefore
 be reading a reporting backlog as epidemiology. It is **not** in the median. It is one of the two named
-reasons the death upper tail is kept open to +43…+57% (§5, §8.3).
+reasons the death upper tail is kept open to +43…+57% (§5; §8 item 3).
 
 **Cumulative-CFR trajectory, for the band check.** 0.442 (08-01) → 0.456 → 0.470 → 0.479 → 0.482 → **0.481**
 (09-05): it rose through August and has now flattened. Lag-shifted variants at the anchor: D/C(t−5) = 0.513,
@@ -422,7 +427,7 @@ and each is anchored on something in §4:
   specifically because the back-test's realised errors reached −46% and a −20%/week turn would otherwise sit
   outside the 90% band;
 - **resurgence, 0.25** — the 14- and 17-day case fits read +0.019 and +0.012/day; the anchor week rebounded
-  527 → 563; suspected cases in isolation are stable-to-high at 738–869 over the last fortnight (a
+  527 → 563; suspected cases in isolation are stable-to-high — 738–869 across the anchor week, 619–896 across the last fortnight (a
   confirmation-throughput bottleneck would rebound); and the 14,673-strong investigation backlog.
 
 Student-t(5) tails and a mild 0.95/week damping (M5) trim nothing material from the median (the mixture mean
@@ -578,8 +583,8 @@ Resulting posterior probabilities (200,000 draws):
 | P(any new reported death in that window) | 0.049 | 0.018 | 0.021 | 0.025 |
 
 `hi50` (q75) for cumulative cases is **20** at every horizon because P(≥21) never reaches 0.25.
-Cumulative-cases `hi90` = **21 / 22 / 23 / 23** are genuine q95 values. The +1 window carries ~2.4× the
-exposure of any later window (1,265 hidden + ~636 forecast), which is why its per-window event probability
+Cumulative-cases `hi90` = **21 / 22 / 23 / 23** are genuine q95 values. The +1 window carries ~3.4× the
+exposure of any later window (1,265 hidden + ~636 forecast = 1,901, against ~566), which is why its per-window event probability
 is much the largest.
 
 ### 7.3 Two declared floors, and why
@@ -621,10 +626,10 @@ Weekly-new **cases** `hi90` = 1 needs no floor at any horizon (per-window P(≥1
    administrative gap in **recovered** reporting rather than deferred deaths, on the grounds that
    1,881/563 × 7 = 23.4 days exceeds any clinical time-to-outcome in M2. If that is wrong, deaths are low —
    which is why the deaths `hi90` runs to **+43…+57%** of the median increment and why the +4 deaths `hi90`
-   of 4,748 corresponds to ~394 deaths/week sustained.
+   of 4,748 corresponds to ~380 reported deaths/week sustained for a month.
 4. **Reported confirmations are throughput-limited, and that is part of the target.** ~14,700 suspected cases
    were under investigation at the last reading (2026-08-05, now **34 days stale**), and suspected cases in
-   isolation have held at 738–869 through the last fortnight. Because the target is *reported* confirmed
+   isolation have held at 738–869 across the anchor week (619–896 across the fortnight). Because the target is *reported* confirmed
    counts, that backlog is modelled as an **upside** (the dump term, P = 0.231 over the horizon), not netted
    out. The suspected-case columns themselves have not reported since 2026-08-08, so this term rests on a
    month-old stock figure — the thinnest input in the DRC block.
@@ -633,9 +638,11 @@ Weekly-new **cases** `hi90` = 1 needs no floor at any horizon (per-window P(≥1
    modelled days, and its band is wider than it would be with a floor. If the 09-06/07/08 SitReps turn out to
    have run at the observed 09-03/04/05 rate (~87/day), the +1 median of 636 will prove low by ~3%.
 6. **The dump size distribution is one observation.** Hazard 0.0090/day is defensible from 1 event in 115
-   days; median 280 is the observed excess; **log-sd 0.55 is a judgement, not an estimate.** The right tail of
-   the cases forecast is materially sensitive to it: removing the dump term entirely would pull the +4 `hi90`
-   down by roughly 200 cases.
+   days; median 280 is the observed excess; **log-sd 0.55 is a judgement, not an estimate.** The right tail of the cases
+   forecast is sensitive to it, though less than one might fear — measured by re-running with the hazard set
+   to zero (60,000 draws): the +4 cases `hi90` falls 10,416 → **10,281** (−135), the +1 `hi90` 7,494 →
+   **7,405** (−89), the +4 deaths `hi90` 4,748 → **4,641** (−107), and the +4 cases median 8,916 → **8,831**
+   (−85).
 7. **Deaths and cases are coupled more loosely in the model than in the data, on purpose.** The simulated
    draw-by-draw weekly deaths/cases ratio has cv 0.166 (+1) to 0.209 (+4) and correlation 0.73 → 0.90, while
    the *observed* ratio cv over the last five weeks is 0.068. A tightly-coupled specification (passing
@@ -685,10 +692,10 @@ anchors from `data/processed/` by its own rules: **334 checks, all pass.**
 
 *R sanity check in full.* With a gamma generation interval of shape (15.3/9.3)² = 2.708 and scale
 9.3²/15.3 = 5.653 (M2), `R = (1 + r·scale)^shape`. The median weekly case path (+1 normalised from 8 days to
-7) gives r = −0.0036, +0.0051, −0.0034, −0.0056 /day across the four steps and **R = 0.975, 1.037, 0.977,
+7) gives r = −0.00166, +0.00242, −0.00152, −0.00257 /day across the four steps and **R = 0.975, 1.037, 0.977,
 0.961** — a forecast sitting essentially on the epidemic threshold, which is what a five-week plateau means.
-The growth mixture as a whole spans R ≈ **0.80** (decline regime centre) to **1.32** (resurgence regime
-centre), with the rapid-control component reaching R ≈ 0.62.
+The growth mixture's four regime centres map to R = **0.985** (plateau), **0.787** (decline onset),
+**0.572** (rapid control) and **1.318** (resurgence).
 
 ---
 
