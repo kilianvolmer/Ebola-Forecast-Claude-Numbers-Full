@@ -285,12 +285,17 @@ for key in ("cases", "deaths"):
 print("\n" + "=" * 78)
 print("(d) CFR triangulation for r")
 print("=" * 78)
-# in-repo anchors.  rho_c / rho_d from forecasts/underreporting/2026-09-01_full.csv
-# (quantity = reporting_rate, DRC anchor 2026-08-28 -- one run stale).
-# p_bench and p_obs from reasoning/2026-09-01_underreporting-full.md.
+# in-repo anchors.  rho_c / rho_d from the SAME-DATE
+# forecasts/underreporting/2026-09-08_full.csv (quantity = reporting_rate, DRC
+# anchor 2026-09-05 -- exactly this run's DRC anchor).  p_bench and p_obs are
+# carried from reasoning/2026-09-01_underreporting-full.md, because no
+# 2026-09-08 write-up of the undercount estimator exists in the repo at run
+# time; note rho_d/rho_c = 0.761/0.597 = 1.275 reproduces p_obs/p_bench =
+# 0.511/0.400 = 1.278, so the carried pair is consistent with the same-date
+# reporting rates.
 P_BENCH = 0.400      # pooled CFR of the two prior Bundibugyo-virus outbreaks
 P_OBS = 0.511        # delay-adjusted CFR among ascertained cases (90% .424-.597)
-RHO_C, RHO_D = 0.600, 0.754
+RHO_C, RHO_D = 0.597, 0.761
 TAU = 9.0 / 7.0      # onset->death ~9 d (WHO Ebola Response Team 2014, full text)
 
 

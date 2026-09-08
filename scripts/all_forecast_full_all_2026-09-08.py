@@ -112,19 +112,36 @@ def beta_ppf(u, a, b):
         if _betainc(a, b, mid) < u: lo = mid
         else: hi = mid
     return 0.5 * (lo + hi)
+def _b_for_median(a, med):
+    """given a, solve b so that the Beta(a,b) MEDIAN equals med exactly (bisection)."""
+    lo, hi = 1e-3, 400.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if beta_ppf(0.50, a, mid) > med: lo = mid     # bigger b -> smaller median
+        else: hi = mid
+    return 0.5 * (lo + hi)
+
 def fit_beta(med, p05, p95):
-    """least-squares fit of Beta(a,b) to a target median and 5/95 percentiles."""
+    """Fit Beta(a,b) to a target median and 5/95 percentiles.
+    b is solved so the MEDIAN is exact for every candidate a; a is then chosen to
+    match the 90% interval.  Median error is therefore ~0 by construction."""
     best, ba, bb = 1e9, 1.0, 1.0
-    a = 0.6
-    while a < 90.0:
-        b = a * (1 - med) / med          # keeps the mean near the target
-        for bs in (b * 0.80, b * 0.88, b * 0.94, b, b * 1.06, b * 1.12, b * 1.20):
-            if bs <= 0: continue
-            e = ((beta_ppf(0.50, a, bs) - med) ** 2 * 4.0
-                 + (beta_ppf(0.05, a, bs) - p05) ** 2
-                 + (beta_ppf(0.95, a, bs) - p95) ** 2)
-            if e < best: best, ba, bb = e, a, bs
-        a *= 1.02
+    a = 1.0
+    while a < 60.0:
+        b = _b_for_median(a, med)
+        e = ((beta_ppf(0.05, a, b) - p05) ** 2 + (beta_ppf(0.95, a, b) - p95) ** 2)
+        if e < best: best, ba, bb = e, a, b
+        a *= 1.01
+    # local refinement around the winner
+    step = ba * 0.01
+    for _ in range(30):
+        improved = False
+        for cand in (ba - step, ba + step):
+            if cand <= 0.2: continue
+            b = _b_for_median(cand, med)
+            e = ((beta_ppf(0.05, cand, b) - p05) ** 2 + (beta_ppf(0.95, cand, b) - p95) ** 2)
+            if e < best: best, ba, bb, improved = e, cand, b, True
+        if not improved: step *= 0.5
     return ba, bb
 
 RHO_TARGET = {
@@ -227,6 +244,15 @@ acc = {
 }
 ug_case_blocks = []      # per-draw list of 4 block case counts (for turning points)
 ug_death_blocks = []
+# regime tallies, filled from the SAME draws as the numbers (one simulation, one story)
+tp_counts = {i: dict(continued_trend=0, reacceleration=0, plateau=0, peak_decline=0) for i in range(4)}
+tp_counts_d = {i: dict(continued_trend=0, reacceleration=0, plateau=0, peak_decline=0) for i in range(4)}
+# regime bands, re-cut because the CURRENT regime is itself near-flat (reasoning §5)
+CT_LO, CT_HI = 0.008, 0.055      # continued_trend  : the current mild-growth regime persists
+PL_LO = -0.035                   # plateau          : net near-zero change
+                                 # reacceleration   : ln a >= CT_HI
+                                 # peak_decline     : ln a < PL_LO and still falling at the endpoint
+assert CT_LO < LN_G < CT_HI, (CT_LO, LN_G, CT_HI)
 
 for _ in range(N):
     # --- latent weekly log-growth path (AR(1) + two-sided regime shock)
@@ -234,7 +260,6 @@ for _ in range(N):
     x[1] = rnorm(X1_MU, X1_SD)
     m = rnorm(M_MU, M_SD)
     for k in range(2, 6):
-        x[k] = AR * x[k - 1] + (1 - AR) * m / (1 - AR) * (1 - AR) + rnorm(0, STEP_SD)
         x[k] = AR * x[k - 1] + 0.38 * m + rnorm(0, STEP_SD)
     u = random.random()
     if u < P_UP:
@@ -247,7 +272,7 @@ for _ in range(N):
     # --- daily latent incidence
     l0 = math.exp(rnorm(math.log(L0), L0_LNSD))
     lam = {}
-    for t in range(-14, 1):                       # realised recent rate for the death lag
+    for t in range(-21, 1):                       # realised recent rate for the death lag
         lam[t] = (l0 / 7.0) * math.exp(t * LN_G / 7.0)
     cum = 0.0
     for t in range(1, 30):
@@ -256,7 +281,11 @@ for _ in range(N):
         lam[t] = (l0 / 7.0) * math.exp(cum)
 
     # --- trailing-7-day latent level at each horizon endpoint (the weekly surveillance read)
+    #     classified into the four regimes on the SAME draw that produces the counts
     L7_0 = sum(lam[t] for t in range(-6, 1))
+    def _dlev(d):     # lagged 0.60/0.40 death level, the same latent path (phi cancels)
+        return sum(0.60 * lam[t] + 0.40 * lam[t - 7] for t in range(d - 6, d + 1))
+    D7_0 = _dlev(0)
     a_k, L7_k = [], []
     for i, d in enumerate(DFA):
         s = sum(lam[t] for t in range(d - 6, d + 1))
@@ -264,7 +293,20 @@ for _ in range(N):
         a_k.append((s / L7_0) ** (7.0 / d))
         acc["L7"][i].append(s)
         acc["a"][i].append(a_k[-1])
-        acc["enext"][i].append(math.exp(x[min(5, i + 2)]))
+        en = math.exp(x[min(5, i + 2)])
+        acc["enext"][i].append(en)
+        la = math.log(s / L7_0) * 7.0 / d
+        if la >= CT_HI:      tp_counts[i]["reacceleration"] += 1
+        elif la >= CT_LO:    tp_counts[i]["continued_trend"] += 1
+        elif la >= PL_LO:    tp_counts[i]["plateau"] += 1
+        elif en <= 1.02:     tp_counts[i]["peak_decline"] += 1
+        else:                tp_counts[i]["plateau"] += 1   # dropped then bottomed out
+        lad = math.log(_dlev(d) / D7_0) * 7.0 / d
+        if lad >= CT_HI:     tp_counts_d[i]["reacceleration"] += 1
+        elif lad >= CT_LO:   tp_counts_d[i]["continued_trend"] += 1
+        elif lad >= PL_LO:   tp_counts_d[i]["plateau"] += 1
+        elif en <= 1.02:     tp_counts_d[i]["peak_decline"] += 1
+        else:                tp_counts_d[i]["plateau"] += 1
 
     # --- observation layer: DRC
     asc = 1.0

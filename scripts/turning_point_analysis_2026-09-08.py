@@ -378,29 +378,45 @@ print("\nhorizons:", [(f"+{i+1}", str(d), d.strftime("%A"), (d - ANCHOR).days)
 # ============================================================================
 # 9. FORWARD REGIME SIMULATION
 # ============================================================================
-# Reference ("now") weekly log-growth d_ref = log-linear slope through the last
-# FOUR trailing-7 block levels.  Weekly resolution is robust to the daily
-# reporting lumpiness that makes the 7-14 day OLS-on-logs fits unstable
-# (dispersion phi ~ 3-4), and four blocks ~ two generation intervals.
-# s_d spans the disagreement between the 1-, 2-, 3- and 4-week backward views,
+# Reference ("now") weekly log-growth d_ref = MEDIAN of seven weekly-resolution
+# views of the current trend: the 1-, 2-, 3- and 4-week backward spans and the
+# log-linear slopes through the last 3, 4 and 5 trailing-7 block levels.
+# Weekly resolution is used because the daily series is strongly overdispersed
+# (phi ~ 2-4), which makes the 7-14 day OLS-on-logs fits swing by a factor of
+# 1.4/week between adjacent windows.  A median across views is a robust
+# (Theil-Sen-like) summary; s_d is the spread across views, and it is wide
 # because the anchor state is genuinely ambiguous between "shallow post-peak
-# decline" (3-4 week view) and "stalled / rising" (1-week view).
+# decline" (3-4 week views) and "stalled / rising" (1-week and 10-14 day views).
 def ref_growth(k):
-    prim = BLK[k][4]["slope"]
-    views = [SPAN[k][j] for j in (1, 2, 3, 4)] + [BLK[k][3]["slope"], BLK[k][5]["slope"]]
+    views = [SPAN[k][j] for j in (1, 2, 3, 4)] + [BLK[k][nb]["slope"] for nb in (3, 4, 5)]
+    prim = float(np.median(views))
     s = max(BLK[k][4]["se"], float(np.std(views, ddof=1)))
     return prim, s, views
 
 d_cases, s_cases, views_c = ref_growth("cases")
 d_deaths, s_deaths, views_d = ref_growth("deaths")
-print(f"\nreference weekly log-growth (d_ref):")
+print(f"\nreference weekly log-growth (d_ref = median of 7 weekly-resolution views):")
 print(f"  cases  d={d_cases:+.4f} (x{math.exp(d_cases):.3f})  s_d={s_cases:.4f}  "
       f"views={[round(v,4) for v in views_c]}")
 print(f"  deaths d={d_deaths:+.4f} (x{math.exp(d_deaths):.3f})  s_d={s_deaths:.4f}  "
       f"views={[round(v,4) for v in views_d]}")
 
-TAU_G = 0.12                 # tolerance on local weekly log-growth
-TAU_N0 = 0.12                # tolerance on net log level at +1, scaling sqrt(k)
+# Regime gates.  TAU_G is the half-width of the "same drift persists" band on
+# the horizon week's local growth (~0.6 sd of the observed week-over-week log
+# ratio); TAU_N0 the net-log-level tolerance at +1, growing as sqrt(k) with
+# accumulating weekly noise.  THETA_UP = +0.05/wk and THETA_DN = -0.07/wk are
+# Rt-anchored: with the gamma GI (15.3 d, SD 9.3 d) they correspond to
+# R_WL = 1.11 and 0.85, so "reacceleration" means genuinely supercritical
+# rather than a wobble across R = 1, and "peak_decline" a decisive descent.
+TAU_G = 0.09
+TAU_N0 = 0.12
+THETA_UP, THETA_DN = 0.05, -0.07
+LVL_UP, LVL_DN = 0.15, -0.12
+print(f"  gates: tau_g={TAU_G} tau_N0={TAU_N0} theta_up={THETA_UP} "
+      f"(R_WL={wl_R(THETA_UP/7):.3f}) theta_dn={THETA_DN} (R_WL={wl_R(THETA_DN/7):.3f})")
+for lab, d in (("cases", d_cases), ("deaths", d_deaths)):
+    print(f"  {lab}: continuation g={d:+.4f} sits inside the continued_trend band "
+          f"[{d-TAU_G:+.4f},{d+TAU_G:+.4f}] -> the status quo is 'no substantial change'")
 MU_C, MU_S = -0.045, 0.050   # mature-response attractor (Rt~0.9, GI 15.3 d)
 PHI = 0.55                   # weekly persistence of the growth state
 SIG = 0.09                   # weekly innovation sd in log-growth
@@ -456,10 +472,10 @@ def simulate(nsim=300000, seed=20260908, d_c=None, d_d=None, s_c=None, s_d=None,
             tN = tau_n0 * math.sqrt(k)
             dev_g, dev_N = gg - dref, NN - k * dref
             ct = (np.abs(dev_g) <= tau_g) & (np.abs(dev_N) <= tN)
-            up = (~ct) & ((dev_N > tN) | ((dev_g > tau_g) & (dev_N > -tN)))
+            up = (~ct) & ((dev_N > tN) | ((dev_g > tau_g) & (dev_N >= -tN)))
             dn = (~ct) & (~up)
-            reac = up & ((NN >= 0.10) | (gg >= 0.07))
-            pdec = dn & (NN <= -0.15) & (gg <= -0.04)
+            reac = up & (((gg >= THETA_UP) & (NN >= 0.0)) | (NN >= LVL_UP))
+            pdec = dn & (NN <= LVL_DN) & (gg <= THETA_DN)
             plat = (up & ~reac) | (dn & ~pdec)
             out[m][k] = dict(continued_trend=float(ct.mean()), plateau=float(plat.mean()),
                              peak_decline=float(pdec.mean()), reacceleration=float(reac.mean()))
@@ -477,17 +493,20 @@ for m in ("cases", "deaths"):
 print("\nsensitivity sweeps (any_substantial_change by horizon):")
 SENS = {}
 sweeps = [
-    ("d_ref = 1-week span (+the uptick)", dict(d_c=SPAN["cases"][1], d_d=SPAN["deaths"][1])),
-    ("d_ref = 3-week span", dict(d_c=SPAN["cases"][3], d_d=SPAN["deaths"][3])),
+    ("d_ref = 1-week span (the uptick)", dict(d_c=SPAN["cases"][1], d_d=SPAN["deaths"][1])),
+    ("d_ref = 3-week span (steepest)", dict(d_c=SPAN["cases"][3], d_d=SPAN["deaths"][3])),
+    ("d_ref = 4-block slope", dict(d_c=BLK["cases"][4]["slope"], d_d=BLK["deaths"][4]["slope"])),
+    ("d_ref = 5-block slope", dict(d_c=BLK["cases"][5]["slope"], d_d=BLK["deaths"][5]["slope"])),
     ("d_ref = 21d Poisson GLM", dict(d_c=7 * FITS["cases"][21]["r_glm"], d_d=7 * FITS["deaths"][21]["r_glm"])),
+    ("d_ref = 28d Poisson GLM", dict(d_c=7 * FITS["cases"][28]["r_glm"], d_d=7 * FITS["deaths"][28]["r_glm"])),
     ("mu = -0.02 (weaker control)", dict(mu_c=-0.02)),
     ("mu = -0.08 (stronger control)", dict(mu_c=-0.08)),
     ("sigma = 0.13", dict(sig=0.13)),
     ("no jumps", dict(p_up=0.0, p_dn=0.0)),
     ("jumps doubled", dict(p_up=0.12, p_dn=0.14)),
     ("obs noise 0.10", dict(obs=0.10)),
-    ("tolerance bands +50%", dict(tau_g=0.18, tau_n0=0.18)),
-    ("tolerance bands -33%", dict(tau_g=0.08, tau_n0=0.08)),
+    ("tolerance bands +50%", dict(tau_g=0.135, tau_n0=0.18)),
+    ("tolerance bands -33%", dict(tau_g=0.06, tau_n0=0.08)),
     ("s_d halved", dict(s_c=s_cases / 2, s_d=s_deaths / 2)),
     ("death coupling alpha=0.4", dict(alpha=0.4)),
 ]

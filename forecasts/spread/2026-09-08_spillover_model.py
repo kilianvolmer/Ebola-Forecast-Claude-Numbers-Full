@@ -1292,26 +1292,40 @@ def main():
         r, _, _, pt = run(prm or params, kappa or cal["kappa"], spx or sp,
                           regs or REGIMES, ensemble=ens)
         return any_independent(r if ens else pt, "imported_case", 3)
-    print(f"  published (ensemble)                     "
-          f"{any4():.3f}")
-    print(f"  point projection, no V4 ensemble          {any4(ens=False):.3f}")
+    print(f"  published (V4 ensemble)                       {any4():.3f}")
+    print(f"  point projection, no V4 ensemble              "
+          f"{any4(ens=False):.3f}   <- the Jensen correction is negligible "
+          f"here because P = 1-exp(-lambda) ~ lambda at these hazards")
     for lab, regs in (("erosion 0.15 (two rounds ago)",
                        [("h", 0.83, 1.0), ("e", 0.15, 4.0), ("c", 0.02, 8.0)]),
-                      ("erosion 0.18 (last week)",
+                      ("erosion 0.18 (last week's V6)",
                        [("h", 0.80, 1.0), ("e", 0.18, 4.0), ("c", 0.02, 8.0)]),
                       ("erosion 0.25",
-                       [("h", 0.73, 0.0 + 1.0), ("e", 0.25, 4.0),
-                        ("c", 0.02, 8.0)])):
-        print(f"  {lab:41s} {any4(regs=regs):.3f}")
-    print(f"  no V3 bias correction                     "
-          f"{any4(kappa=cal['kappa']/sp['bias_f']*1.0):.3f}  "
-          f"(scales source pressure by 1/{sp['bias_f']:.3f})")
-    print(f"  no V5 detection uplift                    "
+                       [("h", 0.73, 1.0), ("e", 0.25, 4.0), ("c", 0.02, 8.0)])):
+        print(f"  {lab:45s} {any4(regs=regs):.3f}")
+    print(f"  no V3 bias correction                         "
+          f"{any4(kappa=cal['kappa'] / sp['bias_f']):.3f}   "
+          f"(source pressure x 1/{sp['bias_f']:.3f})")
+    print(f"  full-strength V3 bias correction              "
+          f"{any4(kappa=cal['kappa'] * sp['bias_f']):.3f}")
+    print(f"  no V5 detection uplift                        "
           f"{any4(prm=build_params(uplift={})):.3f}")
-    nc = dict(sp)
-    print(f"  naive 6/7 pro-rate instead of V2 (proj x "
-          f"{(sp['part_raw']*7/sp['part_days'])/sp['inc'][-1]:.4f} on the last "
-          f"fit point)")
+
+    def rescaled(f):
+        s = dict(sp)
+        s["proj_scaled"] = [p * f for p in sp["proj_scaled"]]
+        s["ens"] = [[p * f for p in e] for e in sp["ens"]]
+        return s
+    naive_f = (sp["part_raw"] * 7 / sp["part_days"]) / sp["inc"][-1]
+    print(f"  naive 6/7 pro-rate instead of V2              "
+          f"{any4(spx=rescaled(naive_f)):.3f}   "
+          f"(last fit point 577 -> 588, source pressure x {naive_f:.4f})")
+    flat_f = sp["inc"][-1] * sum(WEEK_DAYS) / 7.0 / sp["point_tot"]
+    print(f"  flat at the nowcast rate (82.4/day)           "
+          f"{any4(spx=rescaled(flat_f)):.3f}   "
+          f"(if the rebound is the trend, not a blip; x {flat_f:.3f})")
+    print(f"  source pressure -25% / +25%                   "
+          f"{any4(spx=rescaled(0.75)):.3f} / {any4(spx=rescaled(1.25)):.3f}")
 
     # ---------------------------------------------------------- scenario
     print("\n== SCENARIO (printed only, NOT the published CSV) ==")

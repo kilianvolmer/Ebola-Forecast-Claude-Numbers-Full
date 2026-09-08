@@ -141,11 +141,11 @@ def gamma_cdf(t, mean, cv):
 # imported from the dedicated permanent-undercount estimator's in-repo output
 # (quantity = underreporting_rate), preferring a SAME-DATE file so the section-8
 # bridge is exact and falling back to the newest earlier file with an explicit
-# staleness flag.  This run DOES fall back: no forecasts/underreporting/
-# 2026-09-08_full.csv exists at run time, so the 2026-09-01 file is used (DRC
-# anchor 2026-08-28, eight days before this run's DRC anchor 2026-09-05;
-# Uganda 2026-07-28, the same frozen dashboard stamp).  Medians are taken
-# verbatim and the Beta sd is inflated x1.10 for the one-run lag.
+# staleness flag.  This run does NOT fall back: forecasts/underreporting/
+# 2026-09-08_full.csv exists and its DRC anchor (2026-09-05) is EXACTLY this
+# run's DRC anchor, with Uganda on the same frozen 2026-07-28 dashboard stamp.
+# So the section-8 bridge is exact and STALE_SD_INFLATE is not applied.
+# Medians are taken verbatim either way.
 STALE_SD_INFLATE = 1.10
 
 
@@ -203,15 +203,18 @@ def wn_beta(country, metric):
 #    per-day increments 1.010 (21 d) / 0.966 (28 d) / 0.995 (35 d) for cases and
 #    0.906 / 0.892 / 0.939 for deaths; NNLS Tikhonov deconvolution 1.03-1.05 for
 #    both metrics, invariant across lambda in [0.001, 0.15]; CFR-triangulation
-#    optima 1.050 (current week), 0.990 (previous week), 0.970 (4-week pooled),
-#    0.975 (8-week pooled de-dumped).  The strict minimax over the current-week
-#    and 4-week-pooled variants is r = 1.007 (worst residual 5.75%); 0.980 is
-#    published instead because it sits inside the cluster formed by the three
-#    POOLED / previous-week CFR optima (0.970-0.990) and the case regressions
-#    (0.966-1.010), and the single-week optimum of 1.050 rests on one week's
-#    death:case ratio (0.4689) that is 11% below the 4-week pool.  Section (e)
-#    of the calibration shows C_0 moves by 0.003 across r in [0.90, 1.05], so
-#    this is a soft judgement for the CSV and a hard one only for the counts.
+#    optima (against the SAME-DATE rho_c = 0.597 / rho_d = 0.761) 1.060 for the
+#    current week, 1.000 for the previous week, 0.980 for the 4-week pool and
+#    0.985 for the 8-week de-dumped pool.  The strict minimax over the
+#    current-week and 4-week-pooled variants is r = 1.016 (worst residual
+#    5.68%); 0.980 is published instead because it is the EXACT optimum of the
+#    4-week pooled variant (residual 0.22%), sits inside the stable cluster
+#    formed with the 8-week pool (0.985) and the previous week (1.000), and the
+#    single-week optimum of 1.060 rests on one week's death:case ratio (0.4689)
+#    that is 11% below the 4-week pool and is largely a case-side numerator
+#    effect.  Section (e) of the calibration shows C_0 moves by 0.003 across
+#    r in [0.90, 1.05], so this is a soft judgement for the CSV and a hard one
+#    only for the implied counts.
 #  * DRC cases w2 0.170 -> 0.155, mu1 and mu2 held (7.2 / 24.0); mu1's 90% band
 #    TIGHTENED 5.3-10.2 -> 5.6-9.6 and w2's sd 0.075 -> 0.070.  Mean delay
 #    10.06 -> 9.80 d.  Evidence:
