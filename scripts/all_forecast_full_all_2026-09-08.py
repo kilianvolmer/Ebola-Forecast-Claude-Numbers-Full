@@ -686,9 +686,14 @@ for country in ("DRC", "Uganda"):
             f"pd {P[i]['peak_decline']:.2f} re {P[i]['reacceleration']:.2f} "
             f"asc {1-P[i]['continued_trend']:.2f}" for i in range(4)))
 print("  median a_k (DRC cases, weekly-equivalent):",
-      [round(math.exp(q(sorted(p[0][i] for p in lat_paths), 0.50)), 4) for i in range(4)])
-print("  P(level materially below now) = plateau? no -> peak_decline only:",
+      [round(q(acc["a"][i], 0.50), 4) for i in range(4)])
+print("  P(level within ~+-5% of today) = continued_trend + plateau:",
+      [round(TP[("DRC","cases")][i]["continued_trend"] + TP[("DRC","cases")][i]["plateau"], 2)
+       for i in range(4)])
+print("  P(level materially below today) = peak_decline:",
       [round(TP[("DRC","cases")][i]["peak_decline"], 2) for i in range(4)])
+print("  P(level materially above today) = reacceleration:",
+      [round(TP[("DRC","cases")][i]["reacceleration"], 2) for i in range(4)])
 
 print("\nSPILLOVER")
 print(f"  not-yet-elapsed share of the 3 most recent weeks = {NOT_ELAPSED:.4f} k cases")
