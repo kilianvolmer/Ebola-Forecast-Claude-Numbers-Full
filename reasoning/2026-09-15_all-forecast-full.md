@@ -670,7 +670,7 @@ steps up ~2% once and then flattens is the coherent central path for that regime
 0.4858** — inside the BDBV historical band (source 1: 0.30–0.50) at every horizon, though near its top
 edge, and well below this outbreak's own resolved-outcome 0.670. The *incremental* reported
 death:case ratio over the forecast window is 1,264/2,556 = **0.4945**, which sits below the lagged
-cumulative ratios (lag-5 0.5143, lag-7 0.5262) but squarely among the recent *weekly* solves (0.4953,
+cumulative ratios (lag-5 0.5143, lag-7 0.5262) but squarely among the recent *weekly* solves (0.4946,
 0.4997) and just below the rolling-7 D/C at the anchor (0.5034). **Corrected for the §6 ascertainment
 gap the implied true CFR is 0.4945 × ρ_cases/ρ_deaths = 0.4945 × 0.666/0.737 = 0.4469** — upper-middle
 of the CEPI band, and almost identical to last round's 0.4372 despite every input moving. That is the
