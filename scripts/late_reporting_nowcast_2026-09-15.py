@@ -146,11 +146,12 @@ def gamma_cdf(t, mean, cv):
 # imported from the dedicated permanent-undercount estimator's in-repo output
 # (quantity = underreporting_rate), preferring a SAME-DATE file so the section-8
 # bridge is exact and falling back to the newest earlier file with an explicit
-# staleness flag.  THIS RUN FALLS BACK: no forecasts/underreporting/2026-09-15
-# file exists at run time, so 2026-09-08_full.csv is used.  Its DRC anchor is
-# 2026-09-05, one week behind this run's 2026-09-12; its Uganda anchor
-# (2026-07-28) is IDENTICAL to this run's, so the inflation below is purely
-# conservative on the Uganda side.  Medians are taken verbatim either way.
+# staleness flag.  THIS RUN DOES NOT FALL BACK:
+# forecasts/underreporting/2026-09-15_full.csv exists, so STALE_SD_INFLATE is
+# not applied.  Note its DRC anchor is 2026-09-10, two days behind this run's
+# 2026-09-12 -- that estimator deliberately anchors on the GitHub mirror's last
+# date rather than on the two provisional INSP grid-scrape days (09-11, 09-12).
+# Its Uganda anchor (2026-07-28) is identical to this run's.
 STALE_SD_INFLATE = 1.10
 
 
@@ -198,12 +199,14 @@ def wn_beta(country, metric):
 #  scripts/late_reporting_triangle_2026-09-15.py,
 #  scripts/late_reporting_calibration_2026-09-15.py):
 #
-#  * growth r 0.980 -> 0.987, 90% band 0.86-1.12 -> 0.87-1.12.  This is the
+#  * growth r 0.980 -> 0.989, 90% band 0.86-1.12 -> 0.87-1.12.  This is the
 #    STRICT MINIMAX over the current-week and 4-week-pooled CFR variants, and
-#    unlike last run the minimax is publishable: its worst residual is 0.72%
+#    unlike last run the minimax is publishable: its worst residual is 0.71%
 #    (last run 5.68%), because the variant optima have converged -- current week
-#    0.990 (residual 0.16%), 4-week pooled 0.980 (0.37%), 8-week de-dumped pool
-#    0.975 (0.16%), previous week 1.040 (0.00%).  Last run the current-week
+#    0.995 (residual 0.20%), 4-week pooled 0.985 (0.01%), 8-week de-dumped pool
+#    0.980 (0.22%), previous week 1.045 (0.28%).  All five variants are computed
+#    against the SAME-DATE rho_c = 0.597 / rho_d = 0.764 and p_bench = 0.390 /
+#    p_obs = 0.5066 of reasoning/2026-09-15_underreporting-full.md.  Last run the current-week
 #    optimum was an outlying 1.060 driven by one week's death:case ratio of
 #    0.4689; that ratio rebounded to 0.5034 this week and the outlier is gone.
 #    Corroborating reads: naive per-day report-flow ratios cases 1.059 / deaths
@@ -280,7 +283,7 @@ SPECS = {
         w2=(0.145, 0.065),
         w_never=wn_beta("DRC", "cases"),
         cadence="drc",
-        growth=(0.987, 0.87, 1.12),
+        growth=(0.989, 0.87, 1.12),
     ),
     ("DRC", "deaths"): dict(
         mu1=(5.0, 3.0, 7.5), cv1=(0.70, 0.50, 0.95),
@@ -288,7 +291,7 @@ SPECS = {
         w2=(0.390, 0.100),
         w_never=wn_beta("DRC", "deaths"),
         cadence="drc",
-        growth=(0.987, 0.87, 1.12),
+        growth=(0.989, 0.87, 1.12),
     ),
     ("Uganda", "cases"): dict(
         mu1=(5.0, 3.5, 8.0), cv1=(0.60, 0.45, 0.85),
@@ -296,7 +299,7 @@ SPECS = {
         w2=(0.10, 0.05),
         w_never=wn_beta("Uganda", "cases"),
         cadence="uganda",
-        growth=(0.987, 0.85, 1.15),
+        growth=(0.989, 0.85, 1.15),
     ),
     ("Uganda", "deaths"): dict(
         mu1=(6.0, 4.0, 9.0), cv1=(0.60, 0.45, 0.85),
@@ -304,7 +307,7 @@ SPECS = {
         w2=(0.32, 0.10),
         w_never=wn_beta("Uganda", "deaths"),
         cadence="uganda",
-        growth=(0.987, 0.85, 1.15),
+        growth=(0.989, 0.85, 1.15),
     ),
 }
 
@@ -531,10 +534,10 @@ def main():
     # No batch dump was detected inside the cohort week (nor in the 52 days
     # before it) for either metric.
     #   N_eventually_reported(W) = R_W / M ; N_true(W) = that / (1 - w_never)
-    # with M = sum_j q_j r^-j from the calibration script; at r = 0.987,
-    # M_cases = 1.019 and M_deaths = 1.021.
-    flows = {("DRC", "cases"): (596, 1.019, "both boundaries observed, 7/7 days"),
-             ("DRC", "deaths"): (300, 1.021, "both boundaries observed, 7/7 days")}
+    # with M = sum_j q_j r^-j from the calibration script; at r = 0.989,
+    # M_cases = 1.016 and M_deaths = 1.017.
+    flows = {("DRC", "cases"): (596, 1.016, "both boundaries observed, 7/7 days"),
+             ("DRC", "deaths"): (300, 1.017, "both boundaries observed, 7/7 days")}
     print()
     print("Implied counts for the current-week (2026-09-06..2026-09-12) cohort")
     for (c, m), s in summary.items():

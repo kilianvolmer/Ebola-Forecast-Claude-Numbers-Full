@@ -11,8 +11,8 @@ Verifies, for every row and every (country, metric):
   * still_unreported non-increasing in k;
   * horizons and horizon_week_endings are the right weekly grid off
     current_week_ending;
-  * the still_+4 bridge exceeds the imported permanent undercount from
-    forecasts/underreporting/2026-09-08_full.csv (it must: residual at four
+  * the still_+4 bridge exceeds the imported permanent undercount from the
+    SAME-DATE forecasts/underreporting/2026-09-15_full.csv (it must: residual at four
     weeks = permanent loss + whatever is still in the pipeline);
   * the (country, metric, quantity, horizon) row ORDER is byte-identical to the
     previous run's file, so the schema/ordering contract is preserved.
@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path("/home/user/Ebola-Forecast-Claude-Numbers-Full")
 CSVP = ROOT / "forecasts/future_underreporting/2026-09-15_full.csv"
 PREV = ROOT / "forecasts/future_underreporting/2026-09-08_full.csv"
-UNDER = ROOT / "forecasts/underreporting/2026-09-08_full.csv"
+UNDER = ROOT / "forecasts/underreporting/2026-09-15_full.csv"
 
 HEADER = ["forecast_date", "anchor_date", "current_week_ending", "country",
           "metric", "quantity", "horizon", "horizon_week_ending",
