@@ -559,8 +559,8 @@ de-spiked weekly series:
 | 2026-08-16 | 367.0 / 615.6 | 0.5962 |
 | 2026-08-23 | 302.0 / 593.8 | 0.5086 |
 | 2026-08-30 | 270.0 / 534.8 | 0.5049 |
-| 2026-09-06 | 276.0 / 557.2 | 0.4953 |
-| 2026-09-13 | 293.5 / 587.5 | **0.4997** |
+| 2026-09-06 | 276.0 / 558.0 | 0.4946 |
+| 2026-09-13 | 293.5 / 587.3 | **0.4997** |
 | 4-week aggregate | 1,141.5 / 2,273.9 | **0.5020** |
 | 2-week aggregate | 569.5 / 1,145.3 | **0.4973** |
 
@@ -681,7 +681,7 @@ deaths*, not because BDBV has become more lethal.
 `lo90` ≥ anchor is checked) and the median cumulative is re-set to anchor + Σ median weekly-new
 exactly. Cumulative-case 90% width widens **692 → 1,185 → 1,867 → 2,790**; the `+4` cumulative-case
 90% interval is **8,804–11,594**. New-count 90% width widens monotonically on a **7-day-equivalent**
-basis (cases 606 → 759 → 949 → 1,189; deaths 306 → 365 → 445 → 550) and in relative terms. In raw
+basis (cases 606 → 759 → 949 → 1,189; deaths 305 → 365 → 445 → 550) and in relative terms. In raw
 absolute terms the `+1` block is *wider* than a 7-day block would be purely because it is 8 days long
 — the 7-day-equivalent column is the like-for-like one. Against last round the +1 7-day-equivalent
 90% width rises 583 → **606** (+4%), which is the higher level (593 vs 567) carried through an
@@ -768,7 +768,7 @@ so label-by-label numbers are not like-for-like. The like-for-like statement is:
 
 | | +1 | +2 | +3 | +4 |
 |---|---|---|---|---|
-| P(level within ~±5.5%/week of today) = continued_trend + plateau | **0.59** | 0.53 | 0.50 | **0.49** |
+| P(level inside the flat band, a_k ∈ [0.966, 1.081)) = continued_trend + plateau | **0.59** | 0.53 | 0.50 | **0.49** |
 | P(level materially below today) = peak_decline | **0.17** | 0.21 | 0.24 | **0.26** |
 | P(level materially above today) = reacceleration | **0.24** | 0.26 | 0.26 | **0.25** |
 
@@ -1066,7 +1066,7 @@ plateau/peak_decline". The published distribution does **both, in the right orde
 The median `a_k` (1.0282 / 1.0217 / 1.0167 / 1.0126) lies in `continued_trend` at +1 and in `plateau`
 at +2/+3/+4, and the modal published regime matches at every horizon (within 0.01 at +1). **No turning
 point is imposed in §4 because §5 does not support one**, and no regime is allowed to dominate: the
-maximum single-regime probability across all 16 DRC cells is 0.35.
+maximum single-regime probability across the 16 DRC-case cells is **0.30**.
 
 ### 9.2 Numbers ↔ underreporting
 
