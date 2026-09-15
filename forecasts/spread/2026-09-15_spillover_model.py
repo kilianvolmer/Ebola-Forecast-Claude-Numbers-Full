@@ -287,8 +287,9 @@ import math
 import os
 import random
 
-# This script lives in scripts/; forecasts/spread/ holds only dated CSVs.
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# This script lives in forecasts/spread/, beside the dated CSVs, as in every
+# prior round of this series.
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SPREAD = os.path.join(REPO, "forecasts", "spread")
 DRC_CSV = os.path.join(REPO, "data", "processed", "DRC_numerical_data_daily.csv")
 DRC_META = os.path.join(REPO, "data", "processed",

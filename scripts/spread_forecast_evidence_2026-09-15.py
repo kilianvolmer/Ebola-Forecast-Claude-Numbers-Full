@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Evidence, validation and sensitivity for the 2026-09-15 cross-border spillover
-forecast.  Companion to scripts/spread_forecast_model_2026-09-15.py and
+forecast.  Companion to forecasts/spread/2026-09-15_spillover_model.py and
 reasoning/2026-09-15_spread-forecast-full.md.
 
 Everything here is re-derived from data/processed/ and from the metadata
@@ -184,8 +184,8 @@ def main():
     # so nothing here can rewrite the published CSV.
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        "spillover", os.path.join(REPO, "scripts",
-                                  "spread_forecast_model_2026-09-15.py"))
+        "spillover", os.path.join(REPO, "forecasts", "spread",
+                                  "2026-09-15_spillover_model.py"))
     M = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(M)
 

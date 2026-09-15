@@ -19,7 +19,7 @@ series with zero restatements *and* zero back-fills** (§3.7); the genuine singl
 to **0.104**, the lowest ever recorded here, and the death CV fell back **0.278 → 0.121**, withdrawing
 last run's principal brake on the death channel; the dump detector fires nowhere in **52 days**; and
 the CFR triangulation's variant optima converged so tightly that the strict minimax `r` is
-publishable for the first time (worst residual **0.72%**, against 5.68% last run). The medians move
+publishable for the first time (worst residual **0.71%**, against 5.68% last run). The medians move
 by at most 0.002 on either DRC metric — the *evidence* tightened, the answer did not.
 
 ---
@@ -64,29 +64,31 @@ Consequently the calibration script reads `data/processed/DRC_numerical_data_dai
 is ever false.
 
 **One further in-repo input, for the permanent tail only.** The dedicated permanent-undercount
-estimator's newest output, `forecasts/underreporting/2026-09-08_full.csv`
-(`quantity = underreporting_rate`). **No 2026-09-15 file exists at run time**, so this run *falls
-back by one week*: its DRC anchor (2026-09-05) sits **7 days behind** this run's DRC anchor
-(2026-09-12), while its Uganda anchor (2026-07-28) is **identical** to this run's. Medians are taken
-verbatim; the Beta sd is **inflated ×1.10** for staleness (on the Uganda side that inflation is
-purely conservative, since the anchor is literally the same).
+estimator's **same-date** output, `forecasts/underreporting/2026-09-15_full.csv`
+(`quantity = underreporting_rate`), so **no staleness inflation is applied** and the §8 bridge is
+exact up to Beta-draw skew. One caveat, stated rather than smoothed over: that estimator's DRC
+anchor is **2026-09-10**, two days behind this run's **2026-09-12**, because it deliberately anchors
+on the GitHub mirror's last date rather than on the two provisional INSP grid-scrape days (09-11,
+09-12) — its own write-up quantifies that choice as worth 0.002 on ρ_c. Its Uganda anchor
+(2026-07-28) is identical to this run's.
 
 | | permanent never-captured fraction | 50% | 90% |
 |---|---|---|---|
-| DRC cases | **0.403** | 0.328–0.476 | 0.217–0.578 |
-| DRC deaths | **0.239** | 0.182–0.304 | 0.115–0.406 |
-| Uganda cases | **0.101** | 0.054–0.166 | 0.016–0.291 |
-| Uganda deaths | **0.079** | 0.037–0.147 | 0.010–0.298 |
+| DRC cases | **0.403** | 0.329–0.477 | 0.218–0.578 |
+| DRC deaths | **0.236** | 0.179–0.300 | 0.112–0.404 |
+| Uganda cases | **0.101** | 0.054–0.167 | 0.016–0.291 |
+| Uganda deaths | **0.078** | 0.037–0.147 | 0.010–0.298 |
 
-The same file supplies the reporting rates used in the CFR cross-check of §5d, **ρ_c = 0.597** and
-**ρ_d = 0.761**. **New this run:** the benchmark pair is taken from the *matching* write-up
-`reasoning/2026-09-08_underreporting-full.md`, which existed by this run's start and did not by the
-last one — **p_bench = Beta(mean 0.390, sd 0.068)** (median 0.388, 90% 0.280–0.504) and the
-delay-adjusted CFR among ascertained cases **p_obs = 0.504 [90% 0.420–0.589]**. The 2026-09-08 run
-of *this* model had to carry the older 0.400 / 0.511 pair from the 2026-09-01 write-up. Consistency
-of the now-matched inputs: ρ_d/ρ_c = 0.761/0.597 = **1.275** against p_obs/p_bench =
-0.504/0.390 = **1.292** (a 1.3% spread, against 0.2% for the mismatched pair last run — the
-disagreement is real and small, and §5d carries it as residual spread rather than hiding it).
+These are adopted verbatim as this model's `w_never` (Beta sd matched as (hi90 − lo90)/3.29). The
+same file supplies the reporting rates used in the CFR cross-check of §5d, **ρ_c = 0.597** and
+**ρ_d = 0.764**, and the matching write-up `reasoning/2026-09-15_underreporting-full.md` supplies
+**p_bench = Beta(mean 0.390, sd 0.068)** (median 0.388, 90% 0.281–0.504, **held** after last week's
+0.400 → 0.390 move) and the delay-adjusted CFR among ascertained cases
+**p_obs = 0.5066 [90% 0.423–0.589]**. The 2026-09-08 run of *this* model had to carry a *mismatched*
+0.400 / 0.511 pair from the 2026-09-01 write-up, because the matching one did not yet exist; this
+run is the first in the series with every CFR input same-date. Consistency:
+ρ_d/ρ_c = 0.764/0.597 = **1.280** against p_obs/p_bench = 0.5066/0.390 = **1.299** (a 1.5% spread —
+real, small, and carried through §5d as residual spread rather than hidden).
 
 ### 1.2 Method and delay-shape literature (web)
 
@@ -507,12 +509,13 @@ Poisson noise.
 | μ₂ (median, 90%) | 24.0 d (15.0–36.0) | 20.5 d (13.0–31.5) | 16 d (10–26) | 18 d (11–28) |
 | c₂ | 0.50 | 0.55 | 0.60 | 0.60 |
 | w_slow (mean, sd) | **0.145 (0.065)** | **0.390 (0.100)** | 0.10 (0.05) | 0.32 (0.10) |
-| w_never (mean, sd) — *imported, §1.1* | 0.403 (0.121) | 0.239 (0.097) | 0.101 (0.092) | 0.079 (0.096) |
+| w_never (mean, sd) — *imported, §1.1* | 0.403 (0.109) | 0.236 (0.089) | 0.101 (0.084) | 0.078 (0.088) |
 | report availability | daily, lag U(0.5, 2.0) d | daily, lag U(0.5, 2.0) d | stalled renewal, §4.1 | stalled renewal, §4.1 |
-| within-week growth r | **0.987 (0.87–1.12)** | **0.987 (0.87–1.12)** | 0.987 (0.85–1.15) | 0.987 (0.85–1.15) |
+| within-week growth r | **0.989 (0.87–1.12)** | **0.989 (0.87–1.12)** | 0.989 (0.85–1.15) | 0.989 (0.85–1.15) |
 | **implied mean delay** | **9.6 d (90% 7.3–13.1)** | **11.0 d (90% 7.4–17.0)** | 6.2 d (4.2–8.9) | 9.9 d (6.8–14.7) |
 
-(The w_never sd column carries the ×1.10 staleness inflation of §1.1; the medians are verbatim.)
+(The w_never column is imported verbatim from the same-date undercount file, §1.1; no staleness
+inflation is applied this run.)
 
 **Where the numbers come from.**
 
@@ -549,7 +552,7 @@ Poisson noise.
   indirectly identified parameter. Deaths retain both a bigger head and a fatter tail than cases,
   and their implied mean delay still **exceeds** the case delay, by **1.40 d** (was 1.32 d) — the
   metric-specific difference in backfill is measured, not assumed.
-* **r = 0.987 (0.87–1.12)** — up from 0.980, and for the first time in this series it is the
+* **r = 0.989 (0.87–1.12)** — up from 0.980, and for the first time in this series it is the
   **strict minimax** over the two main CFR variants rather than a value chosen against the minimax.
   The reason is that the variants converged:
 
@@ -564,22 +567,22 @@ Poisson noise.
   | NNLS Tikhonov deconvolution, cases / deaths | **1.03–1.05 / 1.00–1.05**, invariant across λ ∈ [0.001, 0.15] |
   | log-linear regression on daily per-day increments, cases (21 / 28 / 35 d) | 1.093 / 1.031 / 0.992 |
   | same, deaths | 1.046 / 0.976 / 0.944 |
-  | **CFR triangulation, current week** | **0.990** (residual 0.16%) |
-  | CFR triangulation, previous week | 1.040 (0.00%) |
-  | **CFR triangulation, 4-week pooled** | **0.980** (0.37%) |
-  | CFR triangulation, 8-week pooled de-dumped | 0.975 (0.16%) |
+  | **CFR triangulation, current week** | **0.995** (residual 0.20%) |
+  | CFR triangulation, previous week | 1.045 (0.28%) |
+  | **CFR triangulation, 4-week pooled** | **0.985** (0.01%) |
+  | CFR triangulation, 8-week pooled de-dumped | 0.980 (0.22%) |
 
-  The minimax over the current-week and 4-week-pooled variants is **r = 0.987 with a worst residual
-  of 0.72%** — against 5.68% last run, when the current-week optimum was an outlying 1.060 driven by
+  The minimax over the current-week and 4-week-pooled variants is **r = 0.989 with a worst residual
+  of 0.71%** — against 5.68% last run, when the current-week optimum was an outlying 1.060 driven by
   a single week's d:c ratio of 0.4689. That ratio rebounded to 0.5034 and the outlier is gone, so
-  the minimax and the pooled optimum are now 0.007 apart and there is no longer any reason to
+  the minimax and the pooled optimum are now 0.004 apart and there is no longer any reason to
   publish something other than the minimax. It also sits inside the cluster formed by the 8-week
-  pool (0.975), the 7-week case convolution (0.988) and the 35-day case regression (0.992). §5e
+  pool (0.980), the 7-week case convolution (0.988) and the 35-day case regression (0.992). §5e
   shows the published fractions move by ~0.003 (cases) / ~0.005 (deaths) across r ∈ [0.90, 1.05], so
   this is a far softer judgement for the CSV than for the implied counts.
-* **w_never is imported, not fitted** — medians verbatim from
-  `forecasts/underreporting/2026-09-08_full.csv`, Beta sd = (hi90 − lo90)/3.29 **× 1.10** for
-  one-run staleness (§1.1), so the §8 bridge is exact up to Beta-draw skew.
+* **w_never is imported, not fitted** — medians verbatim from the **same-date**
+  `forecasts/underreporting/2026-09-15_full.csv`, Beta sd = (hi90 − lo90)/3.29 with **no staleness
+  inflation**, so the §8 bridge is exact up to Beta-draw skew.
 
 ### 4.1 Report availability grids
 
@@ -602,7 +605,7 @@ Day 0 = Sun 2026-09-06.
 ### 4.2 Resulting weekly PMF
 
 q_j = P(an occurrence-week event is *first* reported in report-week j), at central parameters
-(r = 0.987, before the w_never factor):
+(r = 0.989, before the w_never factor):
 
 | j (weeks after occurrence week) | 0 | +1 | +2 | +3 | +4 | +5 |
 |---|---|---|---|---|---|---|
@@ -625,13 +628,13 @@ Reading all three off the *same* median cumulative curve makes both coherence id
 
 | | C₀ | C₁ | C₂ | C₃ | C₄ |
 |---|---|---|---|---|---|
-| DRC cases | 0.060 | 0.350 | 0.501 | 0.551 | 0.573 |
-| DRC deaths | 0.102 | 0.426 | 0.573 | 0.655 | 0.704 |
-| Uganda cases | **0.006 †** | **0.008 ‡** | 0.693 | 0.822 | 0.870 |
-| Uganda deaths | **0.006 †** | **0.008 ‡** | 0.539 | 0.720 | 0.811 |
+| DRC cases | 0.060 | 0.350 | 0.501 | 0.550 | 0.573 |
+| DRC deaths | 0.102 | 0.428 | 0.575 | 0.656 | 0.706 |
+| Uganda cases | **0.006 †** | **0.008 ‡** | 0.696 | 0.822 | 0.867 |
+| Uganda deaths | **0.006 †** | **0.008 ‡** | 0.542 | 0.721 | 0.810 |
 
 (DRC cases C₀ = 0.060 reproduces the central-parameter q₀ × (1 − w_never) = 0.101 × 0.597 = 0.0603;
-DRC deaths 0.133 × 0.761 = 0.1012.)
+DRC deaths 0.133 × 0.764 = 0.1016.)
 
 **† The Uganda C₀ floor.** Uganda's Monte-Carlo median C₀ is exactly **0.000** — no dashboard
 refresh occurred inside the cohort week, and the median draw has none — which would place
@@ -649,7 +652,7 @@ required to rise by at least **0.002** per step, which keeps every `late_report_
 positive and leaves both coherence identities exact. For DRC every step is an order of magnitude
 larger, so the rule is inert there. As last run, the median refresh sits **comfortably inside**
 week +2, so the +1/+2 split is stable rather than knife-edge — but the 90% interval on `late_+1`
-(0.002–0.756 for cases) is the honest representation of the timing uncertainty, and it is
+(0.002–0.755 for cases) is the honest representation of the timing uncertainty, and it is
 deliberately enormous.
 
 Intervals are the Monte-Carlo marginal quantiles (5 / 25 / 75 / 95%), widened only where needed to
@@ -694,57 +697,59 @@ above 1 on the 21-day window. The occurrence curves are no longer pointing in op
 
 **(d) CFR consistency pins the death PMF against the case PMF.** In steady state with weekly growth
 r, the reported death:case ratio is CFR_asc · r^(−τ) · M_d/M_c, where M = Σ_j q_j r^(−j) and
-τ = 9/7 weeks (WHO ERT 2014). CFR_asc is anchored in-repo three ways, all now from the **matched
-2026-09-08 undercount pair** (§1.1): **p_obs = 0.504 [90% 0.420–0.589]**; **p_bench · ρ_d/ρ_c =
-0.390 × 0.761/0.597 = 0.497**; and the resolved-outcome CFR **0.6722 at 09-05**, an *upper bound
+τ = 9/7 weeks (WHO ERT 2014). CFR_asc is anchored in-repo three ways, all from the **same-date
+2026-09-15 undercount outputs** (§1.1): **p_obs = 0.5066 [90% 0.423–0.589]**; **p_bench · ρ_d/ρ_c =
+0.390 × 0.764/0.597 = 0.499**; and the resolved-outcome CFR **0.6722 at 09-05**, an *upper bound
 only* and not refreshable this week (§3.5).
 
 Solving N_true(deaths)/N_true(cases) = p_bench · r^(−τ) for r on each flow variant:
 
 | variant | reported d:c | best r | residual gap |
 |---|---|---|---|
-| current week (596 c / 300 d) | 0.5034 | **0.990** | 0.16% |
-| current week, de-dumped (no dump this week) | 0.5034 | **0.990** | 0.16% |
-| previous week (563 c / 264 d) | 0.4689 | 1.040 | 0.00% |
-| 4-week pooled, 08-22…09-12 | 0.5100 | **0.980** | 0.37% |
-| 8-week pooled, de-dumped | 0.5149 | 0.975 | 0.16% |
+| current week (596 c / 300 d) | 0.5034 | **0.995** | 0.20% |
+| current week, de-dumped (no dump this week) | 0.5034 | **0.995** | 0.20% |
+| previous week (563 c / 264 d) | 0.4689 | 1.045 | 0.28% |
+| 4-week pooled, 08-22…09-12 | 0.5100 | **0.985** | 0.01% |
+| 8-week pooled, de-dumped | 0.5149 | 0.980 | 0.22% |
 
 At r = 1 exactly the check collapses to the **PMF-independent** identity
-(reported d/c) · (ρ_c/ρ_d) / p_bench − 1, which reads **+1.3%** (current week), **−5.7%** (previous
-week), **+2.6%** (4-week pooled) and **+3.6%** (8-week pooled de-dumped) — all within ±6%, against a
-spread of −8.0% to +3.2% last run. The minimax r over the two main variants is **0.987** with a
-**0.72%** worst residual, and it is published (§4).
+(reported d/c) · (ρ_c/ρ_d) / p_bench − 1, which reads **+0.9%** (current week), **−6.0%** (previous
+week), **+2.2%** (4-week pooled) and **+3.2%** (8-week pooled de-dumped) — all within ±6%, against a
+spread of −8.0% to +3.2% last run. The minimax r over the two main variants is **0.989** with a
+**0.71%** worst residual, and it is published (§4).
 
 *p_bench sensitivity, new this run*, because p_bench moved 0.400 → 0.390 upstream:
 
 | p_bench | best r, current week | best r, 4-week pooled |
 |---|---|---|
-| 0.380 | 0.975 | 0.965 |
-| **0.390 (adopted)** | **0.990** | **0.980** |
-| 0.400 (last run's value) | 1.010 | 1.000 |
-| 0.410 | 1.025 | 1.015 |
+| 0.380 | 0.975 | 0.970 |
+| **0.390 (adopted, held from last run)** | **0.995** | **0.985** |
+| 0.400 (the value *this model* used last run) | 1.010 | 1.000 |
+| 0.410 | 1.030 | 1.020 |
 
-So roughly **±0.010 of p_bench moves r by ∓0.015–0.020**, and about a third of this run's r move
-(0.980 → 0.987) is attributable to the p_bench change rather than to new outbreak data. That is
-stated explicitly rather than folded into the "evidence" column of §9.
+So roughly **±0.010 of p_bench moves r by ∓0.015–0.020**. p_bench itself did *not* move upstream
+this week — but *this model's* input did, 0.400 → 0.390, because last run it was carrying a
+mismatched pair (§1.1). Roughly **half** of the published r move (0.980 → 0.989) is therefore an
+input-alignment effect and only the other half is new outbreak data. That is stated explicitly
+rather than folded into the "evidence" column of §9.
 
 **(e) Sensitivity of the published fractions to r:**
 
 | r | C₀ cases | C₁ cases | C₀ deaths | C₁ deaths | M_c | M_d | N_true cases | N_true deaths |
 |---|---|---|---|---|---|---|---|---|
-| 0.90 | 0.062 | 0.354 | 0.104 | 0.430 | 1.193 | 1.222 | 837 | 323 |
-| 0.95 | 0.061 | 0.353 | 0.102 | 0.429 | 1.086 | 1.097 | 919 | 359 |
-| 0.98 | 0.061 | 0.353 | 0.101 | 0.429 | 1.031 | 1.035 | 968 | 381 |
-| **0.987** | **0.061** | **0.352** | **0.101** | **0.429** | 1.019 | 1.021 | **979** | **386** |
-| 1.02 | 0.060 | 0.352 | 0.100 | 0.428 | 0.967 | 0.962 | 1032 | 410 |
-| 1.05 | 0.059 | 0.351 | 0.099 | 0.428 | 0.924 | 0.915 | 1080 | 431 |
+| 0.90 | 0.062 | 0.354 | 0.104 | 0.432 | 1.193 | 1.222 | 837 | 321 |
+| 0.95 | 0.061 | 0.353 | 0.103 | 0.431 | 1.086 | 1.097 | 919 | 358 |
+| 0.98 | 0.061 | 0.353 | 0.102 | 0.431 | 1.031 | 1.035 | 968 | 380 |
+| **0.989** | **0.061** | **0.352** | **0.101** | **0.430** | 1.016 | 1.017 | **983** | **386** |
+| 1.02 | 0.060 | 0.352 | 0.101 | 0.430 | 0.967 | 0.962 | 1032 | 408 |
+| 1.05 | 0.059 | 0.351 | 0.100 | 0.429 | 0.924 | 0.915 | 1080 | 429 |
 
-C₀ moves by **0.003** (cases) and **0.005** (deaths) across r ∈ [0.90, 1.05] while N_true moves by
+C₀ moves by **0.003** (cases) and **0.004** (deaths) across r ∈ [0.90, 1.05] while N_true moves by
 ~29%. **The published fractions are robust to r; the implied counts of §7 are not.**
 
-**(f) Own-week share of the current report, and the external shape check.** At r = 0.987 the
+**(f) Own-week share of the current report, and the external shape check.** At r = 0.989 the
 steady-state share of a report week's total belonging to its *own* occurrence week is q₀/M =
-**0.100** for cases and **0.130** for deaths. So of the 596 cases reported in the week ending
+**0.100** for cases and **0.131** for deaths. So of the 596 cases reported in the week ending
 2026-09-12, only ~**60** are current-cohort and ~**536** are late reports of earlier weeks; of the
 300 deaths, ~**39** are current-cohort and ~**261** are late. This is `unreported_this_week ≈ 0.94`
 seen from the other side, and it is why a *rising* report-date series is only weak evidence that the
@@ -775,11 +780,11 @@ through 21-day follow-up, 3525 persons tested, 594/604 alerts verified), so onse
    interval is the honest answer.
 2. **The +1/+2 split remains stable.** With the last refresh at day −40 and G₁ truncated at 49 d,
    the median first refresh sits at **day 16.7**, inside week +2 (days 14–20). So `late_+1` remains
-   at the 0.002 minimum step and `late_+2` carries **0.685** (cases) / **0.531** (deaths). Read this
+   at the 0.002 minimum step and `late_+2` carries **0.688** (cases) / **0.534** (deaths). Read this
    as "the first refresh is, at the median, likely to land in week +2", not as a change in evidence:
-   the 90% interval on `late_+1` still spans 0.002–0.756 (cases) and that width is the honest
+   the 90% interval on `late_+1` still spans 0.002–0.755 (cases) and that width is the honest
    representation.
-3. `still_unreported_+4` edges up 0.124 → **0.130** (cases) and 0.176 → **0.189** (deaths), because
+3. `still_unreported_+4` edges up 0.124 → **0.133** (cases) and 0.176 → **0.190** (deaths), because
    the stall lengthened by another week while the imported permanent tail did not change.
 
 **Caveat on the cohort.** Last case 2026-06-21 — **86 days** ago; four complete zero epi weeks
@@ -794,13 +799,13 @@ late counts ≈ 0.
 
 | country | metric | unreported_this_week (median) | 50% | 90% | late +1 / +2 / +3 / +4 | still +1 / +2 / +3 / +4 |
 |---|---|---|---|---|---|---|
-| DRC | cases | **0.940** | 0.919–0.957 | 0.882–0.976 | 0.290 / 0.151 / 0.050 / 0.022 | 0.650 / 0.499 / 0.449 / **0.427** |
-| DRC | deaths | **0.898** | 0.865–0.927 | 0.808–0.958 | 0.324 / 0.147 / 0.082 / 0.049 | 0.574 / 0.427 / 0.345 / **0.296** |
-| Uganda | cases | **0.994** | 0.994–0.995 | 0.994–0.995 | 0.002 / 0.685 / 0.129 / 0.048 | 0.992 / 0.307 / 0.178 / **0.130** |
-| Uganda | deaths | **0.994** | 0.994–0.995 | 0.994–0.995 | 0.002 / 0.531 / 0.181 / 0.091 | 0.992 / 0.461 / 0.280 / **0.189** |
+| DRC | cases | **0.940** | 0.920–0.957 | 0.884–0.975 | 0.290 / 0.151 / 0.049 / 0.023 | 0.650 / 0.499 / 0.450 / **0.427** |
+| DRC | deaths | **0.898** | 0.864–0.926 | 0.808–0.958 | 0.326 / 0.147 / 0.081 / 0.050 | 0.572 / 0.425 / 0.344 / **0.294** |
+| Uganda | cases | **0.994** | 0.994–0.995 | 0.994–0.995 | 0.002 / 0.688 / 0.126 / 0.045 | 0.992 / 0.304 / 0.178 / **0.133** |
+| Uganda | deaths | **0.994** | 0.994–0.995 | 0.994–0.995 | 0.002 / 0.534 / 0.179 / 0.089 | 0.992 / 0.458 / 0.279 / **0.190** |
 
 The **recoverable** share of the missing mass — Σ late(+1..+4) — is **0.513** (DRC cases),
-**0.602** (DRC deaths), **0.864** (Uganda cases) and **0.805** (Uganda deaths) of the week's true
+**0.604** (DRC deaths), **0.861** (Uganda cases) and **0.804** (Uganda deaths) of the week's true
 cohort. For DRC cases slightly over half of what is missing today comes back within four weeks; for
 DRC deaths ~67% does; for Uganda the recoverable share dominates because its residual is almost
 entirely the (small) permanent tail plus publication risk.
@@ -816,28 +821,28 @@ Cohort-week report-date flow: **596 cases** and **300 deaths**, both read straig
 file with **both boundaries and all seven interior days observed** — no repair, no completion, no
 bracket, for a second consecutive week. No batch dump was detected inside the cohort week (nor in
 the 52 days before it) for either metric, so there is no de-dumped variant. Dividing by M
-(r = 0.987: M_c = 1.019, M_d = 1.021) and by (1 − w_never):
+(r = 0.989: M_c = 1.016, M_d = 1.017) and by (1 − w_never):
 
-* **DRC cases:** N_true(week ending 2026-09-12) ≈ **973** (596 / 1.019 / 0.601). Of these only
-  ~**58** were in the 2026-09-12 sitrep N°121; ~**282** arrive by 09-19, ~**147** by 09-26, ~**49**
-  by 10-03, ~**21** by 10-10; ~**415** still missing at +4, of which ~**388** permanently. So
-  roughly **499 late case reports attributable to this one week alone** will surface in the INSP
+* **DRC cases:** N_true(week ending 2026-09-12) ≈ **977** (596 / 1.016 / 0.601). Of these only
+  ~**59** were in the 2026-09-12 sitrep N°121; ~**283** arrive by 09-19, ~**148** by 09-26, ~**48**
+  by 10-03, ~**22** by 10-10; ~**417** still missing at +4, of which ~**390** permanently. So
+  roughly **501 late case reports attributable to this one week alone** will surface in the INSP
   sitreps for the weeks ending 09-19 → 10-10, on top of those weeks' own on-time flow. Across
   r ∈ [0.90, 1.05] this cohort spans **837–1080**, so treat the level as soft.
-* **DRC deaths:** N_true ≈ **381** (300 / 1.021 / 0.771). ~**39** on time; late
-  ~**123 / 56 / 31 / 19** = about **230 late death reports** over the four weeks; ~**113** still
+* **DRC deaths:** N_true ≈ **382** (300 / 1.017 / 0.772). ~**39** on time; late
+  ~**125 / 56 / 31 / 19** = about **231 late death reports** over the four weeks; ~**112** still
   missing at +4, ~**87** permanently.
-  Cross-check on the true cohort: 381/973 = **0.392** against 0.390 · 0.987^(−9/7) = **0.397** — a
-  **1.3%** gap, against 10.8% last run. That is the single clearest sign that the death and case
+  Cross-check on the true cohort: 382/977 = **0.392** against 0.390 · 0.989^(−9/7) = **0.396** — a
+  **1.0%** gap, against 10.8% last run. That is the single clearest sign that the death and case
   channels are consistent again: last run's gap was the current-week residual seen at a published r
   far from the current-week optimum; this run the optimum and the published r are 0.003 apart.
   (The resolved-outcome 0.672 of §3.5 is the CFR among **ascertained** cases and must not be applied
   to the true cohort.)
 * **Week-on-week level.** Under *this* single spec the previous week's cohort re-reads as
-  563/1.019/0.601 ≈ **919** cases and 264/1.021/0.771 ≈ **335** deaths, so the crude cohort ratio is
+  563/1.016/0.601 ≈ **922** cases and 264/1.017/0.772 ≈ **336** deaths, so the crude cohort ratio is
   **1.059** (cases) / **1.136** (deaths). The de-dumped fitted occurrence curves say 0.94–0.99
   (cases) and 0.85–0.87 (deaths) on the 7–9-week windows, the deconvolution 1.03–1.05, and the
-  pooled CFR triangulation 0.975–0.990. Treat all count arithmetic here as far softer than the CSV,
+  pooled CFR triangulation 0.980–0.995. Treat all count arithmetic here as far softer than the CSV,
   and read it alongside the count-forecast and turning-point outputs.
 * **Uganda:** cohort ≈ 0 for both metrics; implied late counts ≈ 0.
 
@@ -845,8 +850,8 @@ the 52 days before it) for either metric, so there is no de-dumped variant. Divi
 two weeks** (0.290 + 0.151 = 0.441 of 0.513) — a fast 1–2-week lab catch-up riding on a thin
 3–4-week retrospective tail, consistent with Tang et al.'s finding that revision dynamics are
 sharpest "particularly in early reporting stages" — but 0.427 of the cohort is still missing at +4,
-most of it permanently. **DRC deaths recover 78% by +2** (0.471 of 0.602) and carry visibly more
-mass at +3/+4 (0.082 / 0.049 vs 0.050 / 0.022 for cases), yet leave a *smaller* residual (0.296),
+most of it permanently. **DRC deaths recover 78% by +2** (0.473 of 0.604) and carry visibly more
+mass at +3/+4 (0.081 / 0.050 vs 0.049 / 0.023 for cases), yet leave a *smaller* residual (0.294),
 because fewer deaths than cases are permanently lost. Uganda's median profile puts nearly all of its
 recoverable mass in a single week (+2), because that is when the stalled dashboard is most likely to
 refresh; its horizon-0 is the highest of the four and its late-report intervals by far the widest.
@@ -865,25 +870,27 @@ the realised Monte-Carlo median of the imported w_never):
 | | still_unreported_+4 | = permanent (imported) | + pipeline beyond +4 |
 |---|---|---|---|
 | DRC cases | **0.427** | 0.399 | 0.028 |
-| DRC deaths | **0.296** | 0.229 | 0.067 |
-| Uganda cases | **0.130** | 0.075 | 0.055 |
-| Uganda deaths | **0.189** | 0.043 | 0.146 |
+| DRC deaths | **0.294** | 0.228 | 0.066 |
+| Uganda cases | **0.133** | 0.079 | 0.054 |
+| Uganda deaths | **0.190** | 0.047 | 0.143 |
 
 The permanent column is **not estimated here** — it is the dedicated undercount estimator's in-repo
-output (§1.1, `forecasts/underreporting/2026-09-08_full.csv`), imported so the two forecasts join
-up. In every case `still_unreported_+4 > permanent`, as it must be: the residual at four weeks is
-the permanent loss *plus* whatever is still in the pipeline. The pipeline-beyond-+4 term is
-essentially unchanged for both DRC metrics (cases 0.030 → **0.028**, deaths 0.067 → **0.067**).
+output (§1.1, `forecasts/underreporting/2026-09-15_full.csv`, same date), imported so the two
+forecasts join up. In every case `still_unreported_+4 > permanent`, as it must be: the residual at
+four weeks is the permanent loss *plus* whatever is still in the pipeline. The pipeline-beyond-+4
+term is essentially unchanged for both DRC metrics (cases 0.030 → **0.028**, deaths 0.067 →
+**0.066**).
 
 Two consequences for whoever combines these outputs:
 
 1. **Do not add the two files' numbers together.** `still_unreported_+4` already *contains* the
    permanent undercount; the marginal information this file adds over the undercount estimator is
    the 0.513 / 0.602 recoverable share and its weekly shape.
-2. **The permanent input is one run stale this week** (no 2026-09-15 undercount file exists), so its
-   Beta sd was inflated ×1.10 and the realised medians sit slightly below the imported ones
-   (0.399 vs 0.403 for DRC cases; 0.229 vs 0.239 for deaths) through Beta-draw skew. When the
-   matching 2026-09-15 undercount file lands, the bridge should be re-read against it.
+2. **The permanent input is same-date this run**, so no staleness inflation was applied and the
+   bridge is exact up to Beta-draw skew (the realised medians sit a little below the imported ones —
+   0.399 vs 0.403 for DRC cases, 0.228 vs 0.236 for deaths — purely because a right-skewed Beta's
+   draws have a lower median than its mean). The only residual mismatch is the 2-day anchor gap
+   (that estimator anchors at 2026-09-10, this one at 2026-09-12; §1.1).
 
 ---
 
@@ -904,20 +911,21 @@ Two consequences for whoever combines these outputs:
 | isolation stock / confirmations | 1.507 → 1.444 | **1.444 → 1.384** | second consecutive fall — now a weak pro-shortening signal, not merely a removed brake |
 | weekly d:c / 4-week pooled d:c | 0.4689 / 0.5260 | **0.5034 / 0.5100** | the weekly ratio rebounded (last week's 0.4689 was a one-week low); the pool fell on window composition |
 | apparent-CFR drift | −0.00016/day | **+0.00027/day** | three consecutive readings within ±0.0004/day: drift has stopped, not reversed |
-| **p_bench / p_obs source** | 0.400 / 0.511 carried from `reasoning/2026-09-01_underreporting-full.md` | **0.390 / 0.504 from `reasoning/2026-09-08_underreporting-full.md`** (the matching write-up, which did not exist at last run's start) | upstream moved p_bench for the first time in four runs; §5d quantifies that ~1/3 of this run's r move comes from this, not from new outbreak data |
-| within-week growth r | 0.980 (0.86–1.12), *chosen against* a minimax of 1.016 (worst residual 5.68%) | **0.987 (0.87–1.12) = the strict minimax** (worst residual **0.72%**) | the CFR variant optima converged (0.990 / 0.980 / 0.975) once the current week's d:c rebounded; PMF-independent residuals now all within ±6% |
+| **p_bench / p_obs / ρ_d source** | 0.400 / 0.511 / 0.761, a **mismatched** pair carried from `reasoning/2026-09-01_underreporting-full.md` | **0.390 / 0.5066 / 0.764, all same-date** from `reasoning/2026-09-15_underreporting-full.md` and `forecasts/underreporting/2026-09-15_full.csv` | first run in the series with every CFR input same-date; §5d quantifies that ~half of this run's r move is this input alignment, not new outbreak data |
+| within-week growth r | 0.980 (0.86–1.12), *chosen against* a minimax of 1.016 (worst residual 5.68%) | **0.989 (0.87–1.12) = the strict minimax** (worst residual **0.71%**) | the CFR variant optima converged (0.995 / 0.985 / 0.980) once the current week's d:c rebounded; PMF-independent residuals now all within ±6% |
 | DRC cases w_slow / μ₁ / μ₂ | 0.155 / 7.2 / 24.0 (sd 0.070, μ₁ 90% 5.6–9.6) | **0.145 / 7.2 / 24.0** (sd **0.065**, μ₁ 90% **5.7–9.3**) | series-minimum CV 0.104; 52 days without a dump; isolation ratio easing twice; a perfectly clean vintage step. Brakes: `under_investigation` dead 41 d; 9.64 d is already 1.4–2.3 d under the DRC EVD benchmarks |
 | DRC deaths w_slow / sd | 0.395 / **0.105** | **0.390 / 0.100** | the CV spike that forced last run's widening has been withdrawn (0.278 → 0.121); 4-week pooled d:c fell again. Brakes on the mean: weekly d:c rebounded, drift turned back positive, resolved CFR uncomputable, a death batch 52 d overdue |
 | implied mean delay, cases / deaths | 9.8 / 11.1 d | **9.6 / 11.0 d** | both channels shortened slightly; the death−case gap widened 1.32 → 1.40 d |
+| **true-cohort CFR cross-check** | 0.366 vs 0.410 = **−10.8%** | **0.392 vs 0.396 = −1.0%** | the case and death channels are mutually consistent again at the published r |
 | Uganda cut-off model | G₁ > 42 d, gap median 25 d, last refresh day −33, s = 0.40 | **G₁ > 49 d, gap median 29 d (90% 17–49), last refresh day −40, s = 0.38** | seventh frozen scrape, "Updated 49 days ago", not one field moved. Median first refresh day 15.6 → **16.7**, still inside week +2 |
-| w_never source | `underreporting/2026-09-08_full.csv` (**same date**, DRC anchor 09-05 = that run's anchor) | **`underreporting/2026-09-08_full.csv` (one run STALE**, DRC anchor 09-05 vs this run's 09-12; Uganda anchor identical) | no 2026-09-15 undercount file exists; Beta sd inflated ×1.10, medians verbatim |
+| w_never source | `underreporting/2026-09-08_full.csv` (same date, DRC anchor 09-05 = that run's anchor) | **`underreporting/2026-09-15_full.csv` (same date**, DRC anchor **09-10** vs this run's 09-12; Uganda anchor identical) | no staleness inflation; DRC deaths 0.239 → **0.236**, Uganda deaths 0.079 → **0.078**, cases unchanged |
 | DRC cases unreported_this_week | 0.941 | **0.940** | a marginally shorter case delay; the permanent tail unchanged |
-| DRC deaths unreported_this_week | 0.899 | **0.898** | marginally shorter death delay |
+| DRC cases 90% band | 0.883–0.976 | **0.884–0.975** | tightened case priors, and no staleness inflation on the imported tail |
+| DRC deaths unreported_this_week | 0.899 | **0.898** | marginally shorter death delay, marginally smaller permanent tail |
 | Uganda cases / deaths unreported | 0.994 / 0.994 | **0.994 / 0.994** | still no report inside the cohort week (floor) |
-| DRC cases / deaths still_+4 | 0.429 / 0.298 | **0.427 / 0.296** | both marginally down |
-| recoverable share, DRC cases / deaths | 0.512 / 0.601 | **0.513 / 0.602** | essentially flat |
-| Uganda still_+4, cases / deaths | 0.124 / 0.176 | **0.130 / 0.189** | seven more days of stall |
-| true-cohort CFR cross-check | 0.366 vs 0.410 = **−10.8%** | **0.392 vs 0.397 = −1.3%** | the case and death channels are mutually consistent again at the published r |
+| DRC cases / deaths still_+4 | 0.429 / 0.298 | **0.427 / 0.294** | both down; deaths more, on a smaller imported permanent tail |
+| recoverable share, DRC cases / deaths | 0.512 / 0.601 | **0.513 / 0.604** | essentially flat on cases; slightly more of the missing death mass is recoverable |
+| Uganda still_+4, cases / deaths | 0.124 / 0.176 | **0.133 / 0.190** | seven more days of stall |
 | new machinery | git-vintage revision triangle + chain-ladder test | **cohort-week near-miss table for the dump detector; metadata offered-vs-kept mis-parse audit; p_bench sensitivity block; a byte-level schema/row-order contract in the self-check** | §3.3, §1.1, §5d, §1.3 |
 | Monte-Carlo draws / seed | 400k / 20260908 | 400k / **20260915** | — |
 | new source | Johnson et al. (baselinenowcast) | **Mellor J, Tang ML, Finch E, et al. (2025)**, PLoS Comput Biol 21(2):e1012849 | the first *published magnitude* for the assumed delay shape (~20% of each week is next-week revision on a 1–2-day-modal stream), used as a floor on lateness in §5f |
@@ -926,11 +934,13 @@ Two consequences for whoever combines these outputs:
 moved by at most 0.002 on either DRC metric. What changed is that the cohort week is fully observed
 for a second time, the vintage step is perfectly clean, the case dispersion hit a series minimum,
 the death lumpiness spike reverted, the r-variants converged enough for the strict minimax to be
-publishable, and the true-cohort CFR cross-check closed from −10.8% to −1.3%. That justifies
+publishable, and the true-cohort CFR cross-check closed from −10.8% to −1.0%. That justifies
 tightening both case priors while nudging the mean down, and **re-narrowing** the death prior that
-was widened last week — which is why the case-side 90% band narrows again (0.883–0.976 →
-0.882–0.976) even though the permanent tail imported into it is now a week stale and slightly
-widened.
+was widened last week — which is why the case-side 90% band narrows again, 0.883–0.976 →
+**0.884–0.975**. One further improvement is bookkeeping rather than epidemiology: every CFR input
+(ρ_c, ρ_d, p_bench, p_obs) and the imported permanent tail are now **same-date**, where last run's
+benchmark pair was carried from a week earlier and did not match the reporting rates it was used
+with.
 
 ---
 
@@ -951,12 +961,13 @@ widened.
    benchmarks are the wrong comparator for a daily-publishing national system, this run is
    understating the case backfill speed and overstating horizon 0 by perhaps 0.005–0.010. If they
    are right, there is essentially no room left to shorten.
-3. **A third of this run's r move is upstream, not epidemiological.** p_bench moved 0.400 → 0.390 in
-   the undercount estimator, which alone shifts the CFR-triangulation optima down by ~0.015–0.020
-   (§5d). The published r rose anyway because the d:c rebound pushed harder the other way — but the
-   two effects should not be conflated, and if p_bench moves again the r reads will move with it.
-   §5e shows this moves C₀ by ~0.003 and the implied counts by ~29%, so the CSV is safe and §7's
-   levels are not.
+3. **About half of this run's r move is input alignment, not epidemiology.** Last run this model
+   used p_bench = 0.400 / p_obs = 0.511 carried from the 2026-09-01 undercount write-up because the
+   matching one did not exist; this run uses the same-date 0.390 / 0.5066. That change alone shifts
+   the CFR-triangulation optima by ~0.015–0.020 (§5d). The published r rose anyway because the d:c
+   rebound pushed harder the other way — but the two effects should not be conflated, and if
+   p_bench moves again the r reads will move with it. §5e shows this moves C₀ by ~0.003 and the
+   implied counts by ~29%, so the CSV is safe and §7's levels are not.
 4. **The biggest pipeline gauge is still unreadable.** `national_suspected_cases_under_investigation`
    has had no value since 2026-08-05 (41 days). The isolation stock is the only visible pending-pool
    measure; it is choppy, it is now missing its last two cohort days (so the cohort mean rests on
@@ -981,8 +992,9 @@ widened.
    The responsiveness prior s = 0.38 (sd 0.28) is the least evidenced number in the file: seven
    weeks of a frozen page is real evidence about a *quiescent* channel and almost none about a
    *reactive* one. The 90% interval on `late_+1` (0.002–0.756) is where that ignorance is carried.
-8. **The permanent tail is imported and one run stale.** ~0.40 of the DRC case cohort and ~0.24 of
-   the death cohort in this file's `still_unreported_+4` is another model's output, anchored a week
-   behind this run's DRC anchor, with its own assumptions (chiefly p_bench = Beta(0.390, 0.068)).
-   If p_bench is wrong, `unreported_this_week` moves roughly in proportion to (1 − w_never), and the
-   §8 bridge should be re-read when the matching 2026-09-15 undercount file lands.
+8. **The permanent tail is imported, not estimated here.** ~0.40 of the DRC case cohort and ~0.24
+   of the death cohort in this file's `still_unreported_+4` is another model's output, with its own
+   assumptions (chiefly p_bench = Beta(0.390, 0.068)). It is same-date this run, so the §8 bridge is
+   exact up to Beta-draw skew — but its DRC anchor is 2026-09-10 against this run's 2026-09-12, so
+   the two models are not reading the leading edge identically. If p_bench is wrong,
+   `unreported_this_week` moves roughly in proportion to (1 − w_never).
