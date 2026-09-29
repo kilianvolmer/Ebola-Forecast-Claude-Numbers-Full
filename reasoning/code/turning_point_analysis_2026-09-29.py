@@ -832,3 +832,55 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# --------------------------------------------------------------------------
+# ADDENDUM (run separately): right-edge de-spike sensitivity.
+# The +-5-day median de-spiker fires on the ANCHOR DAY for deaths
+# (2026-09-26: raw 49, baseline 20, excess 29 pushed back over the previous
+# 7 days).  That is a right-edge intervention and it makes the daily-
+# resolution death estimators look steeper than the raw data do.  The
+# weekly block figures, the span arithmetic, d_ref and the week/fortnight
+# tests are all computed from dated CUMULATIVE differences and are
+# untouched.  This addendum recomputes the affected estimators on the RAW
+# daily series so both readings can be reported.
+# --------------------------------------------------------------------------
+def despike_sensitivity():
+    anchor = date(2026, 9, 26)
+    start = date.fromisoformat(PARAMS["CP_WINDOW_START"])
+    rt_dates = [anchor - timedelta(days=7 * k) for k in range(2, -1, -1)]
+    out = {}
+    for m in ("cases", "deaths"):
+        grid, raw = daily_incidence(m)
+        ds, _ = despike(grid, raw)
+        rec = {}
+        for lbl, y in (("despiked", ds), ("raw", raw)):
+            rec[lbl] = dict(
+                fits=[{k: v for k, v in f.items()
+                       if k in ("window", "weekly", "weekly_lo", "weekly_hi", "phi")}
+                      for f in fit_ladder(grid, y, anchor)],
+                rt=cori_rt(grid, y, rt_dates),
+                cp=[change_point(grid, y, start, anchor, ms)
+                    for ms in PARAMS["CP_MINSEGS"]],
+            )
+        out[m] = rec
+    return out
+
+
+if __name__ == "__main__" and os.environ.get("DESPIKE_SENS"):
+    s = despike_sensitivity()
+    for m in ("cases", "deaths"):
+        print(f"\n########## {m.upper()} ##########")
+        for lbl in ("despiked", "raw"):
+            print(f"  --- {lbl} ---")
+            for f in s[m][lbl]["fits"]:
+                print(f"    {f['window']:3d}d x{f['weekly']:.3f} "
+                      f"[{f['weekly_lo']:.3f},{f['weekly_hi']:.3f}] phi={f['phi']:.2f}")
+            for r in s[m][lbl]["rt"]:
+                print(f"    Rt {r['date']} = {r['Rt']:.3f} "
+                      f"[{r['lo']:.3f},{r['hi']:.3f}] P(R>1)={r['p_gt1']:.3f} {r['cdc_class']}")
+            for c in s[m][lbl]["cp"]:
+                if c:
+                    print(f"    cp minseg={c['minseg']} {c['cp_date']} "
+                          f"x{c['pre_weekly']:.3f}->x{c['post_weekly']:.3f} "
+                          f"p={c['p_raw']:.4f} bonf={c['p_bonf']:.3f}")

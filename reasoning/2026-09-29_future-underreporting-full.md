@@ -33,9 +33,13 @@ survive that check the pending pool stays on its September plateau while confirm
 Consequence: the entire parameter move goes into the **lumpy retrospective channel** — case
 `w_slow` 0.160 → **0.195**, death `w_slow` 0.383 → **0.415** (reversing last week's cut) — with
 μ₁ nudged +0.2/+0.3 d for the shared queue and for the WHO-reported geographic expansion, and every
-band widened. `unreported_this_week` rises **0.948 → 0.953** (cases) and **0.911 → 0.918** (deaths);
-the four-week residual is essentially flat, so this is a statement about *when* the backfill
-arrives, not about how much is permanently lost.
+band widened. `unreported_this_week` rises **0.948 → 0.955** (cases) and **0.911 → 0.922** (deaths). The
+*delay-model* part of the four-week residual barely moves (pipeline-beyond-+4 0.031 → 0.036 and
+0.065 → 0.067, §8) — this run's delay story is about **when** the backfill arrives. The published
+`still_unreported_+4` nevertheless rises (0.430 → **0.461**, 0.291 → **0.331**) for a separate and
+imported reason: the dedicated permanent-undercount estimator published its own 2026-09-29 output
+during this run and its DRC medians moved up (cases 0.402 → **0.427**, deaths 0.235 → **0.271**),
+and that number is carried through verbatim (§4.2, §8).
 
 ---
 
@@ -51,7 +55,7 @@ Every current-outbreak figure in this file traces to a file under `data/processe
 | `data/processed/DRC_numerical_data_daily.csv` | DRC daily cumulative confirmed cases / deaths / recovered / suspected-in-isolation / suspected-under-investigation, **2026-05-14 → 2026-09-26 (128 rows**, 8 more than the 2026-09-22 run). Cohort-week opening boundary observed (cases **7733**, deaths **3732** at 2026-09-20); **closing boundary 2026-09-27 is NOT in the feed** — the last row is 2026-09-26 (cases **8067**, deaths **3901**). Recoveries stop at **1951 (09-22)**, isolation at **474 (09-25)** |
 | `data/processed/DRC_numerical_data_daily_metadata.json` | `insp_fallback` / `insp_gap_fallbacks`: the direct INSP grid scrapes and their sitrep numbers and post URLs (N°129 = 09-20 … **N°135 = 09-26**, the anchor, `https://insp.cd/sitrep-n135-mve-bdbv-26-09-2026/`). GitHub mirror `latest_date` = **2026-09-21** (5 days behind the primary source). `national_cumulative_suspected_cases` / `…_under_investigation` still stop at **2026-08-04/05**, `…_suspected_deaths` at **2026-07-11** |
 | `data/processed/outdated_INSP_reports.csv` | Log of superseded INSP sitreps. **A fourth entry appeared this week** (`moved_at 2026-09-26`): report_date **2026-09-22**, N°131, superseded post `https://insp.cd/sitrep-n131-mve-bdbv-22-09-2026-2/`. The first re-issue since 2026-07-28 |
-| `forecasts/underreporting/2026-09-22_full.csv` | The dedicated **permanent-undercount** estimator's newest output, imported verbatim as `w_never` (§1.3). Its anchor is **2026-09-16**, 10 days behind this run's |
+| `forecasts/underreporting/2026-09-29_full.csv` | The dedicated **permanent-undercount** estimator's own 2026-09-29 output, imported verbatim as `w_never` (§4.2). It is **same-date and same-anchor** (2026-09-26) as this forecast, so no staleness adjustment applies — the first time in this series. DRC `underreporting_rate` medians **0.427** (cases) and **0.271** (deaths). The previous run had to import the week-old 2026-09-22 file (medians 0.402 / 0.235, anchor 2026-09-16) |
 | `reasoning/2026-09-22_future-underreporting-full.md` | The prior run — its documented cumulative cells and weekly totals are used as an earlier **vintage** for the revision check (§3.7), and its parameters are the starting point for §4 |
 
 Uganda is out of scope for this run: the deliverable is **DRC only**.
@@ -184,7 +188,10 @@ in this file or in the code, and no parameter here derives from any such source.
 * `reasoning/code/late_reporting_nowcast_2026-09-29.py` — the Monte-Carlo delay model that
   **writes the CSV** (400,000 draws, seed 20260929). Every judgement call in §4 is a named constant
   at the top of that file with its evidence in the comment. Also prints the weekly PMF, the C_k
-  medians, the implied counts, the r- and horizon-0 sensitivity blocks, and the §8 bridge.
+  medians, the implied counts, the r- and horizon-0 sensitivity blocks, and the §8 bridge. The
+  imported `w_never` source is **pinned by filename** (`WNEVER_SRC`) rather than resolved as
+  "newest match", because sibling forecasts were being written into the same working tree while
+  this run executed; the sd is inflated only if the pinned file's anchor is older than this run's.
 * `reasoning/code/late_reporting_selfcheck_2026-09-29.py` — validates the written CSV against every
   constraint in §11 (**all checks pass**).
 
@@ -454,7 +461,7 @@ intervals are genuine delay uncertainty, not Poisson noise.
 | μ₂ (median, 90%) | 24.0 d (15.0–36.0) *held* | 20.5 d (13.0–31.5) *held* |
 | c₂ | 0.50 | 0.55 |
 | **w_slow (mean, sd)** | **0.195 (0.085)** ← 0.160 (0.075) | **0.415 (0.112)** ← 0.383 (0.103) |
-| w_never (mean, sd) — *imported, §4.2* | 0.402 (0.131) | 0.235 (0.102) |
+| w_never (mean, sd) — *imported, §4.2* | **0.427 (0.101)** ← 0.402 (0.131) | **0.271 (0.092)** ← 0.235 (0.102) |
 | report availability | daily; horizon-0 cut day 6 w.p. 0.90 else day 5; lag U(0.5, 2.0) d | same |
 | within-week growth r | **0.95 (0.80–1.12)** ← 1.000 (0.84–1.13) | same |
 | **implied mean delay** | **10.96 d** (MC median 10.92, 90% 8.0–15.5) ← 10.14 | **11.73 d** (MC median 11.73, 90% 7.8–18.0) ← 11.12 |
@@ -507,14 +514,28 @@ and **5 − L** with probability **0.10** (the last report actually in the repos
 
 ### 4.2 `w_never` is imported, not fitted
 
-Medians taken **verbatim** from `forecasts/underreporting/2026-09-22_full.csv`
-(`quantity = underreporting_rate`, anchor 2026-09-16): **DRC cases 0.402** (90% 0.207–0.582),
-**DRC deaths 0.235** (90% 0.112–0.403). Beta sd matched as (hi90 − lo90)/3.29 = **0.1140 / 0.0885**,
-then **inflated ×1.15** for one week of file staleness plus a 10-day anchor gap (2026-09-16 vs this
-run's 2026-09-26) → **0.1311 / 0.1017**. The medians are **not** moved: no in-repo evidence this week
-bears on permanent ascertainment, only on timing. Realised Monte-Carlo medians: **0.397 / 0.224**
-(below the means because the Beta draws are right-skewed). §8 bridges the two forecasts and is
-therefore **approximate** this run rather than exact.
+Medians taken **verbatim** from `forecasts/underreporting/2026-09-29_full.csv`
+(`quantity = underreporting_rate`): **DRC cases 0.427** (90% 0.255–0.588), **DRC deaths 0.271**
+(90% 0.139–0.440). Beta sd matched as (hi90 − lo90)/3.29 = (0.588 − 0.255)/3.29 = **0.1012** and
+(0.440 − 0.139)/3.29 = **0.0915**.
+
+**No staleness inflation is applied this run, for the first time in this series.** That file carries
+`forecast_date` 2026-09-29 and `anchor_date` **2026-09-26** — identical to this run's anchor — so the
+×1.15 widening the previous run needed is dropped. (It appeared in the repository while this run was
+in progress; the source is therefore *pinned by filename* in the code rather than resolved as
+"newest match", so the run is reproducible and the write-up matches the CSV byte for byte. Before it
+appeared, this run was importing the week-old 2026-09-22 file and produced 0.953 / 0.918 instead of
+0.955 / 0.922 — the whole difference is w_never.)
+
+Realised Monte-Carlo medians: **0.425 / 0.264** (just below the means because the Beta draws are
+right-skewed). Because the input is same-date and same-anchor, **the §8 bridge is exact this run**
+rather than approximate.
+
+Note the direction: the permanent never-captured fraction **rose** this week (cases 0.402 → 0.427,
+deaths 0.235 → 0.271) on that estimator's own evidence. It is not re-argued here — it is imported —
+but it is the dominant driver of the rise in `still_unreported_+4` (§8, §9c), and it means the two
+forecasts in this pipeline are telling a consistent story: a surveillance system losing ground on
+both timeliness and completeness at once.
 
 ### 4.3 Resulting weekly PMF and the mapping to the published quantities
 
@@ -550,36 +571,36 @@ Monte-Carlo C_k medians:
 
 | | C₀ | C₁ | C₂ | C₃ | C₄ |
 |---|---|---|---|---|---|
-| DRC cases | 0.047 | 0.310 | 0.471 | 0.535 | 0.565 |
-| DRC deaths | 0.082 | 0.396 | 0.560 | 0.650 | 0.704 |
+| DRC cases | 0.045 | 0.298 | 0.450 | 0.511 | 0.539 |
+| DRC deaths | 0.078 | 0.377 | 0.532 | 0.618 | 0.669 |
 
-(Sanity: the central-parameter product q₀ × (1 − w_never) = 0.085 × 0.603 = **0.0513** for cases
-against a realised median of 0.047; the Monte-Carlo median sits a little lower because the
+(Sanity: the central-parameter product q₀ × (1 − w_never) = 0.085 × 0.573 = **0.0487** for cases
+against a realised median of 0.045; the Monte-Carlo median sits a little lower because the
 horizon-0 cut is one day earlier in 10% of draws and the w_never Beta is right-skewed. Deaths:
-0.115 × 0.776 = 0.0892 against 0.082.)
+0.115 × 0.729 = 0.0838 against 0.078.)
 
 **Why the medians satisfy the identities only approximately.** Median(1 − C₀) = 1 − median(C₀) and
 median(1 − C₄) = 1 − median(C₄) are exact, but the median of a sum of increments is not the sum of
-their medians. For cases: median(C₄) − median(C₀) = 0.565 − 0.047 = **0.518**, whereas the four
-published `late_report_fraction` medians sum to 0.261 + 0.154 + 0.059 + 0.027 = **0.501** — a gap of
-**0.017**. For deaths: 0.704 − 0.082 = **0.622** against 0.309 + 0.157 + 0.085 + 0.051 = **0.602**,
-a gap of **0.020**. Both are ≈ 2% of the headline and are the Jensen-type quantile gap the task
+their medians. For cases: median(C₄) − median(C₀) = 0.539 − 0.045 = **0.494**, whereas the four
+published `late_report_fraction` medians sum to 0.251 + 0.148 + 0.057 + 0.026 = **0.482** — a gap of
+**0.012**. For deaths: 0.669 − 0.078 = **0.591** against 0.294 + 0.150 + 0.081 + 0.048 = **0.573**,
+a gap of **0.018**. Both are ≈ 1–2% of the headline and are the Jensen-type quantile gap the task
 anticipates; the self-check tolerance is 0.025.
 
 ### 4.4 Sensitivity of the headline
 
 | | r = 0.85 | **r = 0.95** | r = 1.05 | r = 1.12 |
 |---|---|---|---|---|
-| cases `unreported_this_week` | 0.951 | **0.953** | 0.954 | 0.955 |
-| deaths `unreported_this_week` | 0.915 | **0.918** | 0.920 | 0.922 |
+| cases `unreported_this_week` | 0.953 | **0.955** | 0.956 | 0.957 |
+| deaths `unreported_this_week` | 0.919 | **0.922** | 0.924 | 0.925 |
 
 | | N°136 certainly exists | **published (0.90)** | cadence broke on 09-27 |
 |---|---|---|---|
-| cases `unreported_this_week` | 0.951 | **0.953** | **0.972** |
-| deaths `unreported_this_week` | 0.914 | **0.918** | **0.948** |
+| cases `unreported_this_week` | 0.953 | **0.955** | **0.973** |
+| deaths `unreported_this_week` | 0.918 | **0.922** | **0.950** |
 
 The whole plausible r band is worth **0.004**; a single missing daily sitrep is worth
-**0.021 / 0.034** — again the largest single unresolved fact in the run (§10.5).
+**0.020 / 0.032** — again the largest single unresolved fact in the run (§10.5).
 
 ---
 
@@ -587,17 +608,19 @@ The whole plausible r band is worth **0.004**; a single missing daily sitrep is 
 
 | metric | `unreported_this_week` (median) | 50% | 90% | `late_report_fraction` +1 / +2 / +3 / +4 | `still_unreported_fraction` +1 / +2 / +3 / +4 |
 |---|---|---|---|---|---|
-| **DRC cases** | **0.953** | 0.936–0.966 | 0.904–0.980 | 0.261 / 0.154 / 0.059 / 0.027 | 0.690 / 0.529 / 0.465 / **0.435** |
-| **DRC deaths** | **0.918** | 0.888–0.942 | 0.833–0.966 | 0.309 / 0.157 / 0.085 / 0.051 | 0.604 / 0.440 / 0.350 / **0.296** |
+| **DRC cases** | **0.955** | 0.939–0.967 | 0.911–0.980 | 0.251 / 0.148 / 0.057 / 0.026 | 0.702 / 0.550 / 0.489 / **0.461** |
+| **DRC deaths** | **0.922** | 0.893–0.944 | 0.841–0.968 | 0.294 / 0.150 / 0.081 / 0.048 | 0.623 / 0.468 / 0.382 / **0.331** |
 
-The **recoverable** share of the missing mass — Σ late(+1..+4) — is **0.501** of the true case cohort
-and **0.602** of the true death cohort. Of that recoverable mass, cases recover **83% within two
-weeks** (0.261 + 0.154 = 0.415 of 0.501) and deaths **77%** (0.466 of 0.602); both are one to two
-points slower than last run (84% / 79%), which is the tail-fattening of §4.3 showing through.
+The **recoverable** share of the missing mass — Σ late(+1..+4) — is **0.482** of the true case cohort
+and **0.573** of the true death cohort. Of that recoverable mass, cases recover **83% within two
+weeks** (0.251 + 0.148 = 0.399 of 0.482) and deaths **77%** (0.444 of 0.573); both are one to two
+points slower than last run (84% / 79%), which is the tail-fattening of §4.3 showing through. The
+recoverable share itself fell (0.519 → 0.482, 0.619 → 0.573) almost entirely because the imported
+permanent fraction rose, not because less of the pipeline clears.
 
-**How to read the two headline numbers.** ~95% of the week's true cases and ~92% of its true deaths
+**How to read the two headline numbers.** ~96% of the week's true cases and ~92% of its true deaths
 were not in the sitrep that closed the week. That is *not* a claim that the surveillance system
-missed them: about **0.40** of the case cohort and **0.22** of the death cohort is the imported
+missed them: about **0.43** of the case cohort and **0.26** of the death cohort is the imported
 permanent never-captured fraction (a different model's output, §8), and most of the rest is simply
 the ordinary onset → detection → confirmation → publication lag applied to events that in many cases
 had not yet even come to attention when the week closed.
@@ -622,20 +645,21 @@ Cohort-week report-date flow: **334 cases / 169 deaths over six observed days**,
 day-of-week factors of §3.1 to **381.7 / 198.2**. Reports made *during* week W are
 Σ_k N(W−k)·(1−w_never)·q_k, which under a geometric occurrence trajectory with weekly factor r is
 N(W)·(1−w_never)·M with **M = Σ_k q_k r^(−k)** = **1.060** (cases) / **1.054** (deaths) at r = 0.95.
-Dividing by M and by the realised (1 − w_never) medians (0.603 / 0.776):
+Dividing by M and by the realised (1 − w_never) medians (0.575 / 0.736):
 
-* **DRC cases:** N_true(week 2026-09-21 → 09-27) ≈ **597**. Of these only ~**28** were in the week's
-  own sitrep; ~**156** arrive by 10-04, ~**92** by 10-11, ~**35** by 10-18, ~**16** by 10-25 — about
-  **299 late case reports attributable to this one week alone**, surfacing in the INSP sitreps of the
-  four weeks to 2026-10-25 on top of those weeks' own on-time flow. ~**260** are still missing at +4,
-  of which ~**237** permanently.
-* **DRC deaths:** N_true ≈ **242**. ~**20** on time; late ~**75 / 38 / 21 / 12** = about **146 late
-  death reports** over the four weeks; ~**72** still missing at +4, ~**54** permanently.
-* **CFR cross-check on the implied cohorts:** 242 / 597 = **0.406** against the benchmark
+* **DRC cases:** N_true(week 2026-09-21 → 09-27) ≈ **626**. Of these only ~**28** were in the week's
+  own sitrep; ~**157** arrive by 10-04, ~**93** by 10-11, ~**36** by 10-18, ~**16** by 10-25 — about
+  **301 late case reports attributable to this one week alone**, surfacing in the INSP sitreps of the
+  four weeks to 2026-10-25 on top of those weeks' own on-time flow. ~**288** are still missing at +4,
+  of which ~**266** permanently.
+* **DRC deaths:** N_true ≈ **256**. ~**20** on time; late ~**75 / 38 / 21 / 12** = about **147 late
+  death reports** over the four weeks; ~**85** still missing at +4, ~**68** permanently.
+* **CFR cross-check on the implied cohorts:** 256 / 626 = **0.408** against the benchmark
   true-infection CFR p_bench = 0.390 carried from `reasoning/2026-09-15_underreporting-full.md` —
-  a **+4.1%** gap (last run: −3.0% in the other direction). The two channels remain mutually
-  consistent to within a few per cent, and the sign flip is the r choice, not a new inconsistency.
-* **Softness.** Across r ∈ [0.85, 1.12] the case cohort spans roughly **560–650**. Treat all count
+  a **+4.7%** gap (last run: −3.0% in the other direction). The two channels remain mutually
+  consistent to within a few per cent; the sign flip is the r choice plus the higher imported
+  w_never for deaths, not a new inconsistency.
+* **Softness.** Across r ∈ [0.85, 1.12] the case cohort spans roughly **590–680**. Treat all count
   arithmetic here as far softer than the CSV, and read it alongside the count-forecast and
   turning-point outputs; the CSV's fractions move by ≤0.004 over the same band (§4.4).
 
@@ -650,23 +674,29 @@ at **+4**:
 
 | | still_unreported_+4 | = permanent (imported) | + pipeline beyond +4 |
 |---|---|---|---|
-| DRC cases | **0.435** | 0.397 | 0.038 |
-| DRC deaths | **0.296** | 0.224 | 0.072 |
+| DRC cases | **0.461** | 0.425 | **0.036** |
+| DRC deaths | **0.331** | 0.264 | **0.067** |
 
-The permanent column is **not estimated here** — it is `forecasts/underreporting/2026-09-22_full.csv`
+The permanent column is **not estimated here** — it is `forecasts/underreporting/2026-09-29_full.csv`
 imported so the two forecasts join up (§4.2). In both cases `still_+4 > permanent`, as it must be:
-the residual at four weeks is the permanent loss *plus* whatever is still in the pipeline. Both
-pipeline-beyond-+4 terms rose slightly (cases 0.031 → 0.038, deaths 0.065 → 0.072), which is the
-fattened tail of §4.3.
+the residual at four weeks is the permanent loss *plus* whatever is still in the pipeline.
+
+**This decomposition is the most important line in the file for reading the change since last week.**
+`still_unreported_+4` rose (cases 0.430 → 0.461, deaths 0.291 → 0.331), but the part this model is
+responsible for — the pipeline beyond +4 — is almost unmoved (cases 0.031 → **0.036**, deaths
+0.065 → **0.067**, and that small rise is the fattened tail of §4.3). **The rest of the rise is
+imported**: the permanent column went 0.399 → 0.425 and 0.226 → 0.264 because the dedicated
+undercount estimator's own medians moved. Anyone tracking week-on-week change in `still_+4` should
+attribute roughly five-sixths of it to that file, not to this one.
 
 Two consequences for anyone combining the outputs:
 
 1. **Do not add the two files' numbers together.** `still_unreported_+4` already *contains* the
-   permanent undercount. The marginal information this file adds is the **0.501 / 0.602** recoverable
+   permanent undercount. The marginal information this file adds is the **0.482 / 0.573** recoverable
    share and its weekly shape.
-2. **The permanent input is one week stale**, anchored 2026-09-16 against this run's 2026-09-26. Its
-   medians are carried unchanged and its Beta sd inflated ×1.15, so the bridge above is
-   **approximate**.
+2. **The permanent input is same-date and same-anchor this run** (2026-09-26, §4.2), so — for the
+   first time in this series — the bridge above is **exact** up to the right-skew of the Beta draws,
+   not approximate.
 
 ---
 
@@ -724,11 +754,12 @@ the congestion signal in fact *persists* (ratio 1.926 → 2.259). Net effect on 
 | cases w_slow / μ₁ | 0.160 / 7.5 | **0.195 / 7.8** | §4 |
 | deaths w_slow / μ₁ | 0.383 / 5.3 | **0.415 / 5.5** | §4 |
 | implied mean delay, cases / deaths | 10.1 / 11.1 d | **11.0 / 11.7 d** | now brackets the 11.0–11.9 d DRC EVD benchmark band |
-| cases `unreported_this_week` | 0.948 (90% 0.900–0.977) | **0.953 (90% 0.904–0.980)** | lumpier delivery, persistent congestion, wider geography |
-| deaths `unreported_this_week` | 0.911 (90% 0.826–0.961) | **0.918 (90% 0.833–0.966)** | mostly the w_slow reversal |
-| cases / deaths `still_+4` | 0.430 / 0.291 | **0.435 / 0.296** | essentially flat — *timing* moved, the four-week residual did not |
-| recoverable share, cases / deaths | 0.519 / 0.619 | **0.501 / 0.602** | slightly less recoverable, and it arrives slightly later |
+| cases `unreported_this_week` | 0.948 (90% 0.900–0.977) | **0.955 (90% 0.911–0.980)** | lumpier delivery, persistent congestion, wider geography; ~0.002 of the move is the higher imported w_never |
+| deaths `unreported_this_week` | 0.911 (90% 0.826–0.961) | **0.922 (90% 0.841–0.968)** | mostly the w_slow reversal, plus ~0.004 from the higher imported w_never |
+| cases / deaths `still_+4` | 0.430 / 0.291 | **0.461 / 0.331** | **mostly imported**: the pipeline-beyond-+4 term this model owns moved only 0.031 → 0.036 and 0.065 → 0.067; the rest is the permanent column rising (§8) |
+| recoverable share, cases / deaths | 0.519 / 0.619 | **0.482 / 0.573** | a smaller share of a cohort with a larger permanent tail; of what *is* recoverable, it arrives slightly later (83% / 77% within two weeks, was 84% / 79%) |
 | new sources | Tang ML et al. (2025) | **CDC MMWR 75(33) South Carolina measles nowcast; WHO DON 2026-DON618 (25 Sep 2026)** | a contemporary quantification of leading-edge incompleteness; and the qualitative expansion/access context |
+| w_never source | `underreporting/2026-09-22_full.csv`, one week stale, anchor 2026-09-16, sd ×1.12 | **`underreporting/2026-09-29_full.csv`, same-date, same-anchor (2026-09-26), no inflation** | the dedicated estimator published during this run; medians rose 0.402 → **0.427** (cases) and 0.235 → **0.271** (deaths), and are imported verbatim |
 | draws / seed | 400k / 20260922 | 400k / **20260929** | — |
 | schema | 36 rows, 2 countries, 5 quantile columns | **18 rows, DRC only, 19 quantile columns** | schema change in the run contract |
 
@@ -741,14 +772,15 @@ the congestion signal in fact *persists* (ratio 1.926 → 2.259). Net effect on 
    1.000 because the counter is cumulative. So it simultaneously proves the structural assumption
    and proves that the report-date series carries no direct information about occurrence-date
    completeness. The delay PMF can be *constrained*, never *estimated*. This remains the single
-   largest source of uncertainty and is why the 90% interval on DRC cases spans 0.904–0.980.
+   largest source of uncertainty and is why the 90% interval on DRC cases spans 0.911–0.980.
 2. **The isolation gauge is broken and I cannot say how.** §3.4 establishes that the 09-23/24/25
    readings come from reports with a demonstrable grid-column mis-assignment, which is strong
    grounds to discard them — but *discarding* is not the same as *knowing*. Three readings are
    consistent with a parser artefact, with a genuine mass declassification of suspects, and with a
    definitional change at INSP, and the permitted evidence (a scraped aggregate grid, with no
    sitrep text and no line list) **cannot distinguish them**. If the real queue did halve, μ₁ should
-   fall rather than rise and `unreported_this_week` for cases would be nearer 0.94 than 0.953. The
+   fall rather than rise and `unreported_this_week` for cases would be roughly 0.010 below the
+   published 0.955. The
    surviving n = 2 on which §3.4's ratio rests is the thinnest load-bearing statistic in the file.
 3. **The cohort week is 6/7 observed and the missing day is the closing one.** Everything resting on
    the week's total — the flow ratio, both CVs, the isolation denominator — rests on six days plus a
@@ -767,15 +799,19 @@ the congestion signal in fact *persists* (ratio 1.926 → 2.259). Net effect on 
    0.90. At the two extremes the case headline is **0.951** (it exists) or **0.972** (it does not),
    and the death headline **0.914** or **0.948** (§4.4). One missing daily sitrep is worth more than
    the whole of this week's parameter revision, and one more day of feed would settle it.
-6. **The permanent tail is one week stale, and it is most of `still_+4`.** ~0.40 of the case cohort
-   and ~0.22 of the death cohort in `still_unreported_+4` is another model's output, anchored
-   2026-09-16 against this run's 2026-09-26 (§4.2, §8). Its medians were carried unchanged and its
-   sd inflated ×1.15, so the §8 bridge is approximate. If that estimator moves when it next runs,
-   `unreported_this_week` moves roughly in proportion to (1 − w_never).
+6. **Most of `still_+4` is another model's number, and it moved this week.** ~0.43 of the case
+   cohort and ~0.26 of the death cohort in `still_unreported_+4` is the dedicated undercount
+   estimator's output, not this model's (§4.2, §8). This run it is same-date and same-anchor, which
+   removes the staleness caveat the last run carried — but it replaces it with a different one: that
+   estimator's DRC medians rose (0.402 → 0.427, 0.235 → 0.271), and **roughly five-sixths of the
+   week-on-week rise in `still_+4` is that movement rather than anything measured here**. A reader
+   who wants this file's own view of the four-week residual should read the
+   pipeline-beyond-+4 column of §8 (0.036 / 0.067), which is nearly flat. Note also that the two
+   estimates were produced concurrently, so neither saw the other's output.
 7. **The death channel's evidence now points both ways, hard.** Dispersion at a series maximum and a
    2.130× near-dump argue for a much heavier lumpy channel; flat apparent-CFR drift and a still-falling
    resolved-outcome CFR with an easing unresolved share argue that death attribution is, if anything,
-   getting *faster*. `w_slow` = 0.415 splits them. This is why the death 90% band (0.833–0.966)
+   getting *faster*. `w_slow` = 0.415 splits them. This is why the death 90% band (0.841–0.968)
    remains the wider of the two.
 8. **What the permitted evidence does not let me assess at all.** (i) **Onset-to-report gaps
    directly** — there is no line list and no onset-date series anywhere in the repository, so the
@@ -805,8 +841,8 @@ Run: `python3 reasoning/code/late_reporting_selfcheck_2026-09-29.py` — **all c
 * `lo90 ≤ lo80 ≤ … ≤ lo10 ≤ median ≤ hi10 ≤ … ≤ hi90` on all 18 rows
 * `still_unreported` non-increasing in k, and ≤ `unreported_this_week`, **at every one of the 19
   quantile levels** (guaranteed pathwise by construction, verified numerically)
-* median coherence: |Σ late(+1..+4) + still_+4 − unreported| = **0.017** (cases) / **0.020**
-  (deaths), and the per-horizon `still_+k = unreported − Σ_{j≤k} late_+j` gaps are ≤ 0.017 / 0.020 —
+* median coherence: |Σ late(+1..+4) + still_+4 − unreported| = **0.012** (cases) / **0.018**
+  (deaths), and the per-horizon `still_+k = unreported − Σ_{j≤k} late_+j` gaps are ≤ 0.012 / 0.018 —
   within the 0.025 tolerance, with the exact arithmetic of the gap given in §4.3
 * every current-outbreak figure traces to `data/processed/` or `forecasts/`; every web input is
   cited with a URL and a retrieval/publication date in §1.2–1.3
