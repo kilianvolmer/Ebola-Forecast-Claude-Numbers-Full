@@ -1,760 +1,525 @@
 #!/usr/bin/env python3
 """
-DRC reported-confirmed CASE and DEATH count forecast, forecast_date 2026-09-29.
-2026 Bundibugyo virus disease (BVD) outbreak.
+DRC 2026 Bundibugyo-ebolavirus outbreak -- REPORTED CONFIRMED case & death forecast.
 
-Target
-------
-The two national reported series
-    national_cumulative_confirmed_cases
-    national_cumulative_confirmed_deaths
-as they will stand in the DRC national reporting feed on each of the next four
-Sundays (2026-10-04, -10-11, -10-18, -10-25), plus the reported increments over
-the intervening windows.
+Round: forecast_date 2026-09-29, information cutoff 2026-09-29T01:00Z.
 
-Scope / safety
---------------
-This forecasts REPORTED population-level counts only. It is not a forecast of
-curve-shape change, of cross-border spillover, or of true burden net of
-under-ascertainment. It contains no clinical, laboratory or other operational
-biological content of any kind: the only inputs are aggregate reported counts
-and published population-level epidemiological commentary.
+Writes: forecasts/numbers/2026-09-29_full.csv   (16 rows, DRC only)
 
-Sole source of current-outbreak figures
----------------------------------------
-    data/processed/DRC_numerical_data_daily.csv          (in-repo)
-Everything that enters the model as a LEVEL, RATIO or DAY-OF-WEEK pattern is
-derived from that file in code below. Everything that is a JUDGMENT is a named
-entry in the PARAMS block, with the evidence it rests on written next to it.
+--------------------------------------------------------------------------
+WHAT THIS MODELS
+--------------------------------------------------------------------------
+Reported *confirmed* counts only, as they appear in the national series
+    data/processed/DRC_numerical_data_daily.csv
+        national_cumulative_confirmed_cases
+        national_cumulative_confirmed_deaths
+This is a forecast of the REPORTING PROCESS output, not of true infections.
+No under-ascertainment correction is applied anywhere.
 
-Web inputs used only as qualitative/structural context (cited in the reasoning
-document, never as a count):
-  * WHO Disease Outbreak News 2026-DON618, published 2026-09-25 (data to
-    2026-09-23): 7890 confirmed cases / 3799 deaths -- identical to the in-repo
-    row for 2026-09-23, so no source disagreement. 63 health zones / 7
-    provinces; Ituri and North Kivu both past peak; Haut-Uele below its
-    late-August peak; renewed Tshopo transmission; new zones Bulu (Sud Ubangi)
-    and Dungu (Haut-Uele); 7-day moving average shows "resurgence in early
-    September followed by a decline over the most recent reporting days";
-    83.4% of contacts monitored; conflict/insecurity still degrade surveillance.
-    https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON618
-  * medRxiv 10.64898/2026.07.28.26359159v1 (rolling-origin evaluation of
-    short-term forecast models for THIS outbreak, preprint 2026-07-28): the
-    naive "recent seven-increment" baseline had the best point accuracy; the
-    saturating Gompertz model was excluded for poor calibration (80% coverage
-    25.9-34.1% for cases, 0-23.5% for deaths); un-recalibrated Bayesian 80%
-    coverage was 66.7% (7 d) and 41.0% (14 d) before empirical widening; the
-    authors recommend 21- rather than 28-day operational horizons.
-    -> read as: do NOT impose a saturating decline, and widen intervals.
+Method: Monte-Carlo over daily reported increments.
 
-Outputs
--------
-    forecasts/numbers/2026-09-29_full.csv        (16 data rows, decile header)
-    reasoning/code/_numbers_run_2026-09-29.json  (machine-readable run record)
-and a diagnostics dump on stdout that the reasoning document quotes.
+  cases:   new_c(t) ~ NegBin( mu_c(t), k_c )
+           log mu_c(t) evolves as a damped random walk in the weekly log
+           growth rate g:  each week  g <- g + phi*(g_inf - g) + eps_w
+           anchored at a level L0 fitted from the recent series.
+
+  deaths:  new_d(t) ~ NegBin( rho_p(t) * mu_c(t - lag), k_d )
+           i.e. deaths are driven by the *smooth* lagged case intensity times
+           a per-path reported death:case ratio rho.  Driving deaths off the
+           smooth intensity (not the realised noisy case draw) avoids
+           double-counting observation noise while still making the two
+           metrics share the epidemic trend g -- which is what induces the
+           dependence between horizons and between metrics.
+
+  reporting artefacts: a low-probability backlog-dump component, calibrated
+           on the single clear dump in the observed series (2026-07-22).
+
+Every number in the CSV is a quantile of the simulated joint distribution.
+Cumulative is accumulated ON EACH PATH, then quantiled, so cumulative
+quantiles are internally coherent and non-decreasing.
+
+--------------------------------------------------------------------------
+JUDGMENT CALLS -- each is a named parameter below, documented at its
+definition, and discussed in reasoning/2026-09-29_numbers-forecast-full.md
+--------------------------------------------------------------------------
 """
+
 import csv
+import datetime as dt
 import json
 import math
 import os
-import random
-from datetime import date, timedelta
 
-# --------------------------------------------------------------------------
-# Paths / framing (pipeline runtime contract)
-# --------------------------------------------------------------------------
-REPO = "/home/user/Ebola-Forecast-Claude-Numbers-Full"
-SERIES = os.path.join(REPO, "data/processed/DRC_numerical_data_daily.csv")
-OUT_CSV = os.path.join(REPO, "forecasts/numbers/2026-09-29_full.csv")
-RUN_JSON = os.path.join(REPO, "reasoning/code/_numbers_run_2026-09-29.json")
+import numpy as np
 
-FORECAST_DATE = date(2026, 9, 29)   # pipeline forecast_date (UTC)
-CUTOFF = date(2026, 9, 29)          # information cutoff 2026-09-29T01:00Z
+# ----------------------------------------------------------------------
+# Paths / frame
+# ----------------------------------------------------------------------
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SERIES_CSV = os.path.join(REPO, "data", "processed", "DRC_numerical_data_daily.csv")
+OUT_CSV = os.path.join(REPO, "forecasts", "numbers", "2026-09-29_full.csv")
+PARAM_JSON = os.path.join(REPO, "reasoning", "code", "_params_2026-09-29.json")
+FCST_JSON = os.path.join(REPO, "reasoning", "code", "_forecast_2026-09-29.json")
+
+FORECAST_DATE = dt.date(2026, 9, 29)
+CUTOFF_DATE = dt.date(2026, 9, 29)  # 2026-09-29T01:00Z
 COUNTRY = "DRC"
 
-# The single bulk-reclassification ("backlog dump") step in the whole 128-day
-# record, confirmed by the outlier scan in numbers_diag_2026-09-29.py section L:
-# 2026-07-22 posted +369 cases / +236 deaths against a local median of ~77/day.
-# It stays in the anchor (the anchor is the reported figure) but is excluded
-# from every growth, level and ratio estimate.
-DUMP_DATE = date(2026, 7, 22)
+N_PATHS = 200_000
+SEED = 20260929
 
-# ==========================================================================
-# PARAMS -- every judgment call, named, with the evidence it rests on.
-# ==========================================================================
-P = {}
+# ----------------------------------------------------------------------
+# NAMED JUDGMENT PARAMETERS
+# ----------------------------------------------------------------------
 
-# ---------------------------------------------------------------- level ---
-# LEVEL_ESTIMATORS: the current daily reported-case rate at the anchor is the
-# unweighted mean of four estimators, all computed in code from the series:
-#   (a) the exact anchor week 2026-09-19 -> 2026-09-26 mean (395/7 = 56.43/d);
-#   (b,c,d) interval-censored quasi-Poisson log-linear fits over the trailing
-#       14 / 21 / 28 days, evaluated at the anchor day (55.72 / 53.88 / 58.48).
-# Mean = 56.13/day. These four are the RESPONSIVE estimators; the slower 6- and
-# 7-week log-linear regressions fit ~441-443/week at the anchor (12% higher)
-# because a single exponential through the August plateau lags a turning point.
-# The central estimate follows the responsive set; LEVEL_LOGSD below places the
-# slow estimators at about +1 sigma rather than discarding them.
-P["LEVEL_QP_WINDOWS"] = [14, 21, 28]
-P["LEVEL_WEEK_DAYS"] = 7
-# LEVEL_LOGSD: spread of the six level estimators listed above is ~6.1%
-# relative; the pure sampling error of a trend level fitted on ~4 effective
-# weekly observations with weekly residual log-sd 0.105 is ~0.052. 0.075 covers
-# both and lets the slow-estimator level (+12%) sit near +1.6 sigma.
-P["LEVEL_LOGSD"] = 0.075
+# -- Level at the anchor -------------------------------------------------
+# L0 (reported cases/day at anchor_date) is FITTED, not typed: a log-linear
+# regression of per-day reported increments is run on each window below and
+# evaluated at the anchor; the windows are averaged.  Two windows are used
+# because a single short window is noisy and a single long window is
+# contaminated by the faster-growing early-September period.
+LEVEL_FIT_WINDOWS_DAYS = (14, 21, 28)
+LEVEL_FIT_WEIGHTS = (0.40, 0.40, 0.20)
+# Sampling/temporal uncertainty in that anchor level (log scale).  The 14d
+# and 21d fits agreed to ~1% and the raw trailing-7d rate sits ~3% above
+# them, so the level itself is well pinned down; 6% is a modest allowance.
+LEVEL_LOG_SD = 0.06
 
-# --------------------------------------------------------------- growth ---
-# Five regimes over the daily log-growth rate r of reported cases. Each is tied
-# to a specific table in numbers_diag_2026-09-29.py (diag F = quasi-Poisson
-# daily fits, diag E = log-linear weekly-total regressions) or to a specific
-# published population-level statement. Draws are Normal(m, s) scaled by a
-# Student-t(REGIME_T_DF) for fat tails.
-#
-#  short_window_decline  the 17/21/24-day quasi-Poisson fits read -0.0269 /
-#                        -0.0246 / -0.0229 per day (t = -2.71/-3.63/-4.46) and
-#                        the 4-week weekly-total regression reads -0.1296/wk
-#                        (t = -2.92). This is the most recent information and
-#                        also the noisiest.
-#  medium_window_decline the 28-day fit -0.0152/day (t = -3.39), i.e. -10.1%/wk.
-#  shallow_tail          the 35/42/49/56-day fits (-0.0084 ... -0.0053/day) and
-#                        the 6/7/8-week weekly regressions (-0.060/-0.062/
-#                        -0.044 per week). Structurally supported: the epicentre
-#                        (Ituri) is now only ~56% of recent incidence
-#                        (868 of 1548 new confirmed cases in the 21 days to
-#                        2026-09-23, DON618 vs the in-repo series), and new
-#                        zones keep appearing (Bulu, Dungu, renewed Tshopo), so
-#                        the national decline should slow as the epicentre's
-#                        share falls.
-#  rapid_control         all three major foci are simultaneously past peak and
-#                        83.4% of contacts are being monitored (DON618); this is
-#                        the shape a multi-focus EVD epidemic takes when chains
-#                        break together. Corroborated in-repo by the suspected-
-#                        cases-in-isolation stock falling 885 (09-22) ->
-#                        453/446/474 (09-23..25).
-#  rebound               low weeks have reverted before in this very series
-#                        (527 -> 563 -> 596 on the Saturday grid), DON618 itself
-#                        records a "resurgence in early September", and the
-#                        2026-08-11 round of this task lost 40-46% by imposing a
-#                        decline that did not arrive.
-P["REGIMES"] = [
-    # name,                weight,  mean r/day,  sd r/day
-    ("short_window_decline", 0.32, -0.0245, 0.0065),
-    ("medium_window_decline", 0.30, -0.0150, 0.0060),
-    ("shallow_tail", 0.16, -0.0040, 0.0055),
-    ("rapid_control", 0.12, -0.0400, 0.0090),
-    ("rebound", 0.10, +0.0120, 0.0100),
-]
-P["REGIME_T_DF"] = 5
-# DAMP: damped-trend persistence per week (Gardner & McKenzie). A growth rate
-# identified from 2-4 weekly observations is damped toward zero rather than
-# projected flat-out. 0.90/week. This damps the rebound regime too, so it is
-# symmetric. It is deliberately NOT a saturating curve: the rolling-origin
-# evaluation for this outbreak excluded the saturating Gompertz model for poor
-# calibration, so deceleration is applied to the RATE, not imposed on the level.
-P["DAMP"] = 0.90
-# RW_SD: daily innovation sd of a random walk on log mu -- correlated process
-# and reporting drift the five-regime mixture does not capture. Its variance
-# grows with horizon (0.016*sqrt(k)), which is what makes +3/+4 wider than +2.
-P["RW_SD"] = 0.016
-# REGIME_SHIFT_SD: one multiplicative log-normal factor per path, common to all
-# four windows and to both metrics: a persistent step change in reporting or
-# ascertainment regime (surveillance scale-up/down, access or funding change).
-# This is the structural error that makes real forecasts miss more often than
-# their purely statistical intervals imply -- the rolling-origin evaluation of
-# this outbreak found nominal 80% intervals covering only 41-67%.
-P["REGIME_SHIFT_SD"] = 0.060
+# -- Trend ---------------------------------------------------------------
+# Central weekly growth factor for reported cases, also FITTED from the same
+# log-linear regressions (weighted blend of the window slopes).  The shorter
+# windows show a steeper decline than the longer ones; the weights below
+# lean on the recent signal while not discarding the 28d view.
+GROWTH_FIT_WINDOWS_DAYS = (14, 21, 28)
+GROWTH_FIT_WEIGHTS = (0.35, 0.35, 0.30)
+# Per-path uncertainty in the initial weekly log growth rate.  0.085 puts a
+# 90% interval on the weekly factor of roughly x0.87..x1.15 around the
+# fitted central value.
+GROWTH_LOG_SD_INIT = 0.085
+# Damped-random-walk parameters on the weekly log growth rate.
+#   g_inf: the long-run weekly factor the decay reverts toward.  Set >
+#   central (i.e. a FLATTER decline) because late-phase EVD outbreaks
+#   characteristically develop a slow tail of residual chains rather than
+#   decaying geometrically to zero; this is the main structural judgment.
+GROWTH_LONGRUN_WEEKLY = 0.95
+GROWTH_REVERSION_PER_WEEK = 0.25
+# Weekly innovation on g (trajectory genuinely changes week to week).
+GROWTH_INNOV_SD_WEEKLY = 0.055
+# Fat tails: with this probability a given week's innovation is drawn with
+# the sd multiplied, representing flare-ups / newly seeded chains or an
+# abrupt control gain.  Keeps the 90% band honest at +3/+4.
+GROWTH_INNOV_FAT_PROB = 0.10
+GROWTH_INNOV_FAT_MULT = 3.0
 
-# ---------------------------------------------------- observation noise ---
-# Decomposition, from the series (diag C/H/J):
-#   weekly reported-case totals scatter about a fitted exponential with log-sd
-#     0.1063 (diag J);  pure Poisson at 395/week would give only 1/sqrt(395) =
-#     0.050;
-#   BUT the weekly deaths/cases ratio has cv 0.063 (L=0) / 0.085 (L=1), and
-#     independent Poisson noise on both alone would already give
-#     sqrt(1/395 + 1/202) = 0.0865.
-#   => the extra-Poisson weekly dispersion is almost entirely SHARED between
-#      cases and deaths -- a common weekly reporting-intensity factor, not
-#      independent counting noise.
-# So: near-Poisson counting noise on each series, plus one shared weekly
-# reporting shock. sqrt(0.1063^2 - 0.050^2) = 0.094 -> 0.090 adopted.
-P["WIN_SHOCK_SD"] = 0.090          # shared by cases and deaths within a window
-P["K_DAY"] = 250.0                 # daily NB dispersion, cases (near-Poisson)
-P["K_DAY_DEATHS"] = 250.0          # daily NB dispersion, deaths (near-Poisson)
-P["DOW_FIT_DAYS"] = 42             # day-of-week estimated on 6 obs per weekday
-P["DOW_SHRINK"] = 0.50             # ... so shrunk 50% toward 1, then renormalised
+# -- Observation noise ---------------------------------------------------
+# Negative-binomial dispersion of DAILY reported increments about the local
+# level.  Taken from the dispersion diagnostic over the trailing 42 days
+# (numbers_diag_2026-09-29.py): implied daily k ~38.6 cases, ~21.6 deaths.
+# Rounded down slightly (more noise) for safety.
+NB_K_CASES_DAILY = 35.0
+NB_K_DEATHS_DAILY = 20.0
 
-# ----------------------------------- bulk reclassification ("dump") risk ---
-# One event in 128 recorded days = 0.0078/day; 66 dump-free days since, and the
-# suspected-case pipeline is shrinking (isolation stock roughly halved in the
-# last reported days), so the hazard is discounted to 0.005/day. Kept because
-# the target is REPORTED counts and the last (52-day-stale) reading of
-# suspected cases under investigation was ~14,700.
-P["DUMP_HAZARD_PER_DAY"] = 0.005
-P["DUMP_SIZE_MEDIAN"] = 250.0      # observed 2026-07-22 excess was ~+296 cases
-P["DUMP_SIZE_LOGSD"] = 0.55        # one observation cannot identify a spread
-P["DUMP_DEATH_RATIO_MEDIAN"] = 0.60   # observed within-step ratio 236/369 = 0.640
-P["DUMP_DEATH_RATIO_LOGSD"] = 0.20
-P["DUMP_DEATH_RATIO_CLIP"] = (0.20, 0.90)
+# -- Deaths --------------------------------------------------------------
+# Reported death:case ratio.  Central value is COMPUTED from the trailing
+# window below (lag-matched), not typed.
+RATIO_TRAILING_WINDOW_DAYS = 28
+DEATH_LAG_DAYS = 2  # near-contemporaneous: both flow through the same sitrep
+# Per-path uncertainty in rho, plus a slow weekly drift.  The weekly
+# lag-0 ratio has run 0.467..0.497 over the last three weeks and 0.52..0.57
+# earlier in the outbreak, so a 0.04 sd spans the recent range and a small
+# random walk lets it continue drifting either way.  No deterministic drift
+# is imposed: the direction is genuinely ambiguous (better/earlier case
+# finding lowers it, contracting mild-case ascertainment raises it).
+RATIO_LOG_SD = 0.085
+RATIO_DRIFT_SD_WEEKLY = 0.035
+RATIO_DETERMINISTIC_DRIFT_WEEKLY = 0.0
+# Hard plausibility clamp on rho.
+RATIO_MIN, RATIO_MAX = 0.25, 0.75
 
-# --------------------------------------------------------------- deaths ---
-# DEATH_LAG_DAYS: matched-window scan (diag H) gives weekly deaths/cases ratio
-# cv = 0.063 (L=0), 0.085 (L=1), 0.084 (L=2), 0.078 (L=3), degrading after.
-# L=1 is adopted: the shortest lag that is epidemiologically coherent (a death
-# is posted no earlier than the case it belongs to) without knife-edging on the
-# single best in-sample number from six windows. The choice moves the +1 death
-# median by under 2%.
-P["DEATH_LAG_DAYS"] = 1
-# RHO0: weekly reported new deaths per reported new case at the anchor.
-# Routes: 11-window linear regression fits 0.4918 at the anchor week; the last
-# six contemporaneous windows mean 0.5043; the anchor week itself is 0.5114
-# (202/395). 0.500 adopted, between them.
-P["RHO0"] = 0.500
-# RHO_BETA: relative drift of that ratio per week. The fitted absolute slope is
-# -0.00530/wk on a base of 0.4918, i.e. -1.08% relative/wk, but t = -1.54 (not
-# significant) and the newest week bounced UP (0.4746 -> 0.5114). Roughly half
-# the fitted relative slope is carried, with a fat-tailed slope uncertainty that
-# spans both signs (later-stage case-finding can skew either way).
-P["RHO_BETA"] = -0.006
-P["RHO_BETA_T_SCALE"] = 0.020
-# RHO_EPS_SD: residual per-window log noise on the ratio ON TOP of the
-# near-Poisson counting noise already present in both series. Poisson-only
-# would give a D/C cv of 0.0865 against an observed 0.085 (L=1), so only a
-# small residual term is warranted.
-P["RHO_EPS_SD"] = 0.030
-P["RHO_CLIP"] = (0.25, 0.80)
-# DEATH_SHOCK_SHARE: fraction of the shared weekly reporting shock that also
-# moves reported deaths. 1.0 (fully shared) is what the tight observed D/C cv
-# implies; 0.85 is used so the ratio is not mechanically rigid.
-P["DEATH_SHOCK_SHARE"] = 0.85
+# -- Reporting artefacts -------------------------------------------------
+# One unambiguous backlog dump in ~19 weeks of series (2026-07-22, +369 on a
+# trailing base of 55.5/day = 6.6 days' worth) => ~0.05/week.
+BACKLOG_PROB_PER_WEEK = 0.055
+BACKLOG_SIZE_DAYS_MIN = 1.5
+BACKLOG_SIZE_DAYS_MAX = 6.5
+# A dump carries its deaths along with it (same sitrep reconciliation).
+BACKLOG_DEATHS_FOLLOW = True
 
-# ----------------------------------------------------------- simulation ---
-P["NDRAWS"] = 120000
-P["SEED"] = 20260929
-
-QLEVELS = [
-    ("lo90", 0.05), ("lo80", 0.10), ("lo70", 0.15), ("lo60", 0.20),
-    ("lo50", 0.25), ("lo40", 0.30), ("lo30", 0.35), ("lo20", 0.40),
-    ("lo10", 0.45), ("median", 0.50), ("hi10", 0.55), ("hi20", 0.60),
-    ("hi30", 0.65), ("hi40", 0.70), ("hi50", 0.75), ("hi60", 0.80),
-    ("hi70", 0.85), ("hi80", 0.90), ("hi90", 0.95),
-]
-HEADER = ["forecast_date", "anchor_date", "days_from_anchor", "country",
-          "metric", "type", "horizon", "horizon_date"] + [n for n, _ in QLEVELS]
+# -- Quantiles -----------------------------------------------------------
+CENTRAL_LEVELS = [10, 20, 30, 40, 50, 60, 70, 80, 90]
+HEADER = (
+    "forecast_date,anchor_date,days_from_anchor,country,metric,type,horizon,"
+    "horizon_date,lo90,lo80,lo70,lo60,lo50,lo40,lo30,lo20,lo10,median,"
+    "hi10,hi20,hi30,hi40,hi50,hi60,hi70,hi80,hi90"
+)
 
 
-# --------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 # Data
-# --------------------------------------------------------------------------
-def d(s):
-    y, m, dd = s.split("-")
-    return date(int(y), int(m), int(dd))
-
-
+# ----------------------------------------------------------------------
 def load_series():
-    cases, deaths = {}, {}
-    with open(SERIES) as f:
-        for r in csv.DictReader(f):
+    cases, deaths = [], []
+    with open(SERIES_CSV, newline="") as fh:
+        for r in csv.DictReader(fh):
             if r["nom"].strip() != COUNTRY:
                 continue
-            dt = d(r["date"])
-            if dt > CUTOFF:
+            d = dt.date.fromisoformat(r["date"].strip())
+            if d > CUTOFF_DATE:
                 continue
             c = r["national_cumulative_confirmed_cases"].strip()
             k = r["national_cumulative_confirmed_deaths"].strip()
             if c:
-                cases[dt] = int(c)
+                cases.append((d, int(c)))
             if k:
-                deaths[dt] = int(k)
+                deaths.append((d, int(k)))
+    cases.sort()
+    deaths.sort()
     return cases, deaths
 
 
-def derive_anchor(cases, deaths):
-    """anchor_date = latest date <= cutoff reporting EITHER cumulative series;
-    anchor = each metric's latest reported cumulative value on or before it."""
-    ad = max(set(cases) | set(deaths))
-    ac = cases[max(t for t in cases if t <= ad)]
-    dv = deaths[max(t for t in deaths if t <= ad)]
-    return ad, ac, dv
+def onbefore(pairs, day):
+    best = None
+    for d, v in pairs:
+        if d <= day:
+            best = (d, v)
+    return best
 
 
-def next_sundays(fd, n=4):
-    """The first n Sundays strictly after fd."""
-    out, t = [], fd + timedelta(days=1)
-    while len(out) < n:
-        if t.weekday() == 6:
-            out.append(t)
-            t += timedelta(days=7)
-        else:
-            t += timedelta(days=1)
-    return out
+def fit_level_and_slope(pairs, anchor, window_days):
+    """
+    Weighted OLS of log(per-day increment) on time, over increments ending in
+    (anchor - window, anchor].  Each increment is attributed to the midpoint
+    of its gap and weighted by the gap length, so multi-day gaps do not get
+    the same weight as single days.
 
-
-def qp_fit(series, anchor, W):
-    """Interval-censored quasi-Poisson log-linear fit of daily increments over
-    the W days ending at `anchor`; time measured in days relative to `anchor`.
-    Multi-day ledger gaps are spread over their own days; the dump step is
-    dropped. Returns (mu at the anchor day, r per day, n obs, dispersion phi,
-    se(r))."""
-    ts = sorted(series)
-    obs, prev = [], None
-    for t in ts:
-        if t > anchor:
-            break
-        if prev is not None and t > anchor - timedelta(days=W):
-            span = (t - prev).days
-            if span > 0 and not (prev < DUMP_DATE <= t):
-                offs = [(prev - anchor).days + j for j in range(1, span + 1)]
-                obs.append((offs, series[t] - series[prev]))
-        prev = t
-    if len(obs) < 4:
-        return None
-    a = math.log(max(1e-6, sum(o[1] for o in obs) / sum(len(o[0]) for o in obs)))
-    r = 0.0
-    for _ in range(300):
-        g = [0.0, 0.0]
-        H = [[0.0, 0.0], [0.0, 0.0]]
-        for offs, y in obs:
-            mu = sum(math.exp(a + r * k) for k in offs)
-            da = mu
-            dr = sum(k * math.exp(a + r * k) for k in offs)
-            g[0] += y * da / mu - da
-            g[1] += y * dr / mu - dr
-            H[0][0] += -da
-            H[0][1] += -dr
-            H[1][0] += -dr
-            H[1][1] += -sum(k * k * math.exp(a + r * k) for k in offs)
-        det = H[0][0] * H[1][1] - H[0][1] * H[1][0]
-        if abs(det) < 1e-14:
-            break
-        da_ = -(H[1][1] * g[0] - H[0][1] * g[1]) / det
-        dr_ = -(-H[1][0] * g[0] + H[0][0] * g[1]) / det
-        a += da_
-        r += dr_
-        if abs(da_) < 1e-12 and abs(dr_) < 1e-12:
-            break
-    chi2 = 0.0
-    for offs, y in obs:
-        mu = sum(math.exp(a + r * k) for k in offs)
-        chi2 += (y - mu) ** 2 / mu
-    phi = chi2 / max(1, len(obs) - 2)
-    I = [[0.0, 0.0], [0.0, 0.0]]
-    for offs, _y in obs:
-        I[0][0] += sum(math.exp(a + r * k) for k in offs)
-        I[0][1] += sum(k * math.exp(a + r * k) for k in offs)
-        I[1][1] += sum(k * k * math.exp(a + r * k) for k in offs)
-    I[1][0] = I[0][1]
-    det = I[0][0] * I[1][1] - I[0][1] * I[1][0]
-    se = math.sqrt(max(I[0][0] / det * phi, 0.0)) if det else float("nan")
-    return math.exp(a), r, len(obs), phi, se
-
-
-def derive_level(cases, anchor):
-    """Central daily reported-case rate at the anchor: unweighted mean of the
-    exact anchor-week mean and the QP fits over LEVEL_QP_WINDOWS."""
-    parts = {}
-    w = P["LEVEL_WEEK_DAYS"]
-    parts["anchor_week"] = (cases[anchor] - cases[anchor - timedelta(days=w)]) / w
-    for W in P["LEVEL_QP_WINDOWS"]:
-        f = qp_fit(cases, anchor, W)
-        parts["qp%d" % W] = f[0]
-    lvl = sum(parts.values()) / len(parts)
-    return lvl, parts
-
-
-def derive_dow(cases, anchor):
-    """Shrunk, renormalised weekday multipliers from the last DOW_FIT_DAYS
-    single-day steps (dump step excluded)."""
-    ts = sorted(cases)
-    steps = []
-    for i in range(1, len(ts)):
-        t, p = ts[i], ts[i - 1]
-        if (t - p).days != 1 or t == DUMP_DATE:
+    Returns (level_at_anchor_per_day, slope_per_day).
+    """
+    start = anchor - dt.timedelta(days=window_days)
+    xs, ys, ws = [], [], []
+    for i in range(1, len(pairs)):
+        d0, v0 = pairs[i - 1]
+        d1, v1 = pairs[i]
+        if not (start < d1 <= anchor):
             continue
-        if not (anchor - timedelta(days=P["DOW_FIT_DAYS"]) < t <= anchor):
+        gap = (d1 - d0).days
+        inc = v1 - v0
+        if gap <= 0 or inc <= 0:
             continue
-        steps.append((t, cases[t] - cases[p]))
-    gm = sum(s for _, s in steps) / len(steps)
-    by = {}
-    for t, s in steps:
-        by.setdefault(t.weekday(), []).append(s)
-    raw = {w: (sum(by[w]) / len(by[w]) / gm if by.get(w) else 1.0) for w in range(7)}
-    sh = {w: 1.0 + (1.0 - P["DOW_SHRINK"]) * (raw[w] - 1.0) for w in range(7)}
-    m = sum(sh.values()) / 7.0
-    return {w: sh[w] / m for w in range(7)}, raw, len(steps)
+        per = inc / gap
+        mid_days_before_anchor = (anchor - d0).days - gap / 2.0
+        xs.append(-mid_days_before_anchor)  # x = 0 at anchor, negative in past
+        ys.append(math.log(per))
+        ws.append(float(gap))
+    if len(xs) < 3:
+        raise RuntimeError("not enough increments in window %d" % window_days)
+    x = np.array(xs)
+    y = np.array(ys)
+    w = np.array(ws)
+    W = w.sum()
+    mx = (w * x).sum() / W
+    my = (w * y).sum() / W
+    sxx = (w * (x - mx) ** 2).sum()
+    sxy = (w * (x - mx) * (y - my)).sum()
+    slope = sxy / sxx
+    intercept_at_anchor = my + slope * (0.0 - mx)
+    return math.exp(intercept_at_anchor), slope
 
 
-def derive_rho_diag(cases, deaths, anchor):
-    """Observed contemporaneous weekly deaths/cases ratios on the anchor grid."""
-    out = []
-    for k in range(11, 0, -1):
-        t1 = anchor - timedelta(days=7 * (k - 1))
-        t0 = t1 - timedelta(days=7)
-        if t1 in cases and t0 in cases and t1 in deaths and t0 in deaths:
-            c = cases[t1] - cases[t0]
-            dd_ = deaths[t1] - deaths[t0]
-            if c > 0:
-                out.append((t1, c, dd_, dd_ / c))
-    return out
-
-
-# --------------------------------------------------------------------------
-# RNG helpers (pure Python, reproducible, no third-party dependency)
-# --------------------------------------------------------------------------
-class RNG:
-    def __init__(self, seed):
-        self.r = random.Random(seed)
-
-    def norm(self):
-        return self.r.gauss(0.0, 1.0)
-
-    def t(self, df):
-        return self.r.gauss(0.0, 1.0) / math.sqrt(self.r.gammavariate(df / 2.0, 2.0) / df)
-
-    def poisson(self, lam):
-        if lam <= 0:
-            return 0
-        if lam < 25.0:
-            L, k, p = math.exp(-lam), 0, 1.0
-            while True:
-                p *= self.r.random()
-                if p <= L:
-                    return k
-                k += 1
-        return max(0, int(round(self.r.gauss(lam, math.sqrt(lam)))))
-
-    def negbin(self, mu, k):
-        """NB with mean mu, variance mu + mu^2/k, as a Gamma-Poisson mixture."""
-        if mu <= 0:
-            return 0
-        return self.poisson(self.r.gammavariate(k, mu / k))
-
-
-def quantile(sorted_vals, q):
-    n = len(sorted_vals)
-    if n == 1:
-        return float(sorted_vals[0])
-    pos = q * (n - 1)
-    lo = int(math.floor(pos))
-    hi = min(lo + 1, n - 1)
-    f = pos - lo
-    return sorted_vals[lo] * (1 - f) + sorted_vals[hi] * f
-
-
-# --------------------------------------------------------------------------
+# ----------------------------------------------------------------------
 # Simulation
-# --------------------------------------------------------------------------
-def simulate(anchor, horizons, dow, lvl0):
-    """Joint predictive distribution over the four reported-increment windows
-    for cases and deaths. One path = one coherent trajectory; `new` and
-    `cumulative` are read off the SAME paths, so cumulative = anchor + the sum
-    of that path's increments by construction."""
-    rng = RNG(P["SEED"])
-    H = len(horizons)
-    ndays = (horizons[-1] - anchor).days          # 29
-    bounds, prev = [], 0
-    for hd in horizons:
-        k = (hd - anchor).days
-        bounds.append((prev + 1, k))
-        prev = k
-
-    # damped cumulative-time weights: drift at day k is r * S(k),
-    # S(k) = sum_{j=1..k} DAMP^((j-1)/7)
-    q = P["DAMP"] ** (1.0 / 7.0)
-    S = [0.0] * (ndays + 1)
-    acc = 0.0
-    for k in range(1, ndays + 1):
-        acc += q ** (k - 1)
-        S[k] = acc
-
-    dow_k = [dow[(anchor + timedelta(days=k)).weekday()] for k in range(0, ndays + 1)]
-
-    wts = [w for _, w, _, _ in P["REGIMES"]]
-    assert abs(sum(wts) - 1.0) < 1e-9, "regime weights must sum to 1"
-    cum_w, s = [], 0.0
-    for w in wts:
-        s += w
-        cum_w.append(s)
-    cum_w[-1] = 1.0
-
-    L = P["DEATH_LAG_DAYS"]
-    kday, kdayD = P["K_DAY"], P["K_DAY_DEATHS"]
-    rlo, rhi = P["RHO_CLIP"]
-    dlo, dhi = P["DUMP_DEATH_RATIO_CLIP"]
-    shock_share = P["DEATH_SHOCK_SHARE"]
-    n = P["NDRAWS"]
-
-    new_c = [[0] * H for _ in range(n)]
-    new_d = [[0] * H for _ in range(n)]
-
-    for i in range(n):
-        # ---- persistent multiplicative factors -------------------------
-        lvl = lvl0 * math.exp(P["LEVEL_LOGSD"] * rng.norm()
-                              + P["REGIME_SHIFT_SD"] * rng.norm())
-        # ---- growth regime --------------------------------------------
-        u = rng.r.random()
-        gi = 0
-        while u > cum_w[gi]:
-            gi += 1
-        _, _, m, sd = P["REGIMES"][gi]
-        r = m + sd * rng.t(P["REGIME_T_DF"])
-        # ---- latent daily mean path (index 0 = the anchor day itself) --
-        mu = [0.0] * (ndays + 1)
-        mu[0] = lvl * dow_k[0]
-        rw = 0.0
-        for k in range(1, ndays + 1):
-            rw += P["RW_SD"] * rng.norm()
-            mu[k] = lvl * math.exp(r * S[k] + rw) * dow_k[k]
-        # ---- bulk reclassification events ------------------------------
-        dump_c = [0] * (H)
-        dump_d = [0] * (H)
-        nev = rng.poisson(P["DUMP_HAZARD_PER_DAY"] * ndays)
-        for _ in range(nev):
-            day = rng.r.randint(1, ndays)
-            wi = 0
-            for j, (a, b) in enumerate(bounds):
-                if a <= day <= b:
-                    wi = j
-                    break
-            sz = int(round(P["DUMP_SIZE_MEDIAN"]
-                           * math.exp(P["DUMP_SIZE_LOGSD"] * rng.norm())))
-            rt = P["DUMP_DEATH_RATIO_MEDIAN"] * math.exp(
-                P["DUMP_DEATH_RATIO_LOGSD"] * rng.norm())
-            rt = min(max(rt, dlo), dhi)
-            dump_c[wi] += sz
-            dump_d[wi] += int(round(sz * rt))
-        # ---- windows ----------------------------------------------------
-        beta = P["RHO_BETA"] + P["RHO_BETA_T_SCALE"] * rng.t(P["REGIME_T_DF"])
-        for w, (a, b) in enumerate(bounds):
-            shock = math.exp(P["WIN_SHOCK_SD"] * rng.norm())
-            # cases: window NB whose dispersion is the exact aggregate of
-            # independent daily NB(mu_k, kday) draws
-            s1 = sum(mu[a:b + 1])
-            s2 = sum(x * x for x in mu[a:b + 1])
-            M = s1 * shock
-            K = M * M * kday / (s2 * shock * shock) if s2 > 0 else 1e9
-            new_c[i][w] = rng.negbin(M, K) + dump_c[w]
-            # deaths: same structure off the LAGGED latent case means
-            lo_k, hi_k = max(0, a - L), max(0, b - L)
-            rho = P["RHO0"] * math.exp(beta * (w + 1) + P["RHO_EPS_SD"] * rng.norm())
-            rho = min(max(rho, rlo), rhi)
-            shockD = shock ** shock_share
-            t1 = sum(mu[lo_k:hi_k + 1])
-            t2 = sum(x * x for x in mu[lo_k:hi_k + 1])
-            Md = rho * t1 * shockD
-            Kd = (Md * Md * kdayD / (rho * rho * t2 * shockD * shockD)) if t2 > 0 else 1e9
-            new_d[i][w] = rng.negbin(Md, Kd) + dump_d[w]
-
-    return new_c, new_d
+# ----------------------------------------------------------------------
+def nbinom(rng, mu, k):
+    """Negative binomial with mean mu and dispersion k (var = mu + mu^2/k)."""
+    mu = np.maximum(mu, 1e-9)
+    lam = rng.gamma(shape=k, scale=mu / k)
+    return rng.poisson(lam)
 
 
-def marginals(new_c, new_d, anchor_cases, anchor_deaths):
-    """Marginal quantile columns, read off the SAME joint sample."""
-    H = len(new_c[0])
-    out = {}
-    for metric, arr, anc in (("cases", new_c, anchor_cases),
-                             ("deaths", new_d, anchor_deaths)):
-        for h in range(H):
-            out[(metric, "new", h)] = sorted(p[h] for p in arr)
-        run = [0] * len(arr)
-        for h in range(H):
-            for i, p in enumerate(arr):
-                run[i] += p[h]
-            out[(metric, "cumulative", h)] = sorted(anc + v for v in run)
-    return out
+def simulate(cases, deaths, anchor_date, horizon_dates, n_paths=N_PATHS, seed=SEED):
+    """
+    Run the Monte-Carlo and return (new_cases, cum_cases, new_deaths, cum_deaths,
+    info-dict).  Arrays are (n_paths, len(horizon_dates)) integer counts.
+
+    `cases`/`deaths` must already be truncated to <= anchor_date.  Kept as a
+    free function so numbers_backtest_2026-09-29.py can replay the IDENTICAL
+    machinery at historical anchors.
+    """
+    anchor_cases = onbefore(cases, anchor_date)[1]
+    anchor_deaths = onbefore(deaths, anchor_date)[1]
+    days_from_anchor = [(hd - anchor_date).days for hd in horizon_dates]
+    n_days = days_from_anchor[-1]
+    bounds = days_from_anchor
+
+    # ---- fitted level & trend -------------------------------------------
+    lvl_parts, slope_parts = [], []
+    fit_report = {}
+    for win in LEVEL_FIT_WINDOWS_DAYS:
+        lv, sl = fit_level_and_slope(cases, anchor_date, win)
+        lvl_parts.append(lv)
+        fit_report["cases_%dd" % win] = {
+            "level_at_anchor_per_day": lv,
+            "slope_per_day": sl,
+            "weekly_factor": math.exp(7 * sl),
+        }
+    for win in GROWTH_FIT_WINDOWS_DAYS:
+        _, sl = fit_level_and_slope(cases, anchor_date, win)
+        slope_parts.append(sl)
+
+    L0_cases = float(np.average(lvl_parts, weights=LEVEL_FIT_WEIGHTS))
+    slope0 = float(np.average(slope_parts, weights=GROWTH_FIT_WEIGHTS))
+    g0_weekly = 7.0 * slope0
+    r0_weekly = math.exp(g0_weekly)
+
+    # ---- fitted death:case ratio ----------------------------------------
+    w = RATIO_TRAILING_WINDOW_DAYS
+    d_hi = onbefore(deaths, anchor_date)[1]
+    d_lo = onbefore(deaths, anchor_date - dt.timedelta(days=w))[1]
+    c_hi = onbefore(cases, anchor_date - dt.timedelta(days=DEATH_LAG_DAYS))[1]
+    c_lo = onbefore(cases, anchor_date - dt.timedelta(days=w + DEATH_LAG_DAYS))[1]
+    rho0 = (d_hi - d_lo) / (c_hi - c_lo)
+
+    info = {
+        "anchor_date": str(anchor_date),
+        "anchor_cases": anchor_cases,
+        "anchor_deaths": anchor_deaths,
+        "horizon_dates": [str(d) for d in horizon_dates],
+        "days_from_anchor": days_from_anchor,
+        "fitted": {
+            "L0_cases_per_day": L0_cases,
+            "slope_per_day": slope0,
+            "weekly_factor_central": r0_weekly,
+            "rho_deaths_per_case": rho0,
+            "window_fits": fit_report,
+        },
+        "judgment_params": {
+            "LEVEL_FIT_WINDOWS_DAYS": LEVEL_FIT_WINDOWS_DAYS,
+            "LEVEL_FIT_WEIGHTS": LEVEL_FIT_WEIGHTS,
+            "LEVEL_LOG_SD": LEVEL_LOG_SD,
+            "GROWTH_FIT_WINDOWS_DAYS": GROWTH_FIT_WINDOWS_DAYS,
+            "GROWTH_FIT_WEIGHTS": GROWTH_FIT_WEIGHTS,
+            "GROWTH_LOG_SD_INIT": GROWTH_LOG_SD_INIT,
+            "GROWTH_LONGRUN_WEEKLY": GROWTH_LONGRUN_WEEKLY,
+            "GROWTH_REVERSION_PER_WEEK": GROWTH_REVERSION_PER_WEEK,
+            "GROWTH_INNOV_SD_WEEKLY": GROWTH_INNOV_SD_WEEKLY,
+            "GROWTH_INNOV_FAT_PROB": GROWTH_INNOV_FAT_PROB,
+            "GROWTH_INNOV_FAT_MULT": GROWTH_INNOV_FAT_MULT,
+            "NB_K_CASES_DAILY": NB_K_CASES_DAILY,
+            "NB_K_DEATHS_DAILY": NB_K_DEATHS_DAILY,
+            "RATIO_TRAILING_WINDOW_DAYS": RATIO_TRAILING_WINDOW_DAYS,
+            "DEATH_LAG_DAYS": DEATH_LAG_DAYS,
+            "RATIO_LOG_SD": RATIO_LOG_SD,
+            "RATIO_DRIFT_SD_WEEKLY": RATIO_DRIFT_SD_WEEKLY,
+            "BACKLOG_PROB_PER_WEEK": BACKLOG_PROB_PER_WEEK,
+            "BACKLOG_SIZE_DAYS_MIN": BACKLOG_SIZE_DAYS_MIN,
+            "BACKLOG_SIZE_DAYS_MAX": BACKLOG_SIZE_DAYS_MAX,
+            "N_PATHS": n_paths,
+            "SEED": seed,
+        },
+    }
+
+    rng = np.random.default_rng(seed)
+    N = n_paths
+
+    # ---- per-path draws ---------------------------------------------------
+    L0 = L0_cases * np.exp(rng.normal(0.0, LEVEL_LOG_SD, N))
+    g = g0_weekly + rng.normal(0.0, GROWTH_LOG_SD_INIT, N)   # weekly log growth
+    g_inf = math.log(GROWTH_LONGRUN_WEEKLY)
+    log_rho = np.log(rho0) + rng.normal(0.0, RATIO_LOG_SD, N)
+
+    # smooth case intensity, day by day; also keep a short pre-anchor history
+    # for the death lag (extrapolated backwards at the week-1 rate)
+    mu_c_hist = {}
+    for back in range(0, DEATH_LAG_DAYS + 1):
+        mu_c_hist[-back] = L0 * np.exp((g / 7.0) * (-back))
+
+    new_cases = np.zeros((N, 4), dtype=np.int64)
+    new_deaths = np.zeros((N, 4), dtype=np.int64)
+
+    week_of_day = lambda t: (t - 1) // 7  # 0-based week index
+
+    cur_week = -1
+    for t in range(1, n_days + 1):
+        wk = week_of_day(t)
+        if wk != cur_week:
+            cur_week = wk
+            if wk > 0:
+                # damped random walk update on the weekly log growth rate
+                fat = rng.random(N) < GROWTH_INNOV_FAT_PROB
+                sd = np.where(fat, GROWTH_INNOV_SD_WEEKLY * GROWTH_INNOV_FAT_MULT,
+                              GROWTH_INNOV_SD_WEEKLY)
+                g = g + GROWTH_REVERSION_PER_WEEK * (g_inf - g) + rng.normal(0.0, 1.0, N) * sd
+                # rho drifts slowly too
+                log_rho = (log_rho
+                           + RATIO_DETERMINISTIC_DRIFT_WEEKLY
+                           + rng.normal(0.0, RATIO_DRIFT_SD_WEEKLY, N))
+
+        mu_c = mu_c_hist[t - 1] * np.exp(g / 7.0)
+        mu_c_hist[t] = mu_c
+
+        rho = np.clip(np.exp(log_rho), RATIO_MIN, RATIO_MAX)
+        mu_d = rho * mu_c_hist[t - DEATH_LAG_DAYS]
+
+        c_t = nbinom(rng, mu_c, NB_K_CASES_DAILY)
+        d_t = nbinom(rng, mu_d, NB_K_DEATHS_DAILY)
+
+        # backlog dump (daily probability derived from the weekly rate)
+        p_day = BACKLOG_PROB_PER_WEEK / 7.0
+        dump = rng.random(N) < p_day
+        if dump.any():
+            size_days = rng.uniform(BACKLOG_SIZE_DAYS_MIN, BACKLOG_SIZE_DAYS_MAX, N)
+            extra_c = np.where(dump, rng.poisson(np.maximum(size_days * mu_c, 1e-9)), 0)
+            c_t = c_t + extra_c
+            if BACKLOG_DEATHS_FOLLOW:
+                extra_d = np.where(dump, rng.poisson(np.maximum(size_days * mu_d, 1e-9)), 0)
+                d_t = d_t + extra_d
+
+        # accumulate into the horizon bucket this day belongs to
+        for hi, ub in enumerate(bounds):
+            lb = 0 if hi == 0 else bounds[hi - 1]
+            if lb < t <= ub:
+                new_cases[:, hi] += c_t
+                new_deaths[:, hi] += d_t
+                break
+
+        # keep history small
+        old = t - DEATH_LAG_DAYS - 1
+        if old in mu_c_hist:
+            del mu_c_hist[old]
+
+    cum_cases = anchor_cases + np.cumsum(new_cases, axis=1)
+    cum_deaths = anchor_deaths + np.cumsum(new_deaths, axis=1)
+
+    return new_cases, cum_cases, new_deaths, cum_deaths, info
 
 
-# --------------------------------------------------------------------------
+def quantile_names():
+    qs = []
+    for lv in sorted(CENTRAL_LEVELS, reverse=True):
+        qs.append(("lo%d" % lv, 50 - lv / 2.0))
+    qs.append(("median", 50.0))
+    for lv in CENTRAL_LEVELS:
+        qs.append(("hi%d" % lv, 50 + lv / 2.0))
+    return [n for n, _ in qs], [p for _, p in qs]
+
+
 def main():
     cases, deaths = load_series()
-    anchor, anchor_cases, anchor_deaths = derive_anchor(cases, deaths)
-    horizons = next_sundays(FORECAST_DATE, 4)
-    dow, raw_dow, nsteps = derive_dow(cases, anchor)
-    lvl0, lvl_parts = derive_level(cases, anchor)
+    anchor_date = max(cases[-1][0], deaths[-1][0])
+    anchor_cases = onbefore(cases, anchor_date)[1]
+    anchor_deaths = onbefore(deaths, anchor_date)[1]
 
-    names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-    print("=" * 78)
-    print("FRAMING")
-    print("=" * 78)
-    print(f"  forecast_date {FORECAST_DATE} ({FORECAST_DATE.strftime('%A')})   "
-          f"cutoff {CUTOFF}T01:00Z")
-    print(f"  anchor_date   {anchor} ({anchor.strftime('%A')})   "
-          f"cases {anchor_cases}  deaths {anchor_deaths}  "
-          f"naive cumulative CFR {anchor_deaths/anchor_cases:.4f}")
-    for i, hd in enumerate(horizons):
-        print(f"  +{i+1}  {hd} ({hd.strftime('%A')})  days_from_anchor "
-              f"{(hd-anchor).days}")
+    # ---- horizons: first four Sundays strictly after forecast_date -------
+    h = FORECAST_DATE + dt.timedelta(days=1)
+    while h.weekday() != 6:
+        h += dt.timedelta(days=1)
+    horizon_dates = [h + dt.timedelta(days=7 * i) for i in range(4)]
+    days_from_anchor = [(hd - anchor_date).days for hd in horizon_dates]
 
-    print("\n" + "=" * 78)
-    print("DERIVED INPUTS (from the in-repo series, in code)")
-    print("=" * 78)
-    print("  level estimators (daily reported cases at the anchor):")
-    for k, v in lvl_parts.items():
-        print(f"     {k:14s} {v:7.3f}/day  ({7*v:6.1f}/week)")
-    print(f"     MEAN           {lvl0:7.3f}/day  ({7*lvl0:6.1f}/week)"
-          f"   LEVEL_LOGSD {P['LEVEL_LOGSD']}")
-    print(f"  day-of-week from {nsteps} single-day steps:")
-    print("     raw    " + "  ".join(f"{names[w]} {raw_dow[w]:.3f}" for w in range(7)))
-    print("     shrunk " + "  ".join(f"{names[w]} {dow[w]:.3f}" for w in range(7)))
-    w1days = (horizons[0] - anchor).days
-    w1 = sum(dow[(anchor + timedelta(days=k)).weekday()] for k in range(1, w1days + 1))
-    print(f"     +1 bridging window = {w1days} calendar days, "
-          f"day-of-week weight {w1:.4f} average-days")
-    print("  quasi-Poisson growth fits at the anchor:")
-    for lab, srs in (("cases", cases), ("deaths", deaths)):
-        for W in (14, 17, 21, 24, 28, 35, 42, 49):
-            f = qp_fit(srs, anchor, W)
-            if f:
-                mu, r, nn, phi, se = f
-                print(f"     {lab:6s} W={W:2d}  mu={mu:6.2f}/d  r={r:+.5f}/d"
-                      f"  ({100*(math.exp(7*r)-1):+6.1f}%/wk)  se {se:.5f}"
-                      f"  t {r/se:+6.2f}  phi {phi:.2f}")
-    print("  weekly deaths/cases ratio, anchor (Saturday) grid:")
-    for t1, c, dd_, rr in derive_rho_diag(cases, deaths, anchor):
-        print(f"     week ending {t1}  {dd_:4d}/{c:4d} = {rr:.4f}")
+    new_cases, cum_cases, new_deaths, cum_deaths, info = simulate(
+        cases, deaths, anchor_date, horizon_dates
+    )
+    params = dict(info)
+    params["forecast_date"] = str(FORECAST_DATE)
+    params["cutoff"] = "2026-09-29T01:00Z"
+    fit_report = info["fitted"]["window_fits"]
+    L0_cases = info["fitted"]["L0_cases_per_day"]
+    slope0 = info["fitted"]["slope_per_day"]
+    r0_weekly = info["fitted"]["weekly_factor_central"]
+    rho0 = info["fitted"]["rho_deaths_per_case"]
+    w = RATIO_TRAILING_WINDOW_DAYS
 
-    mm = sum(w * m for _, w, m, _ in P["REGIMES"])
-    vb = sum(w * (m - mm) ** 2 for _, w, m, _ in P["REGIMES"])
-    vw = sum(w * (s ** 2) * (P["REGIME_T_DF"] / (P["REGIME_T_DF"] - 2.0))
-             for _, w, _, s in P["REGIMES"])
-    print("\n  growth-regime mixture:")
-    for nm, w, m, s in P["REGIMES"]:
-        print(f"     {nm:22s} w={w:.2f}  r={m:+.4f}/d  ({100*(math.exp(7*m)-1):+6.1f}%/wk)"
-              f"  sd {s:.4f}")
-    print(f"     mixture mean r = {mm:+.5f}/day = {100*(math.exp(7*mm)-1):+.2f}%/week")
-    print(f"     mixture sd   r = {math.sqrt(vb+vw):.5f}/day "
-          f"(between {math.sqrt(vb):.5f}, within {math.sqrt(vw):.5f})")
-    print(f"     DAMP {P['DAMP']}/week  RW_SD {P['RW_SD']}/day  "
-          f"REGIME_SHIFT_SD {P['REGIME_SHIFT_SD']}")
+    qnames, qprobs = quantile_names()
 
-    # ---- run -----------------------------------------------------------
-    new_c, new_d = simulate(anchor, horizons, dow, lvl0)
-    Q = marginals(new_c, new_d, anchor_cases, anchor_deaths)
-
-    # ---- assemble rows --------------------------------------------------
-    rows, new1 = [], {}
-    for metric in ("cases", "deaths"):
-        for typ in ("new", "cumulative"):
-            for h, hd in enumerate(horizons):
-                col = Q[(metric, typ, h)]
-                vals = [int(round(quantile(col, p))) for _, p in QLEVELS]
-                for j in range(1, len(vals)):          # ties only, after rounding
-                    if vals[j] < vals[j - 1]:
-                        vals[j] = vals[j - 1]
-                if typ == "new" and h == 0:
-                    new1[metric] = list(vals)
-                if typ == "cumulative" and h == 0:
-                    anc = anchor_cases if metric == "cases" else anchor_deaths
-                    vals = [anc + v for v in new1[metric]]   # exact identity
-                rows.append(dict(
-                    forecast_date=str(FORECAST_DATE), anchor_date=str(anchor),
-                    days_from_anchor=(hd - anchor).days, country=COUNTRY,
-                    metric=metric, type=typ, horizon="+%d" % (h + 1),
-                    horizon_date=str(hd),
-                    **{nm: v for (nm, _), v in zip(QLEVELS, vals)}))
-
-    # cumulative must be non-decreasing across horizons at each quantile
-    for metric in ("cases", "deaths"):
-        cr = [r for r in rows if r["metric"] == metric and r["type"] == "cumulative"]
-        cr.sort(key=lambda r: r["horizon"])
-        for j in range(1, len(cr)):
-            for nm, _ in QLEVELS:
-                if cr[j][nm] < cr[j - 1][nm]:
-                    cr[j][nm] = cr[j - 1][nm]
-
-    os.makedirs(os.path.dirname(OUT_CSV), exist_ok=True)
-    with open(OUT_CSV, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=HEADER)
-        w.writeheader()
-        for r in rows:
-            w.writerow(r)
-    print("\nwrote", OUT_CSV, "with", len(rows), "data rows")
-
-    # ---- readable summary ----------------------------------------------
-    print("\n" + "=" * 78)
-    print("FORECAST")
-    print("=" * 78)
-    hdr = "  %-8s %-11s %-7s" % ("metric", "type", "level")
-    for i, hd in enumerate(horizons):
-        hdr += " %10s" % ("+%d %s" % (i + 1, str(hd)[5:]))
-    print(hdr)
-    for metric in ("cases", "deaths"):
-        for typ in ("new", "cumulative"):
-            for lbl in ("lo90", "lo50", "median", "hi50", "hi90"):
-                line = "  %-8s %-11s %-7s" % (metric, typ, lbl)
-                for r in rows:
-                    if r["metric"] == metric and r["type"] == typ:
-                        line += " %10d" % r[lbl]
-                print(line)
-            print()
-
-    # ---- implied quantities the reasoning document quotes ---------------
-    med = {(r["metric"], r["type"], r["horizon"]): r["median"] for r in rows}
-    wkobs = anchor_cases - cases[anchor - timedelta(days=7)]
-    wkobsd = anchor_deaths - deaths[anchor - timedelta(days=7)]
-    n1 = (horizons[0] - anchor).days
-    wkc = [med[("cases", "new", "+1")] * 7.0 / n1] + \
-          [med[("cases", "new", "+%d" % i)] for i in (2, 3, 4)]
-    wkd = [med[("deaths", "new", "+1")] * 7.0 / n1] + \
-          [med[("deaths", "new", "+%d" % i)] for i in (2, 3, 4)]
-    print("  anchor week (%s -> %s): %d cases, %d deaths"
-          % (anchor - timedelta(days=7), anchor, wkobs, wkobsd))
-    print("  median weekly-equivalent new cases :",
-          ["%.0f" % x for x in wkc], "  (+1 normalised %dd -> 7d)" % n1)
-    print("  median weekly-equivalent new deaths:", ["%.0f" % x for x in wkd])
-    prevc = wkobs
-    ratios = []
-    for x in wkc:
-        ratios.append(x / prevc)
-        prevc = x
-    print("  implied week-on-week case multipliers:", ["%.3f" % x for x in ratios])
-    print("  implied marginal weekly D/C on the median path:",
-          ["%.3f" % (a / b) for a, b in zip(wkd, wkc)])
-    print("  implied cumulative CFR on the median path:",
-          ["%.4f" % (med[("deaths", "cumulative", "+%d" % i)]
-                     / med[("cases", "cumulative", "+%d" % i)]) for i in (1, 2, 3, 4)])
-    print("  predictive log-sd of `new` (from the sample):")
-    for metric in ("cases", "deaths"):
+    def row(metric, typ, arr):
         out = []
-        for h in range(4):
-            col = Q[(metric, "new", h)]
-            lo, hi = quantile(col, 0.05), quantile(col, 0.95)
-            out.append("%.3f" % (math.log(max(hi, 1) / max(lo, 1)) / (2 * 1.645)))
-        print(f"     {metric:6s} " + "  ".join(out))
+        for hi in range(4):
+            v = np.percentile(arr[:, hi], qprobs, method="linear")
+            v = np.rint(v).astype(np.int64)
+            v = np.maximum(v, 0)
+            v = np.maximum.accumulate(v)  # enforce ascending across quantiles
+            out.append(
+                dict(
+                    forecast_date=str(FORECAST_DATE),
+                    anchor_date=str(anchor_date),
+                    days_from_anchor=days_from_anchor[hi],
+                    country=COUNTRY,
+                    metric=metric,
+                    type=typ,
+                    horizon="+%d" % (hi + 1),
+                    horizon_date=str(horizon_dates[hi]),
+                    **{n: int(x) for n, x in zip(qnames, v)},
+                )
+            )
+        return out
 
-    nn = P["NDRAWS"]
-    print("  P(+4 weekly new cases < half the anchor week %d) = %.3f"
-          % (wkobs, sum(1 for p in new_c if p[3] < wkobs / 2.0) / nn))
-    print("  P(+4 weekly new cases > the anchor week)         = %.3f"
-          % (sum(1 for p in new_c if p[3] > wkobs) / nn))
-    flat = wkobs / 7.0 * (horizons[-1] - anchor).days
-    print("  P(total new cases over 29 d <= flat-anchor-rate path %.0f) = %.3f"
-          % (flat, sum(1 for p in new_c if sum(p) <= flat) / nn))
-    jc = sorted((anchor_deaths + sum(pd_)) / (anchor_cases + sum(pc))
-                for pc, pd_ in zip(new_c, new_d))
-    print("  joint cumulative CFR at +4: q05 %.4f  q50 %.4f  q95 %.4f"
-          % (quantile(jc, .05), quantile(jc, .50), quantile(jc, .95)))
+    rows = []
+    rows += row("cases", "new", new_cases)
+    rows += row("cases", "cumulative", cum_cases)
+    rows += row("deaths", "new", new_deaths)
+    rows += row("deaths", "cumulative", cum_deaths)
 
-    with open(RUN_JSON, "w") as f:
-        json.dump({
-            "forecast_date": str(FORECAST_DATE), "cutoff": str(CUTOFF),
-            "anchor_date": str(anchor), "anchor_cases": anchor_cases,
-            "anchor_deaths": anchor_deaths,
-            "horizons": [str(h) for h in horizons],
-            "days_from_anchor": [(h - anchor).days for h in horizons],
-            "level_estimators": {k: round(v, 4) for k, v in lvl_parts.items()},
-            "level_central_per_day": round(lvl0, 4),
-            "dow_shrunk": {names[w]: round(dow[w], 4) for w in range(7)},
-            "mixture_mean_r_per_day": round(mm, 6),
-            "mixture_weekly_multiplier": round(math.exp(7 * mm), 4),
-            "mixture_sd_r_per_day": round(math.sqrt(vb + vw), 6),
-            "anchor_week_cases": wkobs, "anchor_week_deaths": wkobsd,
-            "median_weekly_equiv_cases": [round(x, 1) for x in wkc],
-            "median_weekly_equiv_deaths": [round(x, 1) for x in wkd],
-            "params": {k: (list(v) if isinstance(v, tuple) else v)
-                       for k, v in P.items()},
-            "rows": rows,
-        }, f, indent=1)
-    print("wrote", RUN_JSON)
+    # ---- coherence repairs that must hold by construction -----------------
+    # (a) +1 cumulative == anchor + +1 new at EVERY quantile.
+    #     True on paths, and true after rounding only if we rebuild it.
+    by = {(r["metric"], r["type"], r["horizon"]): r for r in rows}
+    for metric, anchor_v in (("cases", anchor_cases), ("deaths", anchor_deaths)):
+        newr = by[(metric, "new", "+1")]
+        cumr = by[(metric, "cumulative", "+1")]
+        for n in qnames:
+            cumr[n] = anchor_v + newr[n]
+    # (b) cumulative non-decreasing across horizons at each quantile, and >= anchor
+    for metric, anchor_v in (("cases", anchor_cases), ("deaths", anchor_deaths)):
+        prev = None
+        for hix in range(1, 5):
+            r = by[(metric, "cumulative", "+%d" % hix)]
+            for n in qnames:
+                r[n] = max(r[n], anchor_v)
+                if prev is not None:
+                    r[n] = max(r[n], prev[n])
+            prev = r
+
+    fieldnames = HEADER.split(",")
+    os.makedirs(os.path.dirname(OUT_CSV), exist_ok=True)
+    with open(OUT_CSV, "w", newline="") as fh:
+        wtr = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
+        wtr.writeheader()
+        for r in rows:
+            wtr.writerow({k: r[k] for k in fieldnames})
+
+    with open(PARAM_JSON, "w") as fh:
+        json.dump(params, fh, indent=2, default=str)
+    with open(FCST_JSON, "w") as fh:
+        json.dump(rows, fh, indent=2)
+
+    # ---- console summary --------------------------------------------------
+    print("anchor_date       :", anchor_date)
+    print("anchor cases      :", anchor_cases)
+    print("anchor deaths     :", anchor_deaths)
+    print("horizons          :", [str(d) for d in horizon_dates])
+    print("days_from_anchor  :", days_from_anchor)
+    print()
+    print("FITTED FROM SERIES")
+    for kk, vv in fit_report.items():
+        print("  %-12s level@anchor %6.2f/day   weekly factor %.3f"
+              % (kk, vv["level_at_anchor_per_day"], vv["weekly_factor"]))
+    print("  blended L0            : %.2f cases/day" % L0_cases)
+    print("  blended weekly factor : %.4f  (slope %.5f /day)" % (r0_weekly, slope0))
+    print("  rho (deaths/case, %dd, lag %d): %.4f" % (w, DEATH_LAG_DAYS, rho0))
+    print()
+    print("IMPLIED MEDIAN PATH")
+    for r in rows:
+        if r["type"] == "new":
+            print("  %-6s new  %s %s  median %5d   [lo90 %5d, hi90 %5d]"
+                  % (r["metric"], r["horizon"], r["horizon_date"],
+                     r["median"], r["lo90"], r["hi90"]))
+    for r in rows:
+        if r["type"] == "cumulative":
+            print("  %-6s cum  %s %s  median %5d   [lo90 %5d, hi90 %5d]"
+                  % (r["metric"], r["horizon"], r["horizon_date"],
+                     r["median"], r["lo90"], r["hi90"]))
+    print()
+    print("wrote", OUT_CSV)
+    print("wrote", PARAM_JSON)
 
 
 if __name__ == "__main__":

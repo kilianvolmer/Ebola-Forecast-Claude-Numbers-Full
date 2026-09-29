@@ -34,16 +34,27 @@ IN-REPO (the only source of current-outbreak case / death figures):
 
 WEB (public, non-actionable forecast context only; no outbreak count is taken
 from the web except as a cross-check, and no probability is taken from anyone):
-  W1  WHO DON618, 2026-09-25 — 63 health zones / 7 provinces; new zones Dungu
-      (Haut-Uele, borders South Sudan) and Bulu (Sud Ubangi, borders CAR);
-      7,890 confirmed / 3,799 deaths as of 2026-09-23; risk: DRC very high,
-      land-border neighbours high, region/global low; Uganda completed its
-      42-day countdown; no cases in the other eight neighbours.
+  W1  WHO DON618, published 2026-09-25 — 63 health zones over 7 provinces
+      (Bas-Uele, Haut-Uele, Ituri, North Kivu, South Kivu, Sud Ubangi, Tshopo);
+      two NEW zones, Dungu (Haut-Uele, on the South Sudan border) and Bulu
+      (Sud Ubangi, on the CAR border); 7,890 confirmed / 3,799 deaths as of
+      2026-09-23, CFR 48.1%; the expansion "increases the risk of cross-border
+      transmission"; WHO risk assessment (as of 2026-08-14) DRC very high,
+      BORDERING COUNTRIES HIGH, rest of the African Region and global LOW;
+      Uganda's outbreak ended after its 42-day countdown.
       https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON618
-  W2  ECDC outbreak page, last updated 2026-09-28 17:05 — DRC 8,067 / 3,901;
-      Uganda 20 (May-June 2026), outbreak declared over 2026-08-25; France 1,
-      Germany 2, United States 1; no other DRC neighbour has reported a case.
+      [re-verified 2026-09-29; the 7,890 / 3,799 figures agree EXACTLY with the
+       in-repo series row for 2026-09-23 — an independent check on the feed,
+       not a substitute for it]
+  W2  ECDC outbreak page, last updated 2026-09-28 17:05 — DRC 8,067 confirmed /
+      3,901 deaths as of 2026-09-26; Uganda 20 cases (May-June 2026), outbreak
+      DECLARED ENDED 2026-08-25 after 42 days with no new confirmed case; the
+      only other countries with cases are Germany 2 and France 1 (imported /
+      medically evacuated) and US evacuees — i.e. NO DRC land-border neighbour
+      other than Uganda has reported a confirmed case.
       https://www.ecdc.europa.eu/en/ebola-outbreak-democratic-republic-congo-and-uganda
+      [re-verified 2026-09-29; 8,067 / 3,901 agree EXACTLY with the in-repo
+       anchor row for 2026-09-26]
   W3  Al Jazeera, 2026-09-25 — Bulu (Sud Ubangi) on the CAR border, Dungu
       (Haut-Uele) on the South Sudan border; WHO DG on conflict, displacement
       and access; ~30,000 of an estimated 420,000 contacts listed.
@@ -51,7 +62,17 @@ from the web except as a cross-check, and no probability is taken from anyone):
   W4  Wikipedia, "Zongo, Sud-Ubangi (DR Congo)" — Zongo lies on the south bank
       of the Ubangi, directly across from Bangui (CAR capital).
       https://en.wikipedia.org/wiki/Zongo,_Sud-Ubangi_(DR_Congo)
+  W5  Al Jazeera, 2026-08-26 — WHO says the Uganda outbreak is over; declared
+      2026-08-25 after 42 days without a new confirmed case; 20 cases total.
+      https://www.aljazeera.com/news/2026/8/26/world-health-organization-says-ebola-outbreak-in-uganda-is-over
   (all accessed 2026-09-29, i.e. at/before the information cutoff)
+
+NOTE ON W1/W2 AND UGANDA.  The in-repo Uganda files stop at 2026-07-28, so the
+question "has any neighbour reported a case since?" cannot be answered in-repo.
+W1 and W2 answer it: Uganda's outbreak was declared over on 2026-08-25 and no
+other land-border neighbour has reported a confirmed case up to 2026-09-28.
+That is a NEGATIVE observation and it enters the model only through the
+calibration of kappa (section 8.7), never as a case count.
 
 Earlier rounds' web sources S1-S44 are carried through this model only via the
 parameter values documented in reasoning/2026-09-22_spread-forecast-full.md
@@ -148,15 +169,24 @@ LAG_LOCAL_W = (0.15, 0.30, 0.30, 0.25)        # mean 25.55 d
 REGIME_WEIGHTS = (0.78, 0.20, 0.02)           # controls hold / erosion / collapse
 REGIME_MULTS = (1.0, 4.0, 8.0)
 REGIME_NOTE = (
-    "erosion weight 0.18 -> 0.20.  Up: WHO DON618 (W1) records two NEW affected "
-    "health zones in one week, BOTH on international borders, and a brand-new "
-    "seventh province (Sud Ubangi) ~1,000 km from the epicentre; W3 records only "
-    "~30,000 of an estimated 420,000 contacts listed (7%) and the WHO DG citing "
+    "erosion weight 0.18 -> 0.20.  Up: WHO DON618 (W1, published 2026-09-25) "
+    "records two NEW affected health zones in one week, BOTH on international "
+    "borders, and a brand-new seventh province (Sud Ubangi) far from the "
+    "epicentre -- 63 health zones over seven provinces; W3 records only ~30,000 "
+    "of an estimated 420,000 contacts listed (~7%) and the WHO DG citing "
     "conflict, displacement and access problems.  Down: confirmed incidence has "
-    "fallen three weeks running and the in-repo isolation load collapsed from "
-    "~900 to ~460.  The geographic expansion is priced explicitly in C_i (below) "
-    "so it is NOT double-counted here; the +0.02 is for the contact-tracing "
-    "shortfall alone, which is a control-quality signal independent of geography."
+    "fallen three weeks running in the in-repo series.  The geographic expansion "
+    "is priced explicitly in C_i (below) so it is NOT double-counted here; the "
+    "+0.02 is for the contact-tracing shortfall alone, which is a control-quality "
+    "signal independent of geography.  "
+    "NOT used as evidence either way: the fall in "
+    "national_suspected_cases_in_isolation from 885 (2026-09-22) to 453 "
+    "(2026-09-23), which persists at ~450-475 thereafter.  A ~49% single-day drop "
+    "in a stock variable with no corresponding movement in confirmed cases, deaths "
+    "or recoveries is far more consistent with a sitrep column/extraction change "
+    "than with epidemiology, so this channel is treated as ENDING 2026-09-22 and "
+    "enters no parameter.  It is in any case not an input to the hazard: the model "
+    "reads only cumulative confirmed cases and deaths."
 )
 
 # -- 2.4 calibration -----------------------------------------------------
@@ -365,6 +395,27 @@ def complete_sunday_weeks(cum, upto: dt.date, n: int):
     return weeks[-n:]
 
 
+def cum_at(cum, target: dt.date) -> float:
+    """Cumulative confirmed cases at `target`, interpolating across series gaps.
+
+    The in-repo DRC series is not gap-free, so an exact look-up can fail on a
+    date the calibration needs (the phase split, the Uganda feed end).  Linear
+    interpolation between the bracketing observed dates keeps the calibration
+    well defined without inventing a reporting day.
+    """
+    if target in cum:
+        return float(cum[target])
+    before = [d for d in cum if d < target]
+    after = [d for d in cum if d > target]
+    if not before:
+        return float(cum[min(cum)])
+    if not after:
+        return float(cum[max(cum)])
+    b, a = max(before), min(after)
+    frac = (target - b).days / float((a - b).days)
+    return cum[b] + frac * (cum[a] - cum[b])
+
+
 def daily_increments(cum):
     """{date: new confirmed on that date} for consecutive observed days."""
     inc = {}
@@ -510,6 +561,11 @@ def main():
     anchor_date = max(candidates)
     anchor_cases = cum.get(anchor_date)
     anchor_deaths = deaths.get(anchor_date)
+    # The anchor rule admits a date that reports deaths but not confirmed cases.
+    # Source pressure is a case quantity, so fall back to the interpolated
+    # cumulative-case value there rather than propagating None.
+    if anchor_cases is None:
+        anchor_cases = cum_at(cum, anchor_date)
 
     # ---- 8.2 horizons --------------------------------------------------
     horizons = next_sundays(FORECAST_DATE, N_HORIZONS)
@@ -603,19 +659,18 @@ def main():
     #           nine (in-repo for Uganda to 2026-07-28; web-verified to
     #           2026-09-28 by W1 and W2).  We calibrate on phase 2, the regime
     #           we are forecasting.
-    c_split = cum[PHASE_SPLIT_DATE]
+    # The in-repo series has calendar gaps (e.g. 2026-06-26, 06-28, 07-16,
+    # 07-28/29, and a blank confirmed cell on 08-05), so every cumulative
+    # look-up goes through cum_at(), which linearly interpolates rather than
+    # raising KeyError on a missing date.
+    c_split = cum_at(cum, PHASE_SPLIT_DATE)
     n_phase2 = anchor_cases - c_split
     n_phase1 = c_split - OUTBREAK_START_CASES
     # Route ii - pooled zero over the WHOLE nine-country weight base.
     r_ii = JEFFREYS_A / float(n_phase2)
     # Route i  - the conservative reading: trust only the IN-REPO Uganda zero
     #            (2026-06-21 -> 2026-07-28) and scale it to the pooled base.
-    c_ug_end = cum.get(UGANDA_INREPO_END)
-    if c_ug_end is None:                    # interpolate across a gap
-        before = max(d for d in cum if d < UGANDA_INREPO_END)
-        after = min(d for d in cum if d > UGANDA_INREPO_END)
-        frac = (UGANDA_INREPO_END - before).days / float((after - before).days)
-        c_ug_end = cum[before] + frac * (cum[after] - cum[before])
+    c_ug_end = cum_at(cum, UGANDA_INREPO_END)
     n_route_i = c_ug_end - c_split
     r_i_ug = JEFFREYS_A / float(n_route_i)
     pu = params["Uganda"]
@@ -660,14 +715,12 @@ def main():
 
     # ---- 8.9 write the CSV ---------------------------------------------
     order = sorted(NEIGHBOURS, key=lambda c: -p_imp[c][-1]) + [AGGREGATE_LABEL]
+    # The pipeline requires exactly ONE spillover CSV for this round at the
+    # canonical path, so an existing file is OVERWRITTEN rather than sidestepped
+    # with a _v2 suffix.  (The earlier version of this script auto-incremented to
+    # _full_v2.csv whenever the target existed, which silently violated that
+    # contract because an untrusted draft already occupied the canonical path.)
     out_path = args.out or os.path.join(repo, "forecasts", "spread", OUT_CSV_NAME)
-    if args.out is None:
-        n = 2
-        while os.path.exists(out_path):
-            out_path = os.path.join(repo, "forecasts", "spread",
-                                    OUT_CSV_NAME.replace("_full.csv",
-                                                         "_full_v%d.csv" % n))
-            n += 1
     rows = []
     for ctry in order:
         for event, table in (("imported_case", pub_imp), ("local_transmission", pub_loc)):

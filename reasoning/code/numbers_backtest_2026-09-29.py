@@ -1,187 +1,191 @@
 #!/usr/bin/env python3
 """
-Pseudo-out-of-sample backtest for the 2026-09-29 DRC numbers forecast.
+Backtest of the 2026-09-29 numbers-forecast machinery.
 
-Purpose: calibrate, from the in-repo national series alone, two things the
-forecast model needs and that cannot be read off a single in-sample fit:
+Replays the EXACT simulate() from numbers_forecast_2026-09-29.py at historical
+anchors, using only the series truncated to each anchor, and scores the
+resulting predictive distributions against what was subsequently reported.
 
-  (1) SHRINKAGE s -- how much of a recently estimated exponential growth rate
-      r should actually be projected forward. Predicted weekly total at
-      horizon h is  sum_k mu*exp(s*r*k)  over the days of that week.
-  (2) DISPERSION  -- the realised log-error sd by horizon, which sets how wide
-      the predictive intervals have to be.
+Reports, per horizon (+1..+4) and metric:
+  * n scored
+  * median bias           mean log(actual / predicted_median)
+  * empirical coverage of the nominal central 50% and 90% intervals
+  * PIT quantile of each actual (to see whether the spread is right)
 
-Only source: data/processed/DRC_numerical_data_daily.csv (in-repo).
-Population-level reported-count time series only; no clinical/biological
-content of any kind.
+Purpose: decide whether GROWTH_LOG_SD_INIT / GROWTH_INNOV_SD_WEEKLY and the
+central trend are calibrated, before shipping the CSV.
+
+Writes reasoning/code/_backtest_2026-09-29.json
 """
-import csv
+
+import datetime as dt
+import importlib.util
+import json
 import math
-from datetime import date, timedelta
+import os
 
-SER = "/home/user/Ebola-Forecast-Claude-Numbers-Full/data/processed/DRC_numerical_data_daily.csv"
-DUMP = date(2026, 7, 22)   # single bulk-reclassification step in the record
+import numpy as np
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+MOD_PATH = os.path.join(HERE, "numbers_forecast_2026-09-29.py")
 
-def d(s):
-    y, m, dd = s.split("-")
-    return date(int(y), int(m), int(dd))
+spec = importlib.util.spec_from_file_location("nf", MOD_PATH)
+nf = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(nf)
 
-
-def load():
-    cases, deaths = {}, {}
-    for r in csv.DictReader(open(SER)):
-        t = d(r["date"])
-        if r["national_cumulative_confirmed_cases"].strip():
-            cases[t] = int(r["national_cumulative_confirmed_cases"])
-        if r["national_cumulative_confirmed_deaths"].strip():
-            deaths[t] = int(r["national_cumulative_confirmed_deaths"])
-    return cases, deaths
+N_PATHS_BT = 30_000
+FIRST_FCST_DATE = dt.date(2026, 6, 30)   # needs >=28d of history for the fits
+LAST_FCST_DATE = dt.date(2026, 9, 22)
 
 
-def qp_fit(series, anchor, W, dump=DUMP):
-    """Interval-censored quasi-Poisson log-linear fit of daily increments over
-    the W days ending at `anchor`. Returns (mu at the anchor day, r per day,
-    n observations). Gaps in the ledger are handled by spreading a multi-day
-    increment over its own days; the dump step is dropped."""
-    ts = sorted(series)
-    obs = []
-    prev = None
-    for t in ts:
-        if t > anchor:
-            break
-        if prev is not None and t > anchor - timedelta(days=W):
-            span = (t - prev).days
-            if span > 0 and not (prev < dump <= t):
-                offs = [(prev - anchor).days + j for j in range(1, span + 1)]
-                obs.append((offs, series[t] - series[prev]))
-        prev = t
-    if len(obs) < 4:
-        return None
-    a = math.log(max(1e-6, sum(o[1] for o in obs) / sum(len(o[0]) for o in obs)))
-    r = 0.0
-    for _ in range(200):
-        g = [0.0, 0.0]
-        H = [[0.0, 0.0], [0.0, 0.0]]
-        for offs, y in obs:
-            mu = sum(math.exp(a + r * k) for k in offs)
-            da = mu
-            dr = sum(k * math.exp(a + r * k) for k in offs)
-            g[0] += y * da / mu - da
-            g[1] += y * dr / mu - dr
-            H[0][0] += -da
-            H[0][1] += -dr
-            H[1][0] += -dr
-            H[1][1] += -sum(k * k * math.exp(a + r * k) for k in offs)
-        det = H[0][0] * H[1][1] - H[0][1] * H[1][0]
-        if abs(det) < 1e-14:
-            break
-        da_ = -(H[1][1] * g[0] - H[0][1] * g[1]) / det
-        dr_ = -(-H[1][0] * g[0] + H[0][0] * g[1]) / det
-        a += da_
-        r += dr_
-        if abs(da_) < 1e-11 and abs(dr_) < 1e-11:
-            break
-    return math.exp(a), r, len(obs)
-
-
-def wk(series, t1):
-    t0 = t1 - timedelta(days=7)
-    if t1 in series and t0 in series:
-        return series[t1] - series[t0]
+def exact(pairs, day):
+    for d, v in pairs:
+        if d == day:
+            return v
     return None
 
 
-def stats(e):
-    m = sum(e) / len(e)
-    sd = math.sqrt(sum((x - m) ** 2 for x in e) / (len(e) - 1)) if len(e) > 1 else float("nan")
-    rmse = math.sqrt(sum(x * x for x in e) / len(e))
-    return m, sd, rmse
-
-
 def main():
-    cases, deaths = load()
-    # Saturday anchor grid: every Saturday with >=2 weeks of history before it
-    # and at least one scored horizon after it.
-    sats = []
-    t = date(2026, 6, 20)
-    while t <= date(2026, 9, 26):
-        sats.append(t)
-        t += timedelta(days=7)
+    cases_all, deaths_all = nf.load_series()
+    last_obs = max(cases_all[-1][0], deaths_all[-1][0])
 
-    for label, series in (("CASES", cases), ("DEATHS", deaths)):
-        print("=" * 84)
-        print(f"{label}: log error  ln(pred/obs)  of shrunk exponential-trend extrapolation")
-        print("=" * 84)
-        best = None
-        for W in (14, 21, 28, 42):
-            for s in (0.0, 0.25, 0.5, 0.75, 1.0):
-                errs = {1: [], 2: [], 3: [], 4: []}
-                for A in sats:
-                    f = qp_fit(series, A, W)
-                    if not f:
-                        continue
-                    mu, r, _ = f
-                    for h in (1, 2, 3, 4):
-                        o = wk(series, A + timedelta(days=7 * h))
-                        if o is None or o <= 0:
-                            continue
-                        pred = sum(mu * math.exp(s * r * k)
-                                   for k in range(7 * (h - 1) + 1, 7 * h + 1))
-                        errs[h].append(math.log(pred / o))
-                out = []
-                pooled = []
-                for h in (1, 2, 3, 4):
-                    e = errs[h]
-                    pooled += e
-                    if len(e) >= 3:
-                        m, sd, rm = stats(e)
-                        out.append(f"h{h} n{len(e):2d} b{m:+.3f} sd{sd:.3f} rm{rm:.3f}")
-                if pooled:
-                    pm, psd, prm = stats(pooled)
-                    if best is None or prm < best[0]:
-                        best = (prm, W, s)
-                print(f" W={W:2d} s={s:.2f}  " + " | ".join(out) + f"   || pooled rmse {prm:.3f}")
-            print()
-        print(f"  -> lowest pooled rmse: W={best[1]} s={best[2]:.2f} (rmse {best[0]:.3f})\n")
+    fdates = []
+    d = FIRST_FCST_DATE
+    while d <= LAST_FCST_DATE:
+        if d.weekday() == 1:  # Tuesday, matching the live cadence
+            fdates.append(d)
+        d += dt.timedelta(days=1)
 
-    # ---- horizon-1 only, restricted to the declining phase (Aug 15 onward) --
-    print("=" * 84)
-    print("DECLINE-PHASE ONLY (anchors 2026-08-15 .. 2026-09-19): h=1 log errors")
-    print("=" * 84)
-    sub = [A for A in sats if date(2026, 8, 15) <= A <= date(2026, 9, 19)]
-    for label, series in (("CASES", cases), ("DEATHS", deaths)):
-        for W in (14, 21, 28, 42):
-            for s in (0.0, 0.5, 1.0):
-                e = []
-                for A in sub:
-                    f = qp_fit(series, A, W)
-                    if not f:
-                        continue
-                    mu, r, _ = f
-                    o = wk(series, A + timedelta(days=7))
-                    if o is None or o <= 0:
-                        continue
-                    pred = sum(mu * math.exp(s * r * k) for k in range(1, 8))
-                    e.append(math.log(pred / o))
-                if len(e) >= 3:
-                    m, sd, rm = stats(e)
-                    print(f" {label:6s} W={W:2d} s={s:.2f}  n{len(e)} bias{m:+.3f} sd{sd:.3f} rmse{rm:.3f}")
-            print()
+    qnames, qprobs = nf.quantile_names()
+    iq50lo, iq50hi = qnames.index("lo50"), qnames.index("hi50")
+    iq90lo, iq90hi = qnames.index("lo90"), qnames.index("hi90")
+    imed = qnames.index("median")
 
-    # ---- what the current fits say -----------------------------------------
-    A = date(2026, 9, 26)
-    print("=" * 84)
-    print("CURRENT FITS AT THE ANCHOR 2026-09-26")
-    print("=" * 84)
-    for label, series in (("cases", cases), ("deaths", deaths)):
-        for W in (14, 17, 21, 24, 28, 35, 42, 49):
-            f = qp_fit(series, A, W)
-            if f:
-                mu, r, n = f
-                print(f"  {label:6s} W={W:2d}  mu(anchor)={mu:6.2f}/day  r={r:+.5f}/day "
-                      f"({100*(math.exp(7*r)-1):+6.1f}%/wk)  7*mu={7*mu:6.1f}")
-        print()
+    records = []
+    for fd in fdates:
+        cases = [(x, v) for x, v in cases_all if x <= fd]
+        deaths = [(x, v) for x, v in deaths_all if x <= fd]
+        if not cases or not deaths:
+            continue
+        anchor = max(cases[-1][0], deaths[-1][0])
+        if (fd - anchor).days > 6:
+            continue
+        h = fd + dt.timedelta(days=1)
+        while h.weekday() != 6:
+            h += dt.timedelta(days=1)
+        hdates = [h + dt.timedelta(days=7 * i) for i in range(4)]
+        if hdates[0] > last_obs:
+            continue
+        try:
+            nc, cc, nd, cd, info = nf.simulate(
+                cases, deaths, anchor, hdates, n_paths=N_PATHS_BT,
+                seed=hash((fd.toordinal(), 7)) % (2 ** 31),
+            )
+        except RuntimeError as e:
+            print("skip", fd, e)
+            continue
+
+        a_c = nf.onbefore(cases, anchor)[1]
+        a_d = nf.onbefore(deaths, anchor)[1]
+
+        for hi, hd in enumerate(hdates):
+            if hd > last_obs:
+                continue
+            act_c_cum = exact(cases_all, hd)
+            act_d_cum = exact(deaths_all, hd)
+            if act_c_cum is None or act_d_cum is None:
+                continue
+            prev_c = a_c if hi == 0 else exact(cases_all, hdates[hi - 1])
+            prev_d = a_d if hi == 0 else exact(deaths_all, hdates[hi - 1])
+            if prev_c is None or prev_d is None:
+                continue
+            act_c_new = act_c_cum - prev_c
+            act_d_new = act_d_cum - prev_d
+
+            for metric, arr, act in (
+                ("cases", nc[:, hi], act_c_new),
+                ("deaths", nd[:, hi], act_d_new),
+            ):
+                qv = np.percentile(arr, qprobs, method="linear")
+                pit = float((arr <= act).mean())
+                med = max(qv[imed], 1e-9)
+                records.append(
+                    dict(
+                        forecast_date=str(fd),
+                        anchor=str(anchor),
+                        horizon=hi + 1,
+                        horizon_date=str(hd),
+                        metric=metric,
+                        actual=int(act),
+                        median=float(med),
+                        log_ratio=math.log(max(act, 0.5) / med),
+                        in50=bool(qv[iq50lo] <= act <= qv[iq50hi]),
+                        in90=bool(qv[iq90lo] <= act <= qv[iq90hi]),
+                        pit=pit,
+                        days_from_anchor=(hd - anchor).days,
+                    )
+                )
+
+    print("scored %d (forecast_date x horizon x metric) points over %d rounds"
+          % (len(records), len(set(r["forecast_date"] for r in records))))
+    print()
+    print("%-7s %-3s  %-4s  %8s  %8s  %8s  %8s"
+          % ("metric", "h", "n", "medbias", "MAPE", "cov50", "cov90"))
+    summary = {}
+    for metric in ("cases", "deaths"):
+        for hh in (1, 2, 3, 4):
+            sel = [r for r in records if r["metric"] == metric and r["horizon"] == hh]
+            if not sel:
+                continue
+            lr = [r["log_ratio"] for r in sel]
+            bias = sum(lr) / len(lr)
+            mape = sum(abs(r["actual"] - r["median"]) / max(r["actual"], 1) for r in sel) / len(sel)
+            c50 = sum(1 for r in sel if r["in50"]) / len(sel)
+            c90 = sum(1 for r in sel if r["in90"]) / len(sel)
+            print("%-7s +%d   %4d  %+8.3f  %7.1f%%  %7.0f%%  %7.0f%%"
+                  % (metric, hh, len(sel), bias, 100 * mape, 100 * c50, 100 * c90))
+            summary["%s_+%d" % (metric, hh)] = dict(
+                n=len(sel), median_bias_log=bias, mape=mape, cov50=c50, cov90=c90
+            )
+
+    print()
+    print("Overall (all horizons pooled):")
+    for metric in ("cases", "deaths"):
+        sel = [r for r in records if r["metric"] == metric]
+        lr = [r["log_ratio"] for r in sel]
+        bias = sum(lr) / len(lr)
+        sd = math.sqrt(sum((x - bias) ** 2 for x in lr) / max(len(lr) - 1, 1))
+        c50 = sum(1 for r in sel if r["in50"]) / len(sel)
+        c90 = sum(1 for r in sel if r["in90"]) / len(sel)
+        print("  %-7s n=%d  bias=%+.3f (x%.3f)  sd(log)=%.3f  cov50=%.0f%%  cov90=%.0f%%"
+              % (metric, len(sel), bias, math.exp(bias), sd, 100 * c50, 100 * c90))
+        summary["overall_" + metric] = dict(
+            n=len(sel), bias_log=bias, bias_factor=math.exp(bias),
+            sd_log=sd, cov50=c50, cov90=c90,
+        )
+
+    print()
+    print("PIT histogram (10 bins, want ~uniform):")
+    for metric in ("cases", "deaths"):
+        sel = [r["pit"] for r in records if r["metric"] == metric]
+        bins = [0] * 10
+        for p in sel:
+            bins[min(int(p * 10), 9)] += 1
+        print("  %-7s %s" % (metric, bins))
+
+    print()
+    print("Most recent rounds, cases, detail:")
+    for r in records:
+        if r["metric"] == "cases" and r["forecast_date"] >= "2026-09-01":
+            print("   fd=%s h=+%d (%s) actual=%4d median=%6.1f  logratio=%+0.3f in50=%s in90=%s"
+                  % (r["forecast_date"], r["horizon"], r["horizon_date"],
+                     r["actual"], r["median"], r["log_ratio"], r["in50"], r["in90"]))
+
+    out = os.path.join(HERE, "_backtest_2026-09-29.json")
+    with open(out, "w") as fh:
+        json.dump({"summary": summary, "records": records}, fh, indent=2)
+    print("\nwrote", out)
 
 
 if __name__ == "__main__":

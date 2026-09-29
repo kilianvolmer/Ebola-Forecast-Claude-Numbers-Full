@@ -1,362 +1,1254 @@
 {
- "whole outbreak|alpha=1.0|cases|+1w": {
-  "n": 93,
-  "bias_mean_log_err": -0.021,
-  "sd_log_err": 0.3698
- },
- "whole outbreak|alpha=1.0|cases|+2w": {
-  "n": 86,
-  "bias_mean_log_err": -0.0398,
-  "sd_log_err": 0.5717
- },
- "whole outbreak|alpha=1.0|cases|+3w": {
-  "n": 79,
-  "bias_mean_log_err": -0.0492,
-  "sd_log_err": 0.6838
- },
- "whole outbreak|alpha=1.0|cases|+4w": {
-  "n": 72,
-  "bias_mean_log_err": -0.0925,
-  "sd_log_err": 0.9586
- },
- "whole outbreak|alpha=1.0|deaths|+1w": {
-  "n": 93,
-  "bias_mean_log_err": -0.0279,
-  "sd_log_err": 0.4067
- },
- "whole outbreak|alpha=1.0|deaths|+2w": {
-  "n": 86,
-  "bias_mean_log_err": -0.0831,
-  "sd_log_err": 0.5826
- },
- "whole outbreak|alpha=1.0|deaths|+3w": {
-  "n": 79,
-  "bias_mean_log_err": -0.1602,
-  "sd_log_err": 0.6952
- },
- "whole outbreak|alpha=1.0|deaths|+4w": {
-  "n": 72,
-  "bias_mean_log_err": -0.2943,
-  "sd_log_err": 1.0138
- },
- "whole outbreak|alpha=0.85|cases|+1w": {
-  "n": 93,
-  "bias_mean_log_err": -0.0119,
-  "sd_log_err": 0.3519
- },
- "whole outbreak|alpha=0.85|cases|+2w": {
-  "n": 86,
-  "bias_mean_log_err": -0.0193,
-  "sd_log_err": 0.5297
- },
- "whole outbreak|alpha=0.85|cases|+3w": {
-  "n": 79,
-  "bias_mean_log_err": -0.0181,
-  "sd_log_err": 0.6157
- },
- "whole outbreak|alpha=0.85|cases|+4w": {
-  "n": 72,
-  "bias_mean_log_err": -0.0455,
-  "sd_log_err": 0.86
- },
- "whole outbreak|alpha=0.85|deaths|+1w": {
-  "n": 93,
-  "bias_mean_log_err": -0.0132,
-  "sd_log_err": 0.3884
- },
- "whole outbreak|alpha=0.85|deaths|+2w": {
-  "n": 86,
-  "bias_mean_log_err": -0.0504,
-  "sd_log_err": 0.5403
- },
- "whole outbreak|alpha=0.85|deaths|+3w": {
-  "n": 79,
-  "bias_mean_log_err": -0.1067,
-  "sd_log_err": 0.6265
- },
- "whole outbreak|alpha=0.85|deaths|+4w": {
-  "n": 72,
-  "bias_mean_log_err": -0.2125,
-  "sd_log_err": 0.9126
- },
- "whole outbreak|alpha=0.7|cases|+1w": {
-  "n": 93,
-  "bias_mean_log_err": -0.0027,
-  "sd_log_err": 0.335
- },
- "whole outbreak|alpha=0.7|cases|+2w": {
-  "n": 86,
-  "bias_mean_log_err": 0.0012,
-  "sd_log_err": 0.4898
- },
- "whole outbreak|alpha=0.7|cases|+3w": {
-  "n": 79,
-  "bias_mean_log_err": 0.013,
-  "sd_log_err": 0.5518
- },
- "whole outbreak|alpha=0.7|cases|+4w": {
-  "n": 72,
-  "bias_mean_log_err": 0.0015,
-  "sd_log_err": 0.7657
- },
- "whole outbreak|alpha=0.7|deaths|+1w": {
-  "n": 93,
-  "bias_mean_log_err": 0.0015,
-  "sd_log_err": 0.3719
- },
- "whole outbreak|alpha=0.7|deaths|+2w": {
-  "n": 86,
-  "bias_mean_log_err": -0.0178,
-  "sd_log_err": 0.5023
- },
- "whole outbreak|alpha=0.7|deaths|+3w": {
-  "n": 79,
-  "bias_mean_log_err": -0.0531,
-  "sd_log_err": 0.566
- },
- "whole outbreak|alpha=0.7|deaths|+4w": {
-  "n": 72,
-  "bias_mean_log_err": -0.1307,
-  "sd_log_err": 0.8196
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|cases|+1w": {
-  "n": 46,
-  "bias_mean_log_err": -0.0236,
-  "sd_log_err": 0.2187
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|cases|+2w": {
-  "n": 39,
-  "bias_mean_log_err": -0.046,
-  "sd_log_err": 0.3629
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|cases|+3w": {
-  "n": 32,
-  "bias_mean_log_err": 0.0085,
-  "sd_log_err": 0.3477
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|cases|+4w": {
-  "n": 25,
-  "bias_mean_log_err": 0.046,
-  "sd_log_err": 0.4358
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|deaths|+1w": {
-  "n": 46,
-  "bias_mean_log_err": -0.0391,
-  "sd_log_err": 0.2095
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|deaths|+2w": {
-  "n": 39,
-  "bias_mean_log_err": -0.0871,
-  "sd_log_err": 0.3277
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|deaths|+3w": {
-  "n": 32,
-  "bias_mean_log_err": -0.1031,
-  "sd_log_err": 0.3499
- },
- "mature phase (origins >= 2026-08-05)|alpha=1.0|deaths|+4w": {
-  "n": 25,
-  "bias_mean_log_err": -0.1603,
-  "sd_log_err": 0.4259
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|cases|+1w": {
-  "n": 46,
-  "bias_mean_log_err": -0.0266,
-  "sd_log_err": 0.2081
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|cases|+2w": {
-  "n": 39,
-  "bias_mean_log_err": -0.0515,
-  "sd_log_err": 0.3361
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|cases|+3w": {
-  "n": 32,
-  "bias_mean_log_err": -0.0074,
-  "sd_log_err": 0.3086
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|cases|+4w": {
-  "n": 25,
-  "bias_mean_log_err": 0.0233,
-  "sd_log_err": 0.3778
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|deaths|+1w": {
-  "n": 46,
-  "bias_mean_log_err": -0.0428,
-  "sd_log_err": 0.2001
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|deaths|+2w": {
-  "n": 39,
-  "bias_mean_log_err": -0.0939,
-  "sd_log_err": 0.3029
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|deaths|+3w": {
-  "n": 32,
-  "bias_mean_log_err": -0.1151,
-  "sd_log_err": 0.3092
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.85|deaths|+4w": {
-  "n": 25,
-  "bias_mean_log_err": -0.1707,
-  "sd_log_err": 0.365
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|cases|+1w": {
-  "n": 46,
-  "bias_mean_log_err": -0.0296,
-  "sd_log_err": 0.1977
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|cases|+2w": {
-  "n": 39,
-  "bias_mean_log_err": -0.057,
-  "sd_log_err": 0.3096
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|cases|+3w": {
-  "n": 32,
-  "bias_mean_log_err": -0.0233,
-  "sd_log_err": 0.2703
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|cases|+4w": {
-  "n": 25,
-  "bias_mean_log_err": 0.0006,
-  "sd_log_err": 0.3207
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|deaths|+1w": {
-  "n": 46,
-  "bias_mean_log_err": -0.0466,
-  "sd_log_err": 0.191
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|deaths|+2w": {
-  "n": 39,
-  "bias_mean_log_err": -0.1008,
-  "sd_log_err": 0.2785
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|deaths|+3w": {
-  "n": 32,
-  "bias_mean_log_err": -0.127,
-  "sd_log_err": 0.2692
- },
- "mature phase (origins >= 2026-08-05)|alpha=0.7|deaths|+4w": {
-  "n": 25,
-  "bias_mean_log_err": -0.181,
-  "sd_log_err": 0.3051
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|cases|+1w": {
-  "n": 28,
-  "bias_mean_log_err": -0.0282,
-  "sd_log_err": 0.1984
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|cases|+2w": {
-  "n": 21,
-  "bias_mean_log_err": -0.0299,
-  "sd_log_err": 0.3857
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|cases|+3w": {
-  "n": 14,
-  "bias_mean_log_err": 0.0844,
-  "sd_log_err": 0.3799
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|cases|+4w": {
-  "n": 7,
-  "bias_mean_log_err": 0.2314,
-  "sd_log_err": 0.1947
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|deaths|+1w": {
-  "n": 28,
-  "bias_mean_log_err": -0.0217,
-  "sd_log_err": 0.1903
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|deaths|+2w": {
-  "n": 21,
-  "bias_mean_log_err": -0.004,
-  "sd_log_err": 0.3206
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|deaths|+3w": {
-  "n": 14,
-  "bias_mean_log_err": 0.0829,
-  "sd_log_err": 0.2977
- },
- "post-peak (origins >= 2026-08-23)|alpha=1.0|deaths|+4w": {
-  "n": 7,
-  "bias_mean_log_err": 0.2047,
-  "sd_log_err": 0.1855
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|cases|+1w": {
-  "n": 28,
-  "bias_mean_log_err": -0.0323,
-  "sd_log_err": 0.19
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|cases|+2w": {
-  "n": 21,
-  "bias_mean_log_err": -0.0378,
-  "sd_log_err": 0.3608
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|cases|+3w": {
-  "n": 14,
-  "bias_mean_log_err": 0.0531,
-  "sd_log_err": 0.3491
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|cases|+4w": {
-  "n": 7,
-  "bias_mean_log_err": 0.1635,
-  "sd_log_err": 0.1655
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|deaths|+1w": {
-  "n": 28,
-  "bias_mean_log_err": -0.0304,
-  "sd_log_err": 0.1825
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|deaths|+2w": {
-  "n": 21,
-  "bias_mean_log_err": -0.0238,
-  "sd_log_err": 0.3009
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|deaths|+3w": {
-  "n": 14,
-  "bias_mean_log_err": 0.04,
-  "sd_log_err": 0.2736
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.85|deaths|+4w": {
-  "n": 7,
-  "bias_mean_log_err": 0.1261,
-  "sd_log_err": 0.1569
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|cases|+1w": {
-  "n": 28,
-  "bias_mean_log_err": -0.0363,
-  "sd_log_err": 0.182
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|cases|+2w": {
-  "n": 21,
-  "bias_mean_log_err": -0.0458,
-  "sd_log_err": 0.3359
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|cases|+3w": {
-  "n": 14,
-  "bias_mean_log_err": 0.0218,
-  "sd_log_err": 0.3186
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|cases|+4w": {
-  "n": 7,
-  "bias_mean_log_err": 0.0957,
-  "sd_log_err": 0.1366
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|deaths|+1w": {
-  "n": 28,
-  "bias_mean_log_err": -0.0392,
-  "sd_log_err": 0.1751
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|deaths|+2w": {
-  "n": 21,
-  "bias_mean_log_err": -0.0435,
-  "sd_log_err": 0.2813
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|deaths|+3w": {
-  "n": 14,
-  "bias_mean_log_err": -0.003,
-  "sd_log_err": 0.2498
- },
- "post-peak (origins >= 2026-08-23)|alpha=0.7|deaths|+4w": {
-  "n": 7,
-  "bias_mean_log_err": 0.0474,
-  "sd_log_err": 0.1286
- }
+  "summary": {
+    "cases_+1": {
+      "n": 12,
+      "median_bias_log": 0.013508461827251865,
+      "mape": 0.23655636285693302,
+      "cov50": 0.25,
+      "cov90": 0.5833333333333334
+    },
+    "cases_+2": {
+      "n": 11,
+      "median_bias_log": 0.0019186821466545872,
+      "mape": 0.28247432195769534,
+      "cov50": 0.2727272727272727,
+      "cov90": 0.7272727272727273
+    },
+    "cases_+3": {
+      "n": 10,
+      "median_bias_log": 0.015669345399827776,
+      "mape": 0.31879745154280337,
+      "cov50": 0.2,
+      "cov90": 0.8
+    },
+    "cases_+4": {
+      "n": 9,
+      "median_bias_log": -0.012489837303419302,
+      "mape": 0.425060119378826,
+      "cov50": 0.3333333333333333,
+      "cov90": 0.7777777777777778
+    },
+    "deaths_+1": {
+      "n": 12,
+      "median_bias_log": 0.0036193821449889974,
+      "mape": 0.19625037031795287,
+      "cov50": 0.5,
+      "cov90": 0.8333333333333334
+    },
+    "deaths_+2": {
+      "n": 11,
+      "median_bias_log": 0.031712478493486095,
+      "mape": 0.3346563389468084,
+      "cov50": 0.2727272727272727,
+      "cov90": 0.5454545454545454
+    },
+    "deaths_+3": {
+      "n": 10,
+      "median_bias_log": 0.028725646205740717,
+      "mape": 0.35620914871426096,
+      "cov50": 0.3,
+      "cov90": 0.7
+    },
+    "deaths_+4": {
+      "n": 9,
+      "median_bias_log": -0.002682914707414822,
+      "mape": 0.4286195252012299,
+      "cov50": 0.4444444444444444,
+      "cov90": 0.7777777777777778
+    },
+    "overall_cases": {
+      "n": 42,
+      "bias_log": 0.005416475328755399,
+      "bias_factor": 1.0054311709520956,
+      "sd_log": 0.37708887573360933,
+      "cov50": 0.2619047619047619,
+      "cov90": 0.7142857142857143
+    },
+    "overall_deaths": {
+      "n": 42,
+      "bias_log": 0.015604287591878218,
+      "bias_factor": 1.015726670223475,
+      "sd_log": 0.4233619980534097,
+      "cov50": 0.38095238095238093,
+      "cov90": 0.7142857142857143
+    }
+  },
+  "records": [
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 1,
+      "horizon_date": "2026-07-05",
+      "metric": "cases",
+      "actual": 218,
+      "median": 222.0,
+      "log_ratio": -0.018182319083190474,
+      "in50": true,
+      "in90": true,
+      "pit": 0.44703333333333334,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 1,
+      "horizon_date": "2026-07-05",
+      "metric": "deaths",
+      "actual": 83,
+      "median": 84.0,
+      "log_ratio": -0.01197619104671565,
+      "in50": true,
+      "in90": true,
+      "pit": 0.47746666666666665,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 2,
+      "horizon_date": "2026-07-12",
+      "metric": "cases",
+      "actual": 339,
+      "median": 344.0,
+      "log_ratio": -0.014641549992948118,
+      "in50": true,
+      "in90": true,
+      "pit": 0.46976666666666667,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 2,
+      "horizon_date": "2026-07-12",
+      "metric": "deaths",
+      "actual": 198,
+      "median": 132.0,
+      "log_ratio": 0.4054651081081644,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9637333333333333,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 3,
+      "horizon_date": "2026-07-19",
+      "metric": "cases",
+      "actual": 460,
+      "median": 372.0,
+      "log_ratio": 0.21233263520999412,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8253666666666667,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 3,
+      "horizon_date": "2026-07-19",
+      "metric": "deaths",
+      "actual": 248,
+      "median": 144.0,
+      "log_ratio": 0.5436154465889816,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9755333333333334,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 4,
+      "horizon_date": "2026-07-26",
+      "metric": "cases",
+      "actual": 839,
+      "median": 389.0,
+      "log_ratio": 0.7686313628487599,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9890333333333333,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-06-30",
+      "anchor": "2026-06-30",
+      "horizon": 4,
+      "horizon_date": "2026-07-26",
+      "metric": "deaths",
+      "actual": 470,
+      "median": 152.0,
+      "log_ratio": 1.1288521738578279,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9992666666666666,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 1,
+      "horizon_date": "2026-07-12",
+      "metric": "cases",
+      "actual": 204,
+      "median": 290.0,
+      "log_ratio": -0.35176092913630336,
+      "in50": false,
+      "in90": false,
+      "pit": 0.002533333333333333,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 1,
+      "horizon_date": "2026-07-12",
+      "metric": "deaths",
+      "actual": 119,
+      "median": 121.0,
+      "log_ratio": -0.016667052485211647,
+      "in50": true,
+      "in90": true,
+      "pit": 0.47723333333333334,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 2,
+      "horizon_date": "2026-07-19",
+      "metric": "cases",
+      "actual": 460,
+      "median": 474.0,
+      "log_ratio": -0.029980832211935784,
+      "in50": true,
+      "in90": true,
+      "pit": 0.4278,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 2,
+      "horizon_date": "2026-07-19",
+      "metric": "deaths",
+      "actual": 248,
+      "median": 200.0,
+      "log_ratio": 0.2151113796169455,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8699333333333333,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 3,
+      "horizon_date": "2026-07-26",
+      "metric": "cases",
+      "actual": 839,
+      "median": 538.0,
+      "log_ratio": 0.44435214630542175,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9608,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 3,
+      "horizon_date": "2026-07-26",
+      "metric": "deaths",
+      "actual": 470,
+      "median": 230.0,
+      "log_ratio": 0.714653385780909,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9928333333333333,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 4,
+      "horizon_date": "2026-08-02",
+      "metric": "cases",
+      "actual": 540,
+      "median": 583.0,
+      "log_ratio": -0.07661804679217225,
+      "in50": true,
+      "in90": true,
+      "pit": 0.3947333333333333,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-07-07",
+      "anchor": "2026-07-07",
+      "horizon": 4,
+      "horizon_date": "2026-08-02",
+      "metric": "deaths",
+      "actual": 270,
+      "median": 252.0,
+      "log_ratio": 0.06899287148695142,
+      "in50": true,
+      "in90": true,
+      "pit": 0.5931333333333333,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 1,
+      "horizon_date": "2026-07-19",
+      "metric": "cases",
+      "actual": 350,
+      "median": 262.5,
+      "log_ratio": 0.28768207245178085,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9596333333333333,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 1,
+      "horizon_date": "2026-07-19",
+      "metric": "deaths",
+      "actual": 171,
+      "median": 131.0,
+      "log_ratio": 0.26646623330150837,
+      "in50": false,
+      "in90": true,
+      "pit": 0.9224333333333333,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 2,
+      "horizon_date": "2026-07-26",
+      "metric": "cases",
+      "actual": 839,
+      "median": 397.0,
+      "log_ratio": 0.7482744257800159,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9969,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 2,
+      "horizon_date": "2026-07-26",
+      "metric": "deaths",
+      "actual": 470,
+      "median": 200.0,
+      "log_ratio": 0.8544153281560676,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9987,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 3,
+      "horizon_date": "2026-08-02",
+      "metric": "cases",
+      "actual": 540,
+      "median": 420.0,
+      "log_ratio": 0.25131442828090617,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8615,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 3,
+      "horizon_date": "2026-08-02",
+      "metric": "deaths",
+      "actual": 270,
+      "median": 214.0,
+      "log_ratio": 0.2324459439765233,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8358,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 4,
+      "horizon_date": "2026-08-09",
+      "metric": "cases",
+      "actual": 579,
+      "median": 434.0,
+      "log_ratio": 0.2882579434725904,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8378666666666666,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-07-14",
+      "anchor": "2026-07-14",
+      "horizon": 4,
+      "horizon_date": "2026-08-09",
+      "metric": "deaths",
+      "actual": 304,
+      "median": 221.0,
+      "log_ratio": 0.3188649998884689,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8501666666666666,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 1,
+      "horizon_date": "2026-07-26",
+      "metric": "cases",
+      "actual": 726,
+      "median": 395.0,
+      "log_ratio": 0.6086642499236742,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9823,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 1,
+      "horizon_date": "2026-07-26",
+      "metric": "deaths",
+      "actual": 404,
+      "median": 199.0,
+      "log_ratio": 0.7081100532366577,
+      "in50": false,
+      "in90": false,
+      "pit": 0.9891,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 2,
+      "horizon_date": "2026-08-02",
+      "metric": "cases",
+      "actual": 540,
+      "median": 668.0,
+      "log_ratio": -0.21271903397832562,
+      "in50": false,
+      "in90": true,
+      "pit": 0.07483333333333334,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 2,
+      "horizon_date": "2026-08-02",
+      "metric": "deaths",
+      "actual": 270,
+      "median": 342.0,
+      "log_ratio": -0.2363887780642304,
+      "in50": false,
+      "in90": true,
+      "pit": 0.09516666666666666,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 3,
+      "horizon_date": "2026-08-09",
+      "metric": "cases",
+      "actual": 579,
+      "median": 779.0,
+      "log_ratio": -0.296708568297753,
+      "in50": false,
+      "in90": true,
+      "pit": 0.08416666666666667,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 3,
+      "horizon_date": "2026-08-09",
+      "metric": "deaths",
+      "actual": 304,
+      "median": 405.0,
+      "log_ratio": -0.2868593657003174,
+      "in50": false,
+      "in90": true,
+      "pit": 0.10813333333333333,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 4,
+      "horizon_date": "2026-08-16",
+      "metric": "cases",
+      "actual": 640,
+      "median": 864.0,
+      "log_ratio": -0.30010459245033816,
+      "in50": false,
+      "in90": true,
+      "pit": 0.14486666666666667,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-07-21",
+      "anchor": "2026-07-21",
+      "horizon": 4,
+      "horizon_date": "2026-08-16",
+      "metric": "deaths",
+      "actual": 367,
+      "median": 455.0,
+      "log_ratio": -0.21493557089638013,
+      "in50": false,
+      "in90": true,
+      "pit": 0.23133333333333334,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 1,
+      "horizon_date": "2026-08-02",
+      "metric": "cases",
+      "actual": 442,
+      "median": 786.0,
+      "log_ratio": -0.5756469103515085,
+      "in50": false,
+      "in90": false,
+      "pit": 0.0,
+      "days_from_anchor": 6
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 1,
+      "horizon_date": "2026-08-02",
+      "metric": "deaths",
+      "actual": 220,
+      "median": 406.0,
+      "log_ratio": -0.6127256132493711,
+      "in50": false,
+      "in90": false,
+      "pit": 6.666666666666667e-05,
+      "days_from_anchor": 6
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 2,
+      "horizon_date": "2026-08-09",
+      "metric": "cases",
+      "actual": 579,
+      "median": 1185.0,
+      "log_ratio": -0.7161955759962363,
+      "in50": false,
+      "in90": false,
+      "pit": 0.0,
+      "days_from_anchor": 13
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 2,
+      "horizon_date": "2026-08-09",
+      "metric": "deaths",
+      "actual": 304,
+      "median": 624.5,
+      "log_ratio": -0.7199236281594107,
+      "in50": false,
+      "in90": false,
+      "pit": 3.3333333333333335e-05,
+      "days_from_anchor": 13
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 3,
+      "horizon_date": "2026-08-16",
+      "metric": "cases",
+      "actual": 640,
+      "median": 1443.0,
+      "log_ratio": -0.8130113824201534,
+      "in50": false,
+      "in90": false,
+      "pit": 0.0005333333333333334,
+      "days_from_anchor": 20
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 3,
+      "horizon_date": "2026-08-16",
+      "metric": "deaths",
+      "actual": 367,
+      "median": 777.0,
+      "log_ratio": -0.7500785023130772,
+      "in50": false,
+      "in90": false,
+      "pit": 0.0009,
+      "days_from_anchor": 20
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 4,
+      "horizon_date": "2026-08-23",
+      "metric": "cases",
+      "actual": 563,
+      "median": 1645.0,
+      "log_ratio": -1.072216035059782,
+      "in50": false,
+      "in90": false,
+      "pit": 0.0006,
+      "days_from_anchor": 27
+    },
+    {
+      "forecast_date": "2026-07-28",
+      "anchor": "2026-07-27",
+      "horizon": 4,
+      "horizon_date": "2026-08-23",
+      "metric": "deaths",
+      "actual": 302,
+      "median": 898.0,
+      "log_ratio": -1.0897430509273298,
+      "in50": false,
+      "in90": false,
+      "pit": 0.0006666666666666666,
+      "days_from_anchor": 27
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 1,
+      "horizon_date": "2026-08-09",
+      "metric": "cases",
+      "actual": 408,
+      "median": 377.0,
+      "log_ratio": 0.07902198695615098,
+      "in50": true,
+      "in90": true,
+      "pit": 0.7505666666666667,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 1,
+      "horizon_date": "2026-08-09",
+      "metric": "deaths",
+      "actual": 210,
+      "median": 212.0,
+      "log_ratio": -0.00947874395454377,
+      "in50": true,
+      "in90": true,
+      "pit": 0.4861666666666667,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 2,
+      "horizon_date": "2026-08-16",
+      "metric": "cases",
+      "actual": 640,
+      "median": 496.0,
+      "log_ratio": 0.25489224962879004,
+      "in50": false,
+      "in90": true,
+      "pit": 0.9279666666666667,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 2,
+      "horizon_date": "2026-08-16",
+      "metric": "deaths",
+      "actual": 367,
+      "median": 279.0,
+      "log_ratio": 0.2741500662332047,
+      "in50": false,
+      "in90": true,
+      "pit": 0.9156333333333333,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 3,
+      "horizon_date": "2026-08-23",
+      "metric": "cases",
+      "actual": 563,
+      "median": 466.0,
+      "log_ratio": 0.1890939940140446,
+      "in50": false,
+      "in90": true,
+      "pit": 0.802,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 3,
+      "horizon_date": "2026-08-23",
+      "metric": "deaths",
+      "actual": 302,
+      "median": 261.0,
+      "log_ratio": 0.14590661005217623,
+      "in50": true,
+      "in90": true,
+      "pit": 0.7328333333333333,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 4,
+      "horizon_date": "2026-08-30",
+      "metric": "cases",
+      "actual": 516,
+      "median": 438.0,
+      "log_ratio": 0.16388785510511664,
+      "in50": true,
+      "in90": true,
+      "pit": 0.7167666666666667,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-08-04",
+      "anchor": "2026-08-04",
+      "horizon": 4,
+      "horizon_date": "2026-08-30",
+      "metric": "deaths",
+      "actual": 270,
+      "median": 246.0,
+      "log_ratio": 0.09309042306601203,
+      "in50": true,
+      "in90": true,
+      "pit": 0.6294333333333333,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 1,
+      "horizon_date": "2026-08-16",
+      "metric": "cases",
+      "actual": 455,
+      "median": 403.0,
+      "log_ratio": 0.12136085700426753,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8391,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 1,
+      "horizon_date": "2026-08-16",
+      "metric": "deaths",
+      "actual": 250,
+      "median": 222.0,
+      "log_ratio": 0.11878353598996702,
+      "in50": false,
+      "in90": true,
+      "pit": 0.759,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 2,
+      "horizon_date": "2026-08-23",
+      "metric": "cases",
+      "actual": 563,
+      "median": 562.0,
+      "log_ratio": 0.0017777782459993572,
+      "in50": true,
+      "in90": true,
+      "pit": 0.5069,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 2,
+      "horizon_date": "2026-08-23",
+      "metric": "deaths",
+      "actual": 302,
+      "median": 311.0,
+      "log_ratio": -0.02936589480436454,
+      "in50": true,
+      "in90": true,
+      "pit": 0.43756666666666666,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 3,
+      "horizon_date": "2026-08-30",
+      "metric": "cases",
+      "actual": 516,
+      "median": 552.0,
+      "log_ratio": -0.06744128079553253,
+      "in50": true,
+      "in90": true,
+      "pit": 0.3782333333333333,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 3,
+      "horizon_date": "2026-08-30",
+      "metric": "deaths",
+      "actual": 270,
+      "median": 305.0,
+      "log_ratio": -0.12188981760903689,
+      "in50": true,
+      "in90": true,
+      "pit": 0.2992666666666667,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 4,
+      "horizon_date": "2026-09-06",
+      "metric": "cases",
+      "actual": 586,
+      "median": 537.0,
+      "log_ratio": 0.08732169506814799,
+      "in50": true,
+      "in90": true,
+      "pit": 0.6202,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-08-11",
+      "anchor": "2026-08-11",
+      "horizon": 4,
+      "horizon_date": "2026-09-06",
+      "metric": "deaths",
+      "actual": 276,
+      "median": 298.0,
+      "log_ratio": -0.07669262078825445,
+      "in50": true,
+      "in90": true,
+      "pit": 0.3984333333333333,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 1,
+      "horizon_date": "2026-08-23",
+      "metric": "cases",
+      "actual": 376,
+      "median": 473.0,
+      "log_ratio": -0.22950624510203843,
+      "in50": false,
+      "in90": false,
+      "pit": 0.028166666666666666,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 1,
+      "horizon_date": "2026-08-23",
+      "metric": "deaths",
+      "actual": 204,
+      "median": 259.0,
+      "log_ratio": -0.2387080678553214,
+      "in50": false,
+      "in90": true,
+      "pit": 0.07853333333333333,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 2,
+      "horizon_date": "2026-08-30",
+      "metric": "cases",
+      "actual": 516,
+      "median": 691.0,
+      "log_ratio": -0.29203305828610715,
+      "in50": false,
+      "in90": false,
+      "pit": 0.0249,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 2,
+      "horizon_date": "2026-08-30",
+      "metric": "deaths",
+      "actual": 270,
+      "median": 380.0,
+      "log_ratio": -0.3417492937220567,
+      "in50": false,
+      "in90": false,
+      "pit": 0.026933333333333333,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 3,
+      "horizon_date": "2026-09-06",
+      "metric": "cases",
+      "actual": 586,
+      "median": 707.0,
+      "log_ratio": -0.18771087631956018,
+      "in50": false,
+      "in90": true,
+      "pit": 0.19146666666666667,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 3,
+      "horizon_date": "2026-09-06",
+      "metric": "deaths",
+      "actual": 276,
+      "median": 390.0,
+      "log_ratio": -0.34574587340654206,
+      "in50": false,
+      "in90": true,
+      "pit": 0.06693333333333333,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 4,
+      "horizon_date": "2026-09-13",
+      "metric": "cases",
+      "actual": 572,
+      "median": 708.0,
+      "log_ratio": -0.21330510231392186,
+      "in50": false,
+      "in90": true,
+      "pit": 0.22243333333333334,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-08-18",
+      "anchor": "2026-08-18",
+      "horizon": 4,
+      "horizon_date": "2026-09-13",
+      "metric": "deaths",
+      "actual": 284,
+      "median": 394.0,
+      "log_ratio": -0.3273766711367277,
+      "in50": false,
+      "in90": true,
+      "pit": 0.1305,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 1,
+      "horizon_date": "2026-08-30",
+      "metric": "cases",
+      "actual": 387,
+      "median": 340.0,
+      "log_ratio": 0.12947907541957468,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8497333333333333,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 1,
+      "horizon_date": "2026-08-30",
+      "metric": "deaths",
+      "actual": 206,
+      "median": 189.0,
+      "log_ratio": 0.08612915372993875,
+      "in50": true,
+      "in90": true,
+      "pit": 0.6985,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 2,
+      "horizon_date": "2026-09-06",
+      "metric": "cases",
+      "actual": 586,
+      "median": 439.0,
+      "log_ratio": 0.2888203765018413,
+      "in50": false,
+      "in90": true,
+      "pit": 0.9418,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 2,
+      "horizon_date": "2026-09-06",
+      "metric": "deaths",
+      "actual": 276,
+      "median": 244.0,
+      "log_ratio": 0.12323264042394806,
+      "in50": true,
+      "in90": true,
+      "pit": 0.7494666666666666,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 3,
+      "horizon_date": "2026-09-13",
+      "metric": "cases",
+      "actual": 572,
+      "median": 403.0,
+      "log_ratio": 0.35020242943311497,
+      "in50": false,
+      "in90": true,
+      "pit": 0.9293,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 3,
+      "horizon_date": "2026-09-13",
+      "metric": "deaths",
+      "actual": 284,
+      "median": 224.0,
+      "log_ratio": 0.23732818630616614,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8396666666666667,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 4,
+      "horizon_date": "2026-09-20",
+      "metric": "cases",
+      "actual": 475,
+      "median": 373.0,
+      "log_ratio": 0.24173638439082565,
+      "in50": false,
+      "in90": true,
+      "pit": 0.7928333333333333,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-08-25",
+      "anchor": "2026-08-25",
+      "horizon": 4,
+      "horizon_date": "2026-09-20",
+      "metric": "deaths",
+      "actual": 222,
+      "median": 206.0,
+      "log_ratio": 0.07480121308269834,
+      "in50": true,
+      "in90": true,
+      "pit": 0.5996333333333334,
+      "days_from_anchor": 26
+    },
+    {
+      "forecast_date": "2026-09-01",
+      "anchor": "2026-09-01",
+      "horizon": 1,
+      "horizon_date": "2026-09-06",
+      "metric": "cases",
+      "actual": 436,
+      "median": 345.0,
+      "log_ratio": 0.23409782631767465,
+      "in50": false,
+      "in90": true,
+      "pit": 0.9457,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-09-01",
+      "anchor": "2026-09-01",
+      "horizon": 1,
+      "horizon_date": "2026-09-06",
+      "metric": "deaths",
+      "actual": 187,
+      "median": 189.0,
+      "log_ratio": -0.010638398205055754,
+      "in50": true,
+      "in90": true,
+      "pit": 0.47906666666666664,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-09-01",
+      "anchor": "2026-09-01",
+      "horizon": 2,
+      "horizon_date": "2026-09-13",
+      "metric": "cases",
+      "actual": 572,
+      "median": 463.0,
+      "log_ratio": 0.21141193729356378,
+      "in50": false,
+      "in90": true,
+      "pit": 0.8971333333333333,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-09-01",
+      "anchor": "2026-09-01",
+      "horizon": 2,
+      "horizon_date": "2026-09-13",
+      "metric": "deaths",
+      "actual": 284,
+      "median": 254.0,
+      "log_ratio": 0.11163997114266946,
+      "in50": true,
+      "in90": true,
+      "pit": 0.7360333333333333,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-09-01",
+      "anchor": "2026-09-01",
+      "horizon": 3,
+      "horizon_date": "2026-09-20",
+      "metric": "cases",
+      "actual": 475,
+      "median": 441.0,
+      "log_ratio": 0.07426992858779523,
+      "in50": true,
+      "in90": true,
+      "pit": 0.6363,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-09-01",
+      "anchor": "2026-09-01",
+      "horizon": 3,
+      "horizon_date": "2026-09-20",
+      "metric": "deaths",
+      "actual": 222,
+      "median": 241.0,
+      "log_ratio": -0.08211955161837561,
+      "in50": true,
+      "in90": true,
+      "pit": 0.3655333333333333,
+      "days_from_anchor": 19
+    },
+    {
+      "forecast_date": "2026-09-08",
+      "anchor": "2026-09-08",
+      "horizon": 1,
+      "horizon_date": "2026-09-13",
+      "metric": "cases",
+      "actual": 415,
+      "median": 414.0,
+      "log_ratio": 0.002412546405383926,
+      "in50": true,
+      "in90": true,
+      "pit": 0.5086,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-09-08",
+      "anchor": "2026-09-08",
+      "horizon": 1,
+      "horizon_date": "2026-09-13",
+      "metric": "deaths",
+      "actual": 200,
+      "median": 211.0,
+      "log_ratio": -0.0535407669280298,
+      "in50": true,
+      "in90": true,
+      "pit": 0.3826,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-09-08",
+      "anchor": "2026-09-08",
+      "horizon": 2,
+      "horizon_date": "2026-09-20",
+      "metric": "cases",
+      "actual": 475,
+      "median": 591.0,
+      "log_ratio": -0.21850121337145695,
+      "in50": false,
+      "in90": true,
+      "pit": 0.07326666666666666,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-09-08",
+      "anchor": "2026-09-08",
+      "horizon": 2,
+      "horizon_date": "2026-09-20",
+      "metric": "deaths",
+      "actual": 222,
+      "median": 302.0,
+      "log_ratio": -0.3077496355025902,
+      "in50": false,
+      "in90": false,
+      "pit": 0.04073333333333334,
+      "days_from_anchor": 12
+    },
+    {
+      "forecast_date": "2026-09-15",
+      "anchor": "2026-09-15",
+      "horizon": 1,
+      "horizon_date": "2026-09-20",
+      "metric": "cases",
+      "actual": 329,
+      "median": 373.0,
+      "log_ratio": -0.12552066887844363,
+      "in50": false,
+      "in90": true,
+      "pit": 0.14676666666666666,
+      "days_from_anchor": 5
+    },
+    {
+      "forecast_date": "2026-09-15",
+      "anchor": "2026-09-15",
+      "horizon": 1,
+      "horizon_date": "2026-09-20",
+      "metric": "deaths",
+      "actual": 155,
+      "median": 186.0,
+      "log_ratio": -0.1823215567939546,
+      "in50": false,
+      "in90": true,
+      "pit": 0.1491,
+      "days_from_anchor": 5
+    }
+  ]
 }

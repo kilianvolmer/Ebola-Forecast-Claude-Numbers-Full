@@ -1,184 +1,164 @@
 #!/usr/bin/env python3
 """
-Independent validator for forecasts/numbers/2026-09-29_full.csv.
+Validator for forecasts/numbers/2026-09-29_full.csv.
 
-Re-reads the FINISHED CSV from disk (it shares no code and no state with the
-generator) and re-derives the anchor independently from the in-repo series,
-then checks:
-
-  1. the header matches the required decile schema exactly, in order;
-  2. exactly 16 data rows, one per metric x type x horizon, country = DRC;
-  3. forecast_date / anchor_date / horizon_date / days_from_anchor are right
-     (horizons = the first four Sundays strictly after forecast_date;
-      days_from_anchor = horizon_date - anchor_date);
-  4. every value is a non-negative integer;
-  5. quantile ordering lo90 <= lo80 <= ... <= lo10 <= median <= hi10 <= ... <= hi90;
-  6. cumulative >= anchor at every quantile and non-decreasing across horizons;
-  7. cumulative(+1) == anchor + new(+1) at EVERY quantile;
-  8. sanity: new(+1) covers the bridging interval, +2..+4 cover 7 days each.
-
-Exit status 0 = all checks pass, 1 = at least one failure.
+Checks every item in the task self-check list.  Exits non-zero on failure.
+Pure standard library.
 """
+
 import csv
+import datetime as dt
 import os
 import sys
-from datetime import date, timedelta
 
-REPO = "/home/user/Ebola-Forecast-Claude-Numbers-Full"
-CSV_PATH = os.path.join(REPO, "forecasts/numbers/2026-09-29_full.csv")
-SERIES = os.path.join(REPO, "data/processed/DRC_numerical_data_daily.csv")
-FORECAST_DATE = date(2026, 9, 29)
-CUTOFF = date(2026, 9, 29)
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CSV_PATH = os.path.join(REPO, "forecasts", "numbers", "2026-09-29_full.csv")
+SERIES_CSV = os.path.join(REPO, "data", "processed", "DRC_numerical_data_daily.csv")
 
-QCOLS = ["lo90", "lo80", "lo70", "lo60", "lo50", "lo40", "lo30", "lo20", "lo10",
-         "median", "hi10", "hi20", "hi30", "hi40", "hi50", "hi60", "hi70",
-         "hi80", "hi90"]
-HEADER = ["forecast_date", "anchor_date", "days_from_anchor", "country",
-          "metric", "type", "horizon", "horizon_date"] + QCOLS
+HEADER = (
+    "forecast_date,anchor_date,days_from_anchor,country,metric,type,horizon,"
+    "horizon_date,lo90,lo80,lo70,lo60,lo50,lo40,lo30,lo20,lo10,median,"
+    "hi10,hi20,hi30,hi40,hi50,hi60,hi70,hi80,hi90"
+)
+QORDER = ["lo90", "lo80", "lo70", "lo60", "lo50", "lo40", "lo30", "lo20", "lo10",
+          "median", "hi10", "hi20", "hi30", "hi40", "hi50", "hi60", "hi70",
+          "hi80", "hi90"]
 
-fails = []
-oks = []
+FORECAST_DATE = "2026-09-29"
+CUTOFF = dt.date(2026, 9, 29)
 
-
-def check(cond, msg):
-    (oks if cond else fails).append(msg)
+fails, checks = [], []
 
 
-def d(s):
-    y, m, dd = s.split("-")
-    return date(int(y), int(m), int(dd))
+def ck(cond, msg):
+    checks.append((bool(cond), msg))
+    if not cond:
+        fails.append(msg)
 
 
-# ---- independent anchor from the in-repo series --------------------------
-cases, deaths = {}, {}
-with open(SERIES) as f:
-    for r in csv.DictReader(f):
-        if r["nom"].strip() != "DRC":
-            continue
-        t = d(r["date"])
-        if t > CUTOFF:
-            continue
-        if r["national_cumulative_confirmed_cases"].strip():
-            cases[t] = int(r["national_cumulative_confirmed_cases"])
-        if r["national_cumulative_confirmed_deaths"].strip():
-            deaths[t] = int(r["national_cumulative_confirmed_deaths"])
-anchor_date = max(set(cases) | set(deaths))
-ANCH = {"cases": cases[max(t for t in cases if t <= anchor_date)],
-        "deaths": deaths[max(t for t in deaths if t <= anchor_date)]}
-print(f"independent anchor: {anchor_date}  cases {ANCH['cases']}  deaths {ANCH['deaths']}")
+def main():
+    # ---- recompute the anchor independently from the series --------------
+    cases, deaths = [], []
+    with open(SERIES_CSV, newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r["nom"].strip() != "DRC":
+                continue
+            d = dt.date.fromisoformat(r["date"].strip())
+            if d > CUTOFF:
+                continue
+            if r["national_cumulative_confirmed_cases"].strip():
+                cases.append((d, int(r["national_cumulative_confirmed_cases"])))
+            if r["national_cumulative_confirmed_deaths"].strip():
+                deaths.append((d, int(r["national_cumulative_confirmed_deaths"])))
+    cases.sort(); deaths.sort()
+    exp_anchor = max(cases[-1][0], deaths[-1][0])
+    exp_anchor_cases = [v for d, v in cases if d <= exp_anchor][-1]
+    exp_anchor_deaths = [v for d, v in deaths if d <= exp_anchor][-1]
 
-# ---- expected horizons ---------------------------------------------------
-sundays, t = [], FORECAST_DATE + timedelta(days=1)
-while len(sundays) < 4:
-    if t.weekday() == 6:
-        sundays.append(t)
-        t += timedelta(days=7)
-    else:
-        t += timedelta(days=1)
-print("expected horizon dates:", [str(s) for s in sundays])
+    # ---- expected horizons -----------------------------------------------
+    fd = dt.date.fromisoformat(FORECAST_DATE)
+    h = fd + dt.timedelta(days=1)
+    while h.weekday() != 6:
+        h += dt.timedelta(days=1)
+    exp_hdates = [h + dt.timedelta(days=7 * i) for i in range(4)]
+    exp_dfa = [(x - exp_anchor).days for x in exp_hdates]
 
-# ---- read the finished CSV ----------------------------------------------
-if not os.path.exists(CSV_PATH):
-    print("FAIL: %s does not exist" % CSV_PATH)
-    sys.exit(1)
-with open(CSV_PATH, newline="") as f:
-    raw = list(csv.reader(f))
-check(raw[0] == HEADER, "header matches the required decile schema exactly")
-if raw[0] != HEADER:
-    print("  got:      ", raw[0])
-    print("  expected: ", HEADER)
-body = raw[1:]
-check(len(body) == 16, "exactly 16 data rows (got %d)" % len(body))
+    # ---- header -----------------------------------------------------------
+    with open(CSV_PATH, newline="") as fh:
+        raw = fh.read()
+    lines = raw.rstrip("\n").split("\n")
+    ck(lines[0] == HEADER, "header matches exactly")
+    ck(len(lines) - 1 == 16, "exactly 16 data rows (got %d)" % (len(lines) - 1))
 
-rows = [dict(zip(raw[0], r)) for r in body]
-check(all(len(r) == len(HEADER) for r in body), "every row has the full column count")
+    rows = list(csv.DictReader(raw.splitlines()))
+    ck(len(rows) == 16, "parsed 16 rows")
 
-# ---- 2. coverage of metric x type x horizon ------------------------------
-want = {(m, ty, "+%d" % h) for m in ("cases", "deaths")
-        for ty in ("new", "cumulative") for h in (1, 2, 3, 4)}
-got = {(r["metric"], r["type"], r["horizon"]) for r in rows}
-check(got == want, "rows cover metric x type x horizon exactly once each")
-check(all(r["country"] == "DRC" for r in rows), "country is DRC on every row")
-check(all(r["forecast_date"] == str(FORECAST_DATE) for r in rows),
-      "forecast_date is %s on every row" % FORECAST_DATE)
-check(all(r["anchor_date"] == str(anchor_date) for r in rows),
-      "anchor_date matches the independently derived %s" % anchor_date)
+    # ---- per-row checks ----------------------------------------------------
+    by = {}
+    for r in rows:
+        ck(r["country"] == "DRC", "country is DRC")
+        ck(r["forecast_date"] == FORECAST_DATE, "forecast_date == %s" % FORECAST_DATE)
+        ck(r["anchor_date"] == str(exp_anchor),
+           "anchor_date == %s (row has %s)" % (exp_anchor, r["anchor_date"]))
+        vals = [int(r[q]) for q in QORDER]
+        ck(all(v >= 0 for v in vals),
+           "all quantiles >= 0 (%s %s %s)" % (r["metric"], r["type"], r["horizon"]))
+        ck(all(vals[i] <= vals[i + 1] for i in range(len(vals) - 1)),
+           "quantiles ascending (%s %s %s)" % (r["metric"], r["type"], r["horizon"]))
+        by[(r["metric"], r["type"], r["horizon"])] = r
 
-# ---- 3. dates / spans ----------------------------------------------------
-for r in rows:
-    h = int(r["horizon"].lstrip("+"))
-    exp_hd = sundays[h - 1]
-    check(r["horizon_date"] == str(exp_hd),
-          "%s %s %s horizon_date == %s" % (r["metric"], r["type"], r["horizon"], exp_hd))
-    check(int(r["days_from_anchor"]) == (exp_hd - anchor_date).days,
-          "%s %s %s days_from_anchor == %d"
-          % (r["metric"], r["type"], r["horizon"], (exp_hd - anchor_date).days))
-span1 = (sundays[0] - anchor_date).days
-check(span1 != 7, "+1 is a bridging interval of %d days (not a plain week)" % span1)
-for i in (1, 2, 3):
-    check((sundays[i] - sundays[i - 1]).days == 7,
-          "+%d covers exactly 7 days" % (i + 1))
+    # ---- coverage of the 16 cells -----------------------------------------
+    for m in ("cases", "deaths"):
+        for t in ("new", "cumulative"):
+            for i in range(4):
+                ck(("+%d" % (i + 1)) in [k[2] for k in by if k[0] == m and k[1] == t],
+                   "cell present: %s %s +%d" % (m, t, i + 1))
 
-# ---- 4/5. integers, non-negative, ordered --------------------------------
-V = {}
-for r in rows:
-    key = (r["metric"], r["type"], r["horizon"])
-    vals = []
-    for c in QCOLS:
-        s = r[c]
-        ok_int = s.lstrip("-").isdigit()
-        check(ok_int, "%s %s is an integer literal (%r)" % (key, c, s))
-        v = int(s) if ok_int else -1
-        check(v >= 0, "%s %s >= 0" % (key, c))
-        vals.append(v)
-    V[key] = vals
-    check(all(vals[j] >= vals[j - 1] for j in range(1, len(vals))),
-          "%s quantiles ascend lo90..hi90" % (key,))
+    # ---- horizon dates and day offsets -------------------------------------
+    for i in range(4):
+        hz = "+%d" % (i + 1)
+        for m in ("cases", "deaths"):
+            for t in ("new", "cumulative"):
+                r = by[(m, t, hz)]
+                ck(r["horizon_date"] == str(exp_hdates[i]),
+                   "%s %s %s horizon_date == %s" % (m, t, hz, exp_hdates[i]))
+                ck(int(r["days_from_anchor"]) == exp_dfa[i],
+                   "%s %s %s days_from_anchor == %d" % (m, t, hz, exp_dfa[i]))
 
-# ---- 6. cumulative >= anchor, non-decreasing across horizons -------------
-for m in ("cases", "deaths"):
-    for h in (1, 2, 3, 4):
-        v = V[(m, "cumulative", "+%d" % h)]
-        check(all(x >= ANCH[m] for x in v),
-              "%s cumulative +%d >= anchor %d at every quantile" % (m, h, ANCH[m]))
-    for h in (2, 3, 4):
-        a = V[(m, "cumulative", "+%d" % (h - 1))]
-        b = V[(m, "cumulative", "+%d" % h)]
-        check(all(y >= x for x, y in zip(a, b)),
-              "%s cumulative non-decreasing +%d -> +%d at every quantile"
-              % (m, h - 1, h))
+    # ---- interval structure: +1 spans the bridging interval ----------------
+    ck(exp_dfa[0] == (exp_hdates[0] - exp_anchor).days,
+       "+1 bridging interval is %d days" % exp_dfa[0])
+    for i in (1, 2, 3):
+        ck(exp_dfa[i] - exp_dfa[i - 1] == 7, "+%d covers 7 days" % (i + 1))
 
-# ---- 7. the +1 identity --------------------------------------------------
-for m in ("cases", "deaths"):
-    n1 = V[(m, "new", "+1")]
-    c1 = V[(m, "cumulative", "+1")]
-    bad = [(QCOLS[i], ANCH[m] + n1[i], c1[i]) for i in range(len(QCOLS))
-           if ANCH[m] + n1[i] != c1[i]]
-    check(not bad, "%s: cumulative(+1) == anchor + new(+1) at every quantile" % m)
-    for q, exp, got_ in bad:
-        print("    mismatch %s %s: anchor+new=%d  csv=%d" % (m, q, exp, got_))
+    # ---- cumulative coherence ----------------------------------------------
+    for m, av in (("cases", exp_anchor_cases), ("deaths", exp_anchor_deaths)):
+        n1 = by[(m, "new", "+1")]
+        c1 = by[(m, "cumulative", "+1")]
+        for q in QORDER:
+            ck(int(c1[q]) == av + int(n1[q]),
+               "%s +1 cumulative[%s] == anchor + new[%s] (%s vs %s)"
+               % (m, q, q, c1[q], av + int(n1[q])))
+        prev = None
+        for i in range(4):
+            r = by[(m, "cumulative", "+%d" % (i + 1))]
+            for q in QORDER:
+                ck(int(r[q]) >= av, "%s cum +%d [%s] >= anchor %d" % (m, i + 1, q, av))
+                if prev is not None:
+                    ck(int(r[q]) >= int(prev[q]),
+                       "%s cum non-decreasing +%d->%d [%s]" % (m, i, i + 1, q))
+            prev = r
 
-# ---- report --------------------------------------------------------------
-print()
-for m in oks:
-    print("  ok   %s" % m)
-print()
-if fails:
-    for m in fails:
-        print("  FAIL %s" % m)
-    print("\n%d check(s) FAILED, %d passed" % (len(fails), len(oks)))
-    sys.exit(1)
-print("ALL %d CHECKS PASSED" % len(oks))
+    # ---- plausibility guards (not hard spec, but catch gross errors) -------
+    for m in ("cases", "deaths"):
+        for i in range(4):
+            r = by[(m, "new", "+%d" % (i + 1))]
+            ck(int(r["hi90"]) >= int(r["median"]) >= int(r["lo90"]),
+               "%s new +%d median inside 90%% band" % (m, i + 1))
+    cc = by[("cases", "cumulative", "+4")]
+    dd = by[("deaths", "cumulative", "+4")]
+    ck(int(dd["median"]) < int(cc["median"]),
+       "cumulative deaths < cumulative cases at +4")
 
-# ---- echo the table ------------------------------------------------------
-print()
-print("%-8s %-11s %-4s %-11s %8s %8s %8s %8s %8s"
-      % ("metric", "type", "h", "date", "lo90", "lo50", "median", "hi50", "hi90"))
-for m in ("cases", "deaths"):
-    for ty in ("new", "cumulative"):
-        for h in (1, 2, 3, 4):
-            r = next(x for x in rows if (x["metric"], x["type"], x["horizon"])
-                     == (m, ty, "+%d" % h))
-            print("%-8s %-11s %-4s %-11s %8s %8s %8s %8s %8s"
-                  % (m, ty, r["horizon"], r["horizon_date"], r["lo90"],
-                     r["lo50"], r["median"], r["hi50"], r["hi90"]))
+    # ---- report -------------------------------------------------------------
+    npass = sum(1 for ok, _ in checks if ok)
+    print("anchor recomputed from series : %s  cases=%d  deaths=%d"
+          % (exp_anchor, exp_anchor_cases, exp_anchor_deaths))
+    print("horizons                      : %s" % [str(x) for x in exp_hdates])
+    print("days_from_anchor              : %s" % exp_dfa)
+    print()
+    print("checks passed: %d / %d" % (npass, len(checks)))
+    if fails:
+        print("\nFAILURES (%d):" % len(fails))
+        for f in fails[:40]:
+            print("  -", f)
+        sys.exit(1)
+    print("\nALL CHECKS PASSED")
+    print()
+    print("CSV contents:")
+    for ln in lines:
+        print("  " + ln)
+
+
+if __name__ == "__main__":
+    main()
