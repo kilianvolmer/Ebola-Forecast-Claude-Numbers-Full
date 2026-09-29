@@ -59,7 +59,12 @@ Every current-outbreak number in this document and in the CSV traces to a file u
 - **Last week's pre-registered revision check resolved cleanly on the values.** The mirror advanced to 2026-09-21 and agrees with the CSV at that date on all four live channels. The 2026-09-17 and 2026-09-18 fallback values (7,541 / 7,614 and 3,639 / 3,676) were not revised and generated no conflict.
 - **But a new supersession appeared** (2026-09-22, N°131) — see §5.
 
-**De-spiking.** Symmetric ±5-day median baseline, ×2 threshold, excess redistributed over the preceding 7 days. The only event of consequence remains **2026-07-22** (excess 294.8 cases / 199.0 deaths), now **nine weeks** before the anchor and inside no window used for the current read. `despike_identical_since_2026_08_02 = True` for both metrics: **from 2026-08-02 onward the de-spiked and raw series are identical**, so nothing below depends on de-spiking.
+**De-spiking, and a right-edge event that matters.** Symmetric ±5-day median baseline, ×2 threshold, excess redistributed over the preceding 7 days.
+
+- **Cases:** `despike_identical_since_2026_08_02 = True`. The last case de-spike event is **2026-07-22** (excess 294.8), nine weeks before the anchor. **No case figure or estimator anywhere below depends on de-spiking** — the sensitivity run in §3.10 reproduces every case fit, Rt and change-point identically on the raw series.
+- **Deaths:** `despike_identical_since_2026_08_02 = **False**`. **The de-spiker fires on the anchor day itself**: 2026-09-26 reports **49** deaths against a ±5-day median baseline of **20**, after 33, 27, 20, 20, 34, 19. The excess of 29 is pushed back over the preceding seven days (+4.14/day). This is a **right-edge intervention** and it makes the daily-resolution death estimators look steeper than the raw data do. It is quantified in **§3.10** and priced in by adjustment **§6.3(f)**.
+
+Nothing in the weekly block tables, the span arithmetic, `d_ref` or the week/fortnight tests is affected, because all of those are differences of dated **cumulative** values and never touch the reconstructed daily grid.
 
 ### 1.2 Non-actionable forecast context from the web (all accessed 2026-09-29, all published ≤ the cutoff)
 
@@ -131,7 +136,7 @@ This is the crucial framing change from the runs of July and August, and it must
 
 The current regime for **both** metrics is a **decline**. Therefore:
 
-- **`continued_trend`** = *the established decline keeps running at about its present pace.* For cases that is a weekly factor within ±0.09 log of `d_ref` = −0.1296, i.e. **×0.803 to ×0.961 per week** ("still falling between 4 % and 20 % a week"). For deaths the band around `d_ref` = −0.1034 is **×0.825 to ×0.987**.
+- **`continued_trend`** = *the established decline keeps running at about its present pace.* For cases that is a weekly factor within ±0.09 log of `d_ref` = −0.1296, i.e. **×0.803 to ×0.961 per week** ("still falling between 4 % and 20 % a week"). For deaths the band around `d_ref` = −0.1034 is **×0.824 to ×0.987**.
 - **`plateau`** = *the decline stalls; incidence has levelled off relative to now.* On a falling curve this is an **upward** deviation from the continuation path that stops short of renewed growth. It is also where bounded transient corrections land — a one-week bump that reverts, or a bounded death-recording catch-up — because both net to "about where we are".
 - **`peak_decline`** = *a clear, sustained steepening of the descent beyond the present pace* (cases: faster than ×0.803/week, ≈ −20 %/week or steeper). The peak itself is already behind the curve — the trailing-7 maximum was 93.0/day for the week ending 2026-08-15 — so "peak followed by sustained decline" describes the **present** state and is filed under `continued_trend`; `peak_decline` is reserved for a further substantial downward break.
 - **`reacceleration`** = *incidence turns back up*: the reported curve is growing again at ≥ +6 %/week at the horizon endpoint **and** that is a substantial upward change against `d_ref`. No requirement is placed on the level — on a falling curve a genuine turn-up can occur well below today's level, and the task's wording is "growth rises markedly … renewed sustained transmission".
@@ -237,7 +242,7 @@ Seven views of the weekly log-growth, median taken (unchanged estimator):
 | cases | 1 w −0.1781, 2 w −0.2057, 3 w −0.1181, 4 w −0.0721, 3-block −0.2057, 4-block −0.1296, 5-block −0.0753 | **−0.1296 (×0.8784)** | 0.0570 |
 | deaths | 1 w −0.1034, 2 w −0.1978, 3 w −0.0892, 4 w −0.0716, 3-block −0.1978, 4-block −0.1095, 5-block −0.0737 | **−0.1034 (×0.9018)** | 0.0546 |
 
-So: **cases declining 12.2 %/week** (R_WL = 0.784 at the 21-day fit; halving time ln 0.5 / ln 0.8784 = **5.3 weeks**), **deaths declining 9.8 %/week** (halving time **6.8 weeks**). **All seven case views and all seven death views are negative** — the first run in which that is true for both metrics. Last week five of seven case views were negative and two positive.
+So: **cases declining 12.2 %/week** — `d_ref` = −0.1296 log/week is r = −0.01851/day, giving **R_WL = (1 + r/b)^a = 0.741** and `exp(14r)` = 0.771, halving time ln 0.5 / ln 0.8784 = **5.3 weeks** — and **deaths declining 9.8 %/week** (r = −0.01477/day, R_WL = 0.789, halving time **6.7 weeks**). **All seven case views and all seven death views are negative** — the first run in which that is true for both metrics. Last week five of seven case views were negative and two positive.
 
 Two honest caveats that shape §6:
 
@@ -272,7 +277,9 @@ Log-linear fits on de-spiked daily incidence, windows ending at the anchor; Pois
 | **28 d** | **×0.888 [0.831, 0.948]** | 1.46 | 0.760 | 0.788 | ×0.885 |
 | **35 d** | **×0.929 [0.886, 0.974]** | 1.53 | 0.847 | 0.863 | ×0.923 |
 
-**Reading.** *Every* window from 14 days out is below 1 for both metrics, and **three case windows and four death windows have intervals entirely below 1.** Last week only a single case window (10 d) was significant and the 28-day fit was still **above** 1 at ×1.017 — it is now ×0.899 with an interval that excludes 1. The 7-day case fit (×1.340) is the one contrary reading and it is pure noise: φ = 3.64 on seven points whose last value (78 on 2026-09-26) is the week's maximum; its interval spans 0.69–2.59 and carries no information.
+(Death fits are on the **de-spiked** series, i.e. with the 2026-09-26 batch of 49 removed to a baseline of 20; §3.10 gives the raw-series versions, which are materially weaker for deaths and identical for cases.)
+
+**Reading.** *Every* window from 14 days out is below 1 for both metrics, and **three case windows and four death windows have intervals entirely below 1** (on the raw death series, three: the 14-day death fit loses significance, §3.10). Last week only a single case window (10 d) was significant and the 28-day fit was still **above** 1 at ×1.017 — it is now ×0.899 with an interval that excludes 1. The 7-day case fit (×1.340) is the one contrary reading and it is pure noise: φ = 3.64 on seven points whose last value (78 on 2026-09-26) is the week's maximum; its interval spans 0.69–2.59 and carries no information.
 
 **Generation-interval justification.** Both `R_WL` and `exp(14r)` are tabulated. `R_WL = (1 + r/b)^a` uses the gamma EVD generation interval with mean 15.3 d and SD 9.3 d (WHO Ebola Response Team 2014), which is the standard EVD estimate and is used unchanged in every prior run in this repository so the Rt series stays comparable. The simpler `exp(14r)` proxy — a fixed 14-day generation time — is shown alongside and differs by at most 0.06 over the whole ladder, so no conclusion below depends on the choice.
 
@@ -305,6 +312,8 @@ Binary segmentation on log de-spiked daily incidence, clean window 2026-08-15 �
 | deaths | 14 | **2026-09-05** | ×0.879 → **×0.807** | 7.06 | 0.0024 | **0.036** (15 splits) |
 
 **This is the first change-point in the history of this forecast series to survive Bonferroni correction.** The same date, 2026-09-02, was located last week with raw p = 0.0395 and Bonferroni 0.59–1.00; one more week of data has taken the raw p to **0.0031** and the corrected p at minseg 14 to **0.047**. The date is stable across all three minimum segment lengths for both metrics. Forcing the split one week later, at 2026-09-12, gives ×0.989 → **×0.850**/week for cases and ×0.946 → **×0.810** for deaths — the break is real wherever in that fortnight it is placed.
+
+**Robustness to the right-edge de-spike (§3.10).** On the **raw** daily series the **case** change-point is *identical* — 2026-09-02, ×0.911 → ×0.845, raw p 0.0031, Bonferroni 0.047–0.085. The **death** change-point is **not**: it moves to 2026-09-04 with ×0.864 → ×0.832, raw p 0.0332 and Bonferroni **0.498–0.897**, i.e. not significant. **The Bonferroni-significant break is a case-series result; the death break is suggestive only.** Every statement below about "the change-point" refers to the case series.
 
 **Detection-delay context.** Johnson & Pedersen (2025) put the median detection delay at **17 days** for a 0.8 posterior threshold with 1 % false detections, and **28 days** at 0.99 for 0.5 %. The 2026-09-02 case change-point is **24 days** old at the anchor and **27** at `forecast_date`; it reaches the 28-day / 0.5 % mark on **2026-09-30**, the day after this forecast is issued. Last week's 2026-08-22 change-point reached that mark and **failed** it, collapsing from ×1.112 to ×1.019/week. This one is on course to pass. That asymmetry — one candidate break failed its confirmation test, the next is passing — is the strongest single reason to file with more conviction this week than last.
 
@@ -350,7 +359,24 @@ A week ago the same table read **−20 % to −22 %** and this document conclude
 - **Recoveries**: 23.57/day (week to 09-15) → **25.00**/day (week to 09-22), up from the 21.6/day trough flagged last week. Recoveries recovering while deaths keep falling is the *genuine-mortality-decline* reading, not the recording reading.
 - **Incremental deaths/case**: 0.475 (week to 09-19) → **0.511** (week to 09-26), moving back toward the historical 0.489 rather than away from it.
 
+**The counter-evidence: the anchor day is itself a batch.** 2026-09-26 reports **49** deaths after 33, 27, 20, 20, 34, 19 — 2.45× the ±5-day median baseline of 20, and the only de-spike event in either series since 2026-07-22 (§1.1). A large right-edge death day after a run of small ones is the classic **death-backfill** signature. It cuts two ways and **both point away from a steepening death decline**: if 49 is a recording batch, further batches would flatten the reported death curve toward `plateau`; if 49 is genuine, the underlying death decline is shallower than the de-spiked daily estimators say. Either way it is the single best argument against filing death `peak_decline` as high as the raw simulation does, and it is why adjustment §6.3(f) exists.
+
 **Conclusion.** A bounded death-recording catch-up remains possible and is modelled (`CATCHUP_P = 0.40`, magnitude `U(0, 0.12)` in log level, decaying 0.45/0.30/0.17/0.08 across +1..+4), but it is **smaller than last week's** and it is no longer the dominant reading of the death series. The dominant reading is that **deaths are genuinely declining and have further to fall**, because the case decline that drives them is steeper and has not yet propagated.
+
+### 3.10 De-spike sensitivity — the death read is the fragile one
+
+Because the de-spiker fires on the anchor day for deaths (§1.1), every daily-resolution estimator was recomputed on the **raw** series (`DESPIKE_SENS=1 python3 reasoning/code/turning_point_analysis_2026-09-29.py`):
+
+| estimator | cases, de-spiked | cases, **raw** | deaths, de-spiked | deaths, **raw** |
+|---|---|---|---|---|
+| 14-day fit | ×0.894 [0.735, 1.088] | **identical** | ×0.833 [0.706, **0.983**] | **×0.937 [0.725, 1.212]** — not significant |
+| 21-day fit | ×0.842 [0.767, 0.924] | **identical** | ×0.804 [0.738, 0.875] | ×0.829 [0.737, 0.932] |
+| 28-day fit | ×0.899 [0.845, 0.956] | **identical** | ×0.888 [0.831, 0.948] | ×0.899 [0.830, 0.974] |
+| 35-day fit | ×0.943 [0.901, 0.987] | **identical** | ×0.929 [0.886, 0.974] | ×0.935 [0.885, 0.987] |
+| Rt at anchor | 0.783 [0.732, 0.836], P(R>1) = 0.000 | **0.783 [0.732, 0.836], 0.000** | 0.774 [0.702, 0.849], 0.000 | **0.777 [0.705, 0.852], 0.000** |
+| change-point | 2026-09-02, ×0.911 → ×0.845, p_bonf **0.047**–0.085 | **identical** | 2026-09-05, ×0.879 → ×0.807, p_bonf **0.036**–0.065 | 2026-09-04, ×0.864 → ×0.832, p_bonf **0.498–0.897** |
+
+**Conclusion.** **The case read is completely robust** — every case estimator is identical on raw and de-spiked data, so the Bonferroni-significant 2026-09-02 break, the three significant fit windows and Rt = 0.783 owe nothing to the de-spiker. **The death read is partly de-spiker-dependent**: the 14-day death fit's significance and the death change-point's Bonferroni significance both disappear on raw data, while the death **Rt (0.777 vs 0.774) and the 21-, 28- and 35-day fits survive intact**. The death decline is therefore real, but its *steepness* is less certain than the de-spiked table alone implies — which is exactly what adjustment §6.3(f) encodes.
 
 ---
 
@@ -434,13 +460,14 @@ These are **not** hand-typed target values. Each is a transfer of a documented *
 | **(b)** `F_RE_NOISE` | **0.18** | 18 % of `reacceleration` → `plateau` | The classifier reads a single reported week, but the task's `reacceleration` is "growth rises markedly … renewed **sustained** transmission". With Rt 0.783 (P(R>1) = 0.000), three GLM windows entirely below 1, a Bonferroni-significant downward change-point and a fortnight test at p = 6 × 10⁻⁷, a share of the simulator's one-week up-excursions is reporting noise rather than a turn; a bump that reverts nets to `plateau`. |
 | **(c)** `F_PD_ARTIFACT` | **0.10** | 10 % of `peak_decline` → `plateau` | The §5 revision risk: five fallback rows, the re-issued sitrep N°131, the 2026-09-23 grid change, ECDC's "continuous review and harmonisation". A wholesale upward revision converts an apparent steepening into a plateau. Note it moves to `plateau`, **not** to `continued_trend`, because a revision shallows the slope rather than restoring the old one. |
 | **(d)** `F_DEATH_PD_DREF` | **0.13** (deaths only) | 13 % of `peak_decline` → `continued_trend` | The death `d_ref` (−0.1034) is the **shallowest** of its seven views; the 2-week span and 3-block slope both say −0.1978 and the post-change-point median says −0.1095. Anchoring `continued_trend` on the shallowest view mechanically inflates `peak_decline`. The size is taken from the alternative-`d_ref` sweep, where a −0.1978 anchor moves death `peak_decline` at +1 from 0.41 to roughly 0.15. |
+| **(f)** `F_DEATH_BATCH` | **0.12** (deaths only) | 12 % of `peak_decline` → `plateau` | **The anchor day is itself a de-spike-flagged death batch** (2026-09-26: 49 against a ±5-day baseline of 20, after 33, 27, 20, 20, 34, 19 — §3.9). A right-edge batch is the classic death-backfill signature and points away from a steepening decline either way: a recurring batch flattens the reported curve, and a genuine 49 means the underlying decline is shallower than the de-spiked estimators say. §3.10 confirms the death read is the de-spiker-dependent one (raw 14-day fit loses significance; raw death change-point falls to Bonferroni 0.50–0.90) while every case estimator is unchanged. |
 | **(e)** `F_DECEL` | **0.00, 0.05, 0.09, 0.12** at +1..+4 | that fraction of `continued_trend` → `plateau` | `d_ref` is already ×0.878/week. EVD tails are long and asymmetric (Frieden et al. 2016) and epidemic curves in this setting decelerate sub-exponentially (Chowell et al. 2016); asynchronous sub-epidemics in newly affected areas arrest an aggregate decline (Chowell et al. 2022) — and WHO DON 618 records exactly that, two new health zones and renewed Tshopo transmission. The simulator's mean reversion is weak (drift only +0.06 log/week by +4), so it under-weights this. **Zero at +1**: four weeks is the timescale on which a steep decline shallows; eight days is not. |
 
 **Worked example — cases, +4.** Base (0.415, 0.211, 0.172, 0.202) for (CT, PL, PD, RE).
 (a) not applied at +4.
 (b) 0.18 × 0.202 = 0.036 moves RE → PL: (0.415, 0.247, 0.172, 0.166).
 (c) 0.10 × 0.172 = 0.017 moves PD → PL: (0.415, 0.264, 0.155, 0.166).
-(d) cases only — not applied.
+(d), (f) cases only — not applied.
 (e) 0.12 × 0.415 = 0.050 moves CT → PL: (0.365, 0.314, 0.155, 0.166).
 Rounded and made coherent: **CT 0.37, PL 0.31, PD 0.15, RE 0.17; `any_substantial_change` = 0.31 + 0.15 + 0.17 = 0.63 = 1 − 0.37.** ✔
 
@@ -449,8 +476,11 @@ Rounded and made coherent: **CT 0.37, PL 0.31, PD 0.15, RE 0.17; `any_substantia
 (b) 0.18 × 0.080 = 0.014 moves RE → PL: (0.425, 0.102, 0.409, 0.066).
 (c) 0.10 × 0.409 = 0.041 moves PD → PL: (0.425, 0.143, 0.368, 0.066).
 (d) 0.13 × 0.368 = 0.048 moves PD → CT: (0.473, 0.143, 0.320, 0.066).
+(f) 0.12 × 0.320 = 0.038 moves PD → PL: (0.473, 0.181, 0.282, 0.066).
 (e) zero at +1.
-Rounded: **CT 0.47, PL 0.14, PD 0.32, RE 0.07; `any` = 0.53.** ✔
+Rounded: **CT 0.47, PL 0.18, PD 0.28, RE 0.07; `any` = 0.53.** ✔
+
+The order is fixed as (a) → (b) → (c) → (d) → (f) → (e) and is executed in that order by `adjust()`. It matters only mildly (each transfer is a fraction of the *current* value), and the full per-cell ledger is printed on every run and stored in `_turning_point_sim_2026-09-29.json → adjustment_log`.
 
 ### 6.4 Sensitivity
 
@@ -503,10 +533,10 @@ Alternative `d_ref` (the estimator's own seven views plus a break-aware variant)
 
 | horizon | continued_trend | plateau | peak_decline | reacceleration | **any_substantial_change** |
 |---|---|---|---|---|---|
-| +1 (2026-10-04) | **0.47** | 0.14 | 0.32 | 0.07 | **0.53** |
-| +2 (2026-10-11) | **0.42** | 0.19 | 0.28 | 0.11 | **0.58** |
-| +3 (2026-10-18) | **0.39** | 0.23 | 0.22 | 0.16 | **0.61** |
-| +4 (2026-10-25) | **0.37** | 0.26 | 0.19 | 0.18 | **0.63** |
+| +1 (2026-10-04) | **0.47** | 0.18 | 0.28 | 0.07 | **0.53** |
+| +2 (2026-10-11) | **0.42** | 0.23 | 0.24 | 0.11 | **0.58** |
+| +3 (2026-10-18) | **0.39** | 0.26 | 0.19 | 0.16 | **0.61** |
+| +4 (2026-10-25) | **0.37** | 0.28 | 0.17 | 0.18 | **0.63** |
 
 ### 6.6 Balance of forces
 
