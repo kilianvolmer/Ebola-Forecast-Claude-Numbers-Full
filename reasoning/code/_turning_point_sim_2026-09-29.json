@@ -2079,7 +2079,8 @@
    0.05,
    0.09,
    0.12
-  ]
+  ],
+  "F_DEATH_BATCH": 0.12
  },
  "adjustment_log": [
   {
@@ -2235,6 +2236,14 @@
    "horizon": "+1"
   },
   {
+   "tag": "f_death_batch",
+   "src": "peak_decline",
+   "dst": "plateau",
+   "amount": 0.0384,
+   "metric": "deaths",
+   "horizon": "+1"
+  },
+  {
    "tag": "e_decel",
    "src": "continued_trend",
    "dst": "plateau",
@@ -2263,6 +2272,14 @@
    "src": "peak_decline",
    "dst": "continued_trend",
    "amount": 0.0414,
+   "metric": "deaths",
+   "horizon": "+2"
+  },
+  {
+   "tag": "f_death_batch",
+   "src": "peak_decline",
+   "dst": "plateau",
+   "amount": 0.0333,
    "metric": "deaths",
    "horizon": "+2"
   },
@@ -2299,6 +2316,14 @@
    "horizon": "+3"
   },
   {
+   "tag": "f_death_batch",
+   "src": "peak_decline",
+   "dst": "plateau",
+   "amount": 0.0264,
+   "metric": "deaths",
+   "horizon": "+3"
+  },
+  {
    "tag": "e_decel",
    "src": "continued_trend",
    "dst": "plateau",
@@ -2327,6 +2352,14 @@
    "src": "peak_decline",
    "dst": "continued_trend",
    "amount": 0.0286,
+   "metric": "deaths",
+   "horizon": "+4"
+  },
+  {
+   "tag": "f_death_batch",
+   "src": "peak_decline",
+   "dst": "plateau",
+   "amount": 0.023,
    "metric": "deaths",
    "horizon": "+4"
   },
@@ -2373,29 +2406,29 @@
   "deaths": [
    {
     "continued_trend": 0.47,
-    "plateau": 0.14,
-    "peak_decline": 0.32,
+    "plateau": 0.18,
+    "peak_decline": 0.28,
     "reacceleration": 0.07,
     "any_substantial_change": 0.53
    },
    {
     "continued_trend": 0.42,
-    "plateau": 0.19,
-    "peak_decline": 0.28,
+    "plateau": 0.23,
+    "peak_decline": 0.24,
     "reacceleration": 0.11,
     "any_substantial_change": 0.58
    },
    {
     "continued_trend": 0.39,
-    "plateau": 0.23,
-    "peak_decline": 0.22,
+    "plateau": 0.26,
+    "peak_decline": 0.19,
     "reacceleration": 0.16,
     "any_substantial_change": 0.61
    },
    {
     "continued_trend": 0.37,
-    "plateau": 0.26,
-    "peak_decline": 0.19,
+    "plateau": 0.28,
+    "peak_decline": 0.17,
     "reacceleration": 0.18,
     "any_substantial_change": 0.63
    }

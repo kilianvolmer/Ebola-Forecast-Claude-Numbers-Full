@@ -214,6 +214,20 @@ ADJ = dict(
     # of `continued_trend` is moved to `plateau`.  Zero at +1: four weeks is
     # the timescale on which a decline shallows, eight days is not.
     F_DECEL=(0.00, 0.05, 0.09, 0.12),
+
+    # (f) Deaths only: right-edge death-batch discount.  The +-5-day median
+    # de-spiker FIRES ON THE ANCHOR DAY for deaths -- 2026-09-26 reports 49
+    # deaths against a local baseline of 20, after 33, 27, 20, 20, 34, 19.
+    # A right-edge batch is the classic death-backfill signature.  It cuts
+    # both ways and both point away from `peak_decline`: if 49 is a
+    # recording batch, more may follow and flatten the reported death
+    # curve; if it is genuine, the underlying death decline is shallower
+    # than the de-spiked daily estimators suggest.  The de-spike
+    # sensitivity run confirms the death read is the fragile one --
+    # on the RAW series the 14-day death fit loses significance
+    # (x0.937 [0.725, 1.212]) and the death change-point falls to
+    # Bonferroni 0.50-0.90, whereas every CASE estimator is unchanged.
+    F_DEATH_BATCH=0.12,
 )
 
 
@@ -252,7 +266,12 @@ def adjust(base_cell, metric):
         move("continued_trend", "plateau",
              ADJ["F_DECEL"][k] * p["continued_trend"], "e_decel")
 
-    return p, log, (step_a, step_b, step_c, step_d, step_e)
+    def step_f():
+        if metric == "deaths":
+            move("peak_decline", "plateau",
+                 ADJ["F_DEATH_BATCH"] * p["peak_decline"], "f_death_batch")
+
+    return p, log, (step_a, step_b, step_c, step_d, step_f, step_e)
 
 
 # ==========================================================================
@@ -540,8 +559,8 @@ def main():
                     ("continued_trend", "plateau", "peak_decline",
                      "reacceleration")}
             before = dict(cell)
-            p_cell, log, (sa, sb, sc, sd, se) = adjust(cell, metric)
-            sa(k); sb(); sc(); sd(); se(k)
+            p_cell, log, (sa, sb, sc, sd, sf, se) = adjust(cell, metric)
+            sa(k); sb(); sc(); sd(); sf(); se(k)
             for entry in log:
                 entry["metric"] = metric
                 entry["horizon"] = f"+{k+1}"
