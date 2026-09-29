@@ -1,0 +1,84 @@
+{
+  "anchor_date": "2026-09-26",
+  "anchor_cases": 8067,
+  "anchor_deaths": 3901,
+  "horizon_dates": [
+    "2026-10-04",
+    "2026-10-11",
+    "2026-10-18",
+    "2026-10-25"
+  ],
+  "days_from_anchor": [
+    8,
+    15,
+    22,
+    29
+  ],
+  "fitted": {
+    "L0_cases_per_day": 53.304903052828635,
+    "slope_per_day": -0.020049367644063936,
+    "weekly_factor_central": 0.8690578601271588,
+    "rho_deaths_per_case": 0.48079470198675495,
+    "window_fits": {
+      "cases_14d": {
+        "level_at_anchor_per_day": 53.60384203336825,
+        "slope_per_day": -0.017409102099444216,
+        "weekly_factor": 0.8852690094376232
+      },
+      "cases_21d": {
+        "level_at_anchor_per_day": 51.6820525741648,
+        "slope_per_day": -0.025755650250953426,
+        "weekly_factor": 0.8350283924655002
+      },
+      "cases_28d": {
+        "level_at_anchor_per_day": 55.95272604907707,
+        "slope_per_day": -0.016472347738082548,
+        "weekly_factor": 0.8910930407116197
+      }
+    }
+  },
+  "judgment_params": {
+    "LEVEL_FIT_WINDOWS_DAYS": [
+      14,
+      21,
+      28
+    ],
+    "LEVEL_FIT_WEIGHTS": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "LEVEL_LOG_SD": 0.06,
+    "GROWTH_FIT_WINDOWS_DAYS": [
+      14,
+      21,
+      28
+    ],
+    "GROWTH_FIT_WEIGHTS": [
+      0.35,
+      0.35,
+      0.3
+    ],
+    "GROWTH_LOG_SD_INIT": 0.11,
+    "GROWTH_LONGRUN_WEEKLY": 0.95,
+    "GROWTH_REVERSION_PER_WEEK": 0.25,
+    "GROWTH_INNOV_SD_WEEKLY": 0.055,
+    "GROWTH_INNOV_FAT_PROB": 0.1,
+    "GROWTH_INNOV_FAT_MULT": 2.5,
+    "NB_K_CASES_DAILY": 35.0,
+    "NB_K_DEATHS_DAILY": 20.0,
+    "RATIO_TRAILING_WINDOW_DAYS": 21,
+    "DEATH_LAG_DAYS": 2,
+    "RATIO_LOG_SD": 0.085,
+    "RATIO_DRIFT_SD_WEEKLY": 0.035,
+    "REPORT_INTERVAL_LOG_SD_COMMON": 0.17,
+    "REPORT_INTERVAL_LOG_SD_DEATHS_EXTRA": 0.06,
+    "BACKLOG_PROB_PER_WEEK": 0.055,
+    "BACKLOG_SIZE_DAYS_MIN": 1.5,
+    "BACKLOG_SIZE_DAYS_MAX": 6.5,
+    "N_PATHS": 200000,
+    "SEED": 20260929
+  },
+  "forecast_date": "2026-09-29",
+  "cutoff": "2026-09-29T01:00Z"
+}
