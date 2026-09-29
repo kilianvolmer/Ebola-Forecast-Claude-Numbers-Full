@@ -64,17 +64,29 @@ P = dict(
     N_PATHS=400_000,
 
     # ---- classification gates (weekly log-growth units) -----------------
-    # THETA: how big a move counts as "substantial".  +-0.10/week is
-    # roughly +-10.5% per week, i.e. about 3/4 of one observed weekly
-    # standard deviation (0.139 cases / 0.178 deaths).  Disclosed as a
-    # definitional dial and swept.
-    THETA=0.10,
-    # weight on the endpoint growth vs the average deviation along the path
-    W_END=0.50,
-    # reacceleration additionally requires the curve to be GROWING at the
-    # endpoint and the level to be above today's
+    # THETA: how big a move counts as "substantial".  +-0.09/week means the
+    # `continued_trend` band for cases runs from x0.803 to x0.961 per week,
+    # i.e. "still declining between 4 % and 20 % a week".  It is about 2/3
+    # of one observed weekly standard deviation (0.139 cases / 0.178
+    # deaths).  Disclosed as a definitional dial and swept at 0.07 / 0.12.
+    THETA=0.09,
+    # The regime at a horizon is read from the reported weekly incidence in
+    # the single week ending at that horizon, compared with the current
+    # weekly-growth regime d_ref.  A 1-week read is used at EVERY horizon
+    # so the four horizons are measured identically; a 2-week smoother
+    # (swept) is quieter and lifts continued_trend, most strongly at +1,
+    # and it makes +2 artificially calmer than +1 because the window
+    # widens between them.  This is the largest definitional lever after
+    # THETA and is disclosed as such.
+    ENDPOINT_WINDOW=1,
+    # reacceleration additionally requires the curve to be GROWING again at
+    # the endpoint (>= +6 %/week).  No requirement is placed on the LEVEL:
+    # the task defines reacceleration as "growth rises markedly", and on a
+    # falling curve a genuine turn-up can happen well below today's level.
+    # THETA_LEVEL_UP = -1 switches the level test off; it is swept at +0.04
+    # ("the reported level must also be back above today's").
     THETA_GROWTH=0.06,
-    THETA_LEVEL_UP=0.03,
+    THETA_LEVEL_UP=-1.0,
 
     # ---- two-hypothesis mixture for the weekly growth state -------------
     # H_REGIME : the 2026-09-02 change-point is real; the decline is a new
@@ -94,14 +106,14 @@ P = dict(
     MU_REGIME_MEAN=-0.100,   # long-run weekly log-growth under the regime
     MU_REGIME_SD=0.050,
     PHI_REGIME=0.60,
-    SIG_REGIME=0.09,
+    SIG_REGIME=0.065,
 
     # H_OSC parameters (attractor = Rt ~ 0.9 mature-response value, which is
     # also the 8-week mean of the observed weekly log-growths)
     MU_OSC_MEAN=-0.045,
     MU_OSC_SD=0.050,
     PHI_OSC=0.15,
-    SIG_OSC=0.13,
+    SIG_OSC=0.100,
 
     # ---- jump hazards ----------------------------------------------------
     # p_up: a fresh sub-epidemic / conflict-driven ignition.  Raised from
@@ -119,13 +131,19 @@ P = dict(
     # sqrt(phi/N): sqrt(2.43/395) = 0.078 cases, sqrt(1.35/202) = 0.082
     # deaths.  Calibrated so that the simulated sd of weekly log-growth
     # matches the observed 0.139 / 0.178.
-    CV_CASES=0.07,
-    CV_DEATHS=0.08,
+    CV_CASES=0.06,
+    CV_DEATHS=0.07,
 
     # ---- deaths coupled to cases with a case->death lag -----------------
     ALPHA_DEATH=0.70,
     DEATH_LAG_WEEKS=(1, 2, 3),
     DEATH_LAG_P=(0.35, 0.45, 0.20),
+    # Before the lag bites, the death curve is driven by case growth that is
+    # ALREADY OBSERVED: the two weeks ending 2026-09-19 and 2026-09-26 ran
+    # at -0.2333 and -0.1781 log/week (2-week span -0.2057).  This is the
+    # mechanical reason the reported death curve has further to fall.
+    PRE_CASE_G_MEAN=-0.2057,
+    PRE_CASE_G_SD=0.090,
     # bounded death-recording catch-up: observed deficit vs the lagged case
     # rate is -12.5% (7 d lag) to -22.5% (10 d).  Smaller than the
     # 2026-09-22 run's because the unresolved pool stopped growing
@@ -133,95 +151,108 @@ P = dict(
     CATCHUP_P=0.40,
     CATCHUP_MAX=0.12,
     CATCHUP_SHAPE=(0.45, 0.30, 0.17, 0.08),
+    # transient death-specific recording noise, applied AFTER the case
+    # coupling (the coupling otherwise damps death-side shocks by 1-alpha).
+    # Calibrated so the simulated weekly reported death log-growth sd
+    # matches the observed 0.178.
+    DEATH_SHOCK_SD=0.100,
 )
 
 # ==========================================================================
 # ADJUSTMENTS: raw simulation output -> filed probability.
-# Each entry is (metric, horizon_index, event, delta, rationale-key).
-# They are applied additively and then renormalised within the metric x
-# horizon cell, so the coherence identities hold by construction.
+#
+# These are NOT hand-typed target values.  Each is a named transfer of a
+# documented FRACTION of one regime's simulated mass into another, applied
+# in the fixed order (a)..(e) below.  The filed numbers are whatever that
+# pipeline produces.  Every fraction is listed with the evidence it rests
+# on in reasoning/2026-09-29_turning-point-forecast-full.md section 6.
 # ==========================================================================
-ADJ_RATIONALE = {
-    "A1": "+1 is 8 days from the anchor and under one 15.3-day generation "
-          "interval; the REPORTED curve is sticky and one week cannot "
-          "establish the word 'sustained'. continued_trend is lifted at +1 "
-          "for both metrics.",
-    "A2": "Gate geometry at k=1: the level gate and the growth gate "
-          "coincide, so the simulator squeezes `plateau` toward zero at +1. "
-          "'The slide stops and the level holds near 56/day' is an ordinary "
-          "one-week outcome and must carry real mass.",
-    "A3": "reacceleration is shaded down at every horizon. Cori Rt 0.783 "
-          "with P(R>1)=0.000, three GLM windows entirely below 1, a "
-          "Bonferroni-significant downward change-point, a fortnight test "
-          "at p=6.2e-7, and independent WHO confirmation of a national "
-          "decline. It is NOT collapsed: WHO DON 618 records two new health "
-          "zones and renewed Tshopo transmission, Roosa et al. (2020) show "
-          "no model anticipated the Feb-2019 DRC resurgence, there is no "
-          "BDBV vaccine, and Parag et al. (2023) show a national R "
-          "understates resurgence hazard under zone heterogeneity.",
-    "A4": "peak_decline is shaded down and plateau up at the long horizons. "
-          "d_ref is ALREADY a steep decline (x0.878/wk cases), so there is "
-          "much less room below it than above it; EVD tails are long and "
-          "decelerate (Frieden 2016; Chowell sub-exponential decline), and "
-          "asynchronous sub-epidemics in newly affected zones arrest "
-          "aggregate declines (Chowell et al. 2022).",
-    "A5": "Reporting-artifact discount on the DOWNWARD side. Five of the "
-          "last six rows (2026-09-22..26) are INSP fallback scrapes beyond "
-          "the GitHub mirror; the 2026-09-22 sitrep N-131 was re-issued on "
-          "2026-09-26 (first new supersession since July); the sitrep grid "
-          "layout evidently changed on 2026-09-23 (isolation occupancy "
-          "halved 885 -> 453 and the recovered tile began carrying the "
-          "new-case count); ECDC notes DRC data are 'under continuous "
-          "review and harmonisation'. A wholesale upward revision would "
-          "convert peak_decline into plateau.",
-    "A6": "Deaths at +1/+2 get MORE peak_decline than cases. The case "
-          "decline (-16%/wk over two weeks, -18.6%/wk on the mirror-only "
-          "series) is steeper than the death decline (-10%/wk) and has not "
-          "yet propagated through the 7-14 day case->death lag, so the "
-          "reported death curve has further to fall mechanically.",
-    "A7": "Deaths plateau carries the bounded recording-catch-up mass. The "
-          "death series runs 12.5%-22.5% below what the lagged case rate "
-          "implies; a bounded catch-up delivered as a transient growth "
-          "boost that decays nets to `plateau` at a 3-4 week endpoint, not "
-          "to `reacceleration`, and is a recording artifact rather than a "
-          "transmission signal.",
-}
+ADJ = dict(
+    # (a) +1 stickiness.  +1 is 8 days from the anchor, under one 15.3-day
+    # generation interval (WHO Ebola Response Team 2014), and the metric is
+    # the sticky REPORTED curve.  A fraction of the plateau and
+    # reacceleration mass at +1 only is returned to continued_trend.  It is
+    # deliberately NOT applied to peak_decline: Parag & Donnelly (2022) show
+    # suppression is ascertained 5-10x faster than resurgence, so a
+    # downward signal of a given age is worth more than an upward one.
+    F_STICKY_PLUS1=0.10,
 
-ADJUSTMENTS = [
-    # metric, k (0-based), event, delta, key
-    ("cases", 0, "continued_trend", +0.06, "A1"),
-    ("cases", 0, "plateau",          +0.13, "A2"),
-    ("cases", 0, "reacceleration",   -0.04, "A3"),
+    # (b) One-week reported-noise share of `reacceleration`.  The classifier
+    # reads a single reported week, but the task defines reacceleration as
+    # growth rising markedly / renewed SUSTAINED transmission.  With Cori Rt
+    # 0.783 (P(R>1)=0.000), three GLM windows entirely below 1, a
+    # Bonferroni-significant downward change-point and a fortnight test at
+    # p=6.2e-7, a share of the simulator's one-week up-excursions is noise,
+    # not a turn; it is moved to `plateau` (a bump that reverts nets there).
+    F_RE_NOISE=0.18,
 
-    ("cases", 1, "reacceleration",   -0.04, "A3"),
-    ("cases", 1, "peak_decline",     -0.03, "A5"),
-    ("cases", 1, "plateau",          +0.03, "A5"),
+    # (c) Upward-revision artifact share of `peak_decline`.  Five of the last
+    # six rows (2026-09-22..26) are INSP fallback scrapes beyond the GitHub
+    # mirror; sitrep N-131 of 2026-09-22 was re-issued on 2026-09-26 (first
+    # new supersession since July); the sitrep grid changed on 2026-09-23
+    # (isolation occupancy halved 885 -> 453; the recovered tile began
+    # carrying the new-case count); ECDC records that DRC data are "under
+    # continuous review and harmonisation".  A wholesale upward revision
+    # would convert an apparent steepening into a plateau.
+    F_PD_ARTIFACT=0.10,
 
-    ("cases", 2, "reacceleration",   -0.04, "A3"),
-    ("cases", 2, "peak_decline",     -0.04, "A4"),
-    ("cases", 2, "plateau",          +0.04, "A4"),
+    # (d) Deaths only: the death d_ref (-0.1034/week) is the SHALLOWEST of
+    # the seven robust views; the 2-week span and the 3-block slope both say
+    # -0.1978 and the post-change-point median says -0.1095.  Anchoring
+    # `continued_trend` on the shallowest view mechanically inflates
+    # `peak_decline`, so a share of it is returned to `continued_trend`.
+    F_DEATH_PD_DREF=0.13,
 
-    ("cases", 3, "reacceleration",   -0.04, "A3"),
-    ("cases", 3, "peak_decline",     -0.05, "A4"),
-    ("cases", 3, "plateau",          +0.05, "A4"),
+    # (e) Structural deceleration of a steep decline, growing with horizon.
+    # d_ref is already x0.878/week for cases; EVD tails are long and
+    # decelerate (Frieden et al. 2016; Chowell sub-exponential growth), and
+    # asynchronous sub-epidemics in newly affected areas arrest aggregate
+    # declines (Chowell et al. 2022) -- WHO DON 618 (25 Sep 2026) records
+    # two NEW health zones since 11 Sep and renewed transmission in Tshopo
+    # after a quiet period.  The simulator's mean reversion (drift only
+    # +0.06 log/week by +4) under-weights this, so a horizon-growing share
+    # of `continued_trend` is moved to `plateau`.  Zero at +1: four weeks is
+    # the timescale on which a decline shallows, eight days is not.
+    F_DECEL=(0.00, 0.05, 0.09, 0.12),
+)
 
-    ("deaths", 0, "continued_trend", +0.07, "A1"),
-    ("deaths", 0, "plateau",         +0.10, "A2"),
-    ("deaths", 0, "peak_decline",    +0.02, "A6"),
-    ("deaths", 0, "reacceleration",  -0.05, "A3"),
 
-    ("deaths", 1, "peak_decline",    +0.03, "A6"),
-    ("deaths", 1, "reacceleration",  -0.05, "A3"),
-    ("deaths", 1, "plateau",         +0.02, "A7"),
+def adjust(base_cell, metric):
+    """Apply the named mass transfers (a)..(e) to one metric x horizon cell."""
+    p = dict(base_cell)
+    log = []
 
-    ("deaths", 2, "reacceleration",  -0.05, "A3"),
-    ("deaths", 2, "plateau",         +0.03, "A7"),
-    ("deaths", 2, "peak_decline",    -0.01, "A4"),
+    def move(src, dst, amount, tag):
+        amount = min(amount, p[src])
+        p[src] -= amount
+        p[dst] += amount
+        log.append(dict(tag=tag, src=src, dst=dst, amount=round(amount, 4)))
 
-    ("deaths", 3, "reacceleration",  -0.05, "A3"),
-    ("deaths", 3, "plateau",         +0.04, "A7"),
-    ("deaths", 3, "peak_decline",    -0.02, "A4"),
-]
+    def step_a(k):
+        if k == 0:
+            move("plateau", "continued_trend",
+                 ADJ["F_STICKY_PLUS1"] * p["plateau"], "a_sticky+1")
+            move("reacceleration", "continued_trend",
+                 ADJ["F_STICKY_PLUS1"] * p["reacceleration"], "a_sticky+1")
+
+    def step_b():
+        move("reacceleration", "plateau",
+             ADJ["F_RE_NOISE"] * p["reacceleration"], "b_re_one_week_noise")
+
+    def step_c():
+        move("peak_decline", "plateau",
+             ADJ["F_PD_ARTIFACT"] * p["peak_decline"], "c_pd_revision_artifact")
+
+    def step_d():
+        if metric == "deaths":
+            move("peak_decline", "continued_trend",
+                 ADJ["F_DEATH_PD_DREF"] * p["peak_decline"], "d_death_dref")
+
+    def step_e(k):
+        move("continued_trend", "plateau",
+             ADJ["F_DECEL"][k] * p["continued_trend"], "e_decel")
+
+    return p, log, (step_a, step_b, step_c, step_d, step_e)
 
 
 # ==========================================================================
@@ -270,19 +301,20 @@ def simulate(d_ref, s_d, cv, rng, n, K=4, coupled_case_g=None, catchup=False,
                           p=list(pars["DEATH_LAG_P"]))
         a = pars["ALPHA_DEATH"]
         Gc = coupled_case_g
+        # already-observed pre-horizon case growth (one draw per path)
+        pre = rng.normal(pars["PRE_CASE_G_MEAN"], pars["PRE_CASE_G_SD"], n)
         Gd = G.copy()
         for k in range(K):
-            src = np.zeros(n)
+            src = np.where(lags <= k, 0.0, pre)
             for L in pars["DEATH_LAG_WEEKS"]:
-                m = lags == L
-                if k - L >= 0:
+                m = (lags == L) & (L <= k)
+                if m.any():
                     src[m] = Gc[m, k - L]
-                else:
-                    # before the lag bites, the death curve keeps its own
-                    # observed pre-horizon growth state
-                    src[m] = d_ref
             Gd[:, k] = a * src + (1 - a) * G[:, k]
         G = Gd
+
+    if coupled_case_g is not None and pars["DEATH_SHOCK_SD"] > 0:
+        G = G + rng.normal(0.0, pars["DEATH_SHOCK_SD"], (n, K))
 
     if catchup:
         has = rng.random(n) < pars["CATCHUP_P"]
@@ -294,33 +326,52 @@ def simulate(d_ref, s_d, cv, rng, n, K=4, coupled_case_g=None, catchup=False,
     L = np.zeros((n, K + 1))
     L[:, 0] = 0.0
     L[:, 1:] = np.cumsum(G, axis=1)
-    noise = rng.normal(0.0, cv, (n, K + 1))
+    cv_eff = pars["CV_DEATHS"] if coupled_case_g is not None else pars["CV_CASES"]
+    noise = rng.normal(0.0, cv_eff, (n, K + 1))
     Lr = L + noise
     return G, Lr
 
 
-def classify(Lr, d_ref, K=4, overrides=None):
-    """Regime at each horizon endpoint, on the REPORTED curve."""
+def classify(Lr, d_ref, K=4, overrides=None, diag=None):
+    """Regime at each horizon endpoint, on the REPORTED curve.
+
+    The endpoint regime is the LOCAL weekly log-growth of the reported
+    curve over the `ENDPOINT_WINDOW` weeks ending at the horizon
+    (1 week at +1).  S = that local growth minus the current regime d_ref.
+
+        S < -THETA                       -> peak_decline
+        |S| <= THETA                     -> continued_trend
+        S >  THETA and growing and up    -> reacceleration
+        S >  THETA otherwise             -> plateau
+
+    A path that rises then falls back (or falls then bounces back) has a
+    local endpoint growth near d_ref and so lands in continued_trend or,
+    if it ends flat rather than declining, in plateau -- never in
+    peak_decline or reacceleration, which both require the *endpoint*
+    state to have moved.
+    """
     pars = dict(P)
     if overrides:
         pars.update(overrides)
-    th, thg, thl, w = (pars["THETA"], pars["THETA_GROWTH"],
-                       pars["THETA_LEVEL_UP"], pars["W_END"])
+    th, thg, thl = pars["THETA"], pars["THETA_GROWTH"], pars["THETA_LEVEL_UP"]
+    ew = int(pars["ENDPOINT_WINDOW"])
     n = Lr.shape[0]
     out = np.empty((n, K), dtype="<U16")
     for k in range(1, K + 1):
-        gk = Lr[:, k] - Lr[:, k - 1]            # observed terminal growth
-        Lk = Lr[:, k] - Lr[:, 0]                # observed net level change
-        Dk = (Lk - k * d_ref) / k               # mean per-week deviation
-        S = w * (gk - d_ref) + (1 - w) * Dk
+        m = min(ew, k)
+        gk = (Lr[:, k] - Lr[:, k - m]) / m      # local endpoint growth
+        Lk = Lr[:, k] - Lr[:, 0]                # net level change vs now
+        S = gk - d_ref
         lab = np.full(n, "continued_trend", dtype="<U16")
         up = S > th
-        dn = S < -th
-        lab[dn] = "peak_decline"
-        re = up & (gk > thg) & (Lk > thl)
+        lab[S < -th] = "peak_decline"
         lab[up] = "plateau"
-        lab[re] = "reacceleration"
+        lab[up & (gk > thg) & (Lk > thl)] = "reacceleration"
         out[:, k - 1] = lab
+        if diag is not None:
+            diag.setdefault("endpoint_growth", []).append(
+                dict(horizon=f"+{k}", mean=float(gk.mean()),
+                     sd=float(gk.std()), d_ref=d_ref))
     return out
 
 
@@ -338,14 +389,25 @@ def tally(lab, K=4):
     return res
 
 
-def run(d_case, sd_case, d_death, sd_death, n, overrides=None, seed=None):
+def run(d_case, sd_case, d_death, sd_death, n, overrides=None, seed=None,
+        diag=None):
     rng = np.random.default_rng(seed if seed is not None else 20260929)
     Gc, Lc = simulate(d_case, sd_case, P["CV_CASES"], rng, n,
                       overrides=overrides)
     Gd, Ld = simulate(d_death, sd_death, P["CV_DEATHS"], rng, n,
                       coupled_case_g=Gc, catchup=True, overrides=overrides)
-    return (tally(classify(Lc, d_case, overrides=overrides)),
-            tally(classify(Ld, d_death, overrides=overrides)))
+    dc = {} if diag is not None else None
+    dd = {} if diag is not None else None
+    res = (tally(classify(Lc, d_case, overrides=overrides, diag=dc)),
+           tally(classify(Ld, d_death, overrides=overrides, diag=dd)))
+    if diag is not None:
+        diag["cases"] = dc
+        diag["deaths"] = dd
+        # one-week reported growth sd, to compare with the observed 0.139/0.178
+        diag["sim_1wk_growth_sd"] = dict(
+            cases=float((Lc[:, 1] - Lc[:, 0]).std()),
+            deaths=float((Ld[:, 1] - Ld[:, 0]).std()))
+    return res
 
 
 # ==========================================================================
@@ -360,7 +422,17 @@ def main():
     print(f"d_ref cases  = {d_case:+.4f} (x{math.exp(d_case):.4f}/wk), s_d={sd_case:.4f}")
     print(f"d_ref deaths = {d_death:+.4f} (x{math.exp(d_death):.4f}/wk), s_d={sd_death:.4f}")
 
-    base_c, base_d = run(d_case, sd_case, d_death, sd_death, P["N_PATHS"])
+    diag = {}
+    base_c, base_d = run(d_case, sd_case, d_death, sd_death, P["N_PATHS"],
+                         diag=diag)
+    print("\nsimulated 1-week reported log-growth sd  "
+          f"cases {diag['sim_1wk_growth_sd']['cases']:.3f} "
+          f"(observed 0.139), deaths {diag['sim_1wk_growth_sd']['deaths']:.3f} "
+          "(observed 0.178)")
+    print("endpoint local growth (mean, sd) by horizon:")
+    for m in ("cases", "deaths"):
+        print("  ", m, [(d["horizon"], round(d["mean"], 3), round(d["sd"], 3))
+                        for d in diag[m]["endpoint_growth"]])
 
     print("\n=== BASE SIMULATION (raw, before judgement adjustments) ===")
     for name, tab in (("cases", base_c), ("deaths", base_d)):
@@ -382,14 +454,17 @@ def main():
         "MU_OSC=0.00 (flat shoulder)": dict(MU_OSC_MEAN=0.0),
         "PHI_REGIME=0.30": dict(PHI_REGIME=0.30),
         "PHI_REGIME=0.85": dict(PHI_REGIME=0.85),
-        "SIG x1.4": dict(SIG_REGIME=0.126, SIG_OSC=0.182),
-        "SIG x0.7": dict(SIG_REGIME=0.063, SIG_OSC=0.091),
+        "SIG x1.4": dict(SIG_REGIME=0.091, SIG_OSC=0.140),
+        "SIG x0.7": dict(SIG_REGIME=0.046, SIG_OSC=0.070),
         "no jumps": dict(P_UP=0.0, P_DN=0.0),
         "jumps doubled": dict(P_UP=0.14, P_DN=0.12),
         "P_UP=0.11": dict(P_UP=0.11),
-        "THETA=0.15": dict(THETA=0.15),
+        "THETA=0.12": dict(THETA=0.12),
         "THETA=0.07": dict(THETA=0.07),
-        "CV x1.5": dict(CV_CASES=0.105, CV_DEATHS=0.12),
+        "ENDPOINT_WINDOW=2 (2-wk smoother)": dict(ENDPOINT_WINDOW=2),
+        "RE needs level > today": dict(THETA_LEVEL_UP=0.04),
+        "THETA_GROWTH=0.10": dict(THETA_GROWTH=0.10),
+        "CV x1.5": dict(CV_CASES=0.09, CV_DEATHS=0.105),
         "no death catch-up": dict(CATCHUP_P=0.0),
         "death catch-up p=0.70": dict(CATCHUP_P=0.70, CATCHUP_MAX=0.18),
         "ALPHA_DEATH=0.40": dict(ALPHA_DEATH=0.40),
@@ -405,8 +480,13 @@ def main():
             cases_split=[{k: round(v, 3) for k, v in t.items()} for t in c],
             deaths_split=[{k: round(v, 3) for k, v in t.items()} for t in d],
         )
-        print(f"  {lbl:34s} cases {sweep_out[lbl]['cases']}  "
+        print(f"  {lbl:34s} ANY cases {sweep_out[lbl]['cases']}  "
               f"deaths {sweep_out[lbl]['deaths']}")
+        if lbl in ("base", "RE needs level > today", "THETA_GROWTH=0.10"):
+            print(f"{'':36s} RE  cases "
+                  f"{[t['reacceleration'] for t in sweep_out[lbl]['cases_split']]}"
+                  f"  deaths "
+                  f"{[t['reacceleration'] for t in sweep_out[lbl]['deaths_split']]}")
 
     # d_ref alternatives
     print("\n=== SENSITIVITY: alternative d_ref ===")
@@ -424,25 +504,54 @@ def main():
         print(f"  {lbl:16s} d_c={dc:+.4f} d_d={dd:+.4f}  "
               f"cases {dref_alt[lbl]['cases']}  deaths {dref_alt[lbl]['deaths']}")
 
+    # break-aware d_ref: median of only those views that lie wholly inside
+    # the post-change-point window (cases cp 2026-09-02 = 24 d before the
+    # anchor; deaths cp 2026-09-05 = 21 d before).
+    import statistics as _st
+    vc = ev["confounders"]["cases"]["robust_dref"]["views"]
+    vd = ev["confounders"]["deaths"]["robust_dref"]["views"]
+    keys_c = ["1-week span", "2-week span", "3-week span", "3-block slope",
+              "4-block slope"]
+    keys_d = ["1-week span", "2-week span", "3-week span", "3-block slope",
+              "4-block slope"]
+    dc = _st.median([vc[k] for k in keys_c])
+    dd = _st.median([vd[k] for k in keys_d])
+    c, d = run(dc, sd_case, dd, sd_death, 80_000, seed=13)
+    dref_alt["post-change-point median"] = dict(
+        d_case=dc, d_death=dd,
+        cases=[round(t["any_substantial_change"], 3) for t in c],
+        deaths=[round(t["any_substantial_change"], 3) for t in d],
+        cases_split=[{k: round(v, 3) for k, v in t.items()} for t in c],
+        deaths_split=[{k: round(v, 3) for k, v in t.items()} for t in d])
+    print(f"  {'post-cp median':16s} d_c={dc:+.4f} d_d={dd:+.4f}  "
+          f"cases {dref_alt['post-change-point median']['cases']}  "
+          f"deaths {dref_alt['post-change-point median']['deaths']}")
+    print("   post-cp splits cases :",
+          dref_alt['post-change-point median']['cases_split'])
+    print("   post-cp splits deaths:",
+          dref_alt['post-change-point median']['deaths_split'])
+
     # ---------------- judgement adjustments ----------------------------
     filed = {"cases": [], "deaths": []}
     adj_log = []
     for metric, base in (("cases", base_c), ("deaths", base_d)):
         for k in range(4):
             cell = {e: base[k][e] for e in
-                    ("continued_trend", "plateau", "peak_decline", "reacceleration")}
+                    ("continued_trend", "plateau", "peak_decline",
+                     "reacceleration")}
             before = dict(cell)
-            for (m, kk, ev_name, delta, key) in ADJUSTMENTS:
-                if m == metric and kk == k:
-                    cell[ev_name] = cell[ev_name] + delta
-                    adj_log.append(dict(metric=m, horizon=f"+{k+1}", event=ev_name,
-                                        delta=delta, rationale=key))
-            # clip and renormalise so the identities hold exactly
-            for e in cell:
-                cell[e] = max(cell[e], 0.01)
-            tot = sum(cell.values())
-            cell = {e: v / tot for e, v in cell.items()}
-            filed[metric].append(dict(before=before, after=cell))
+            p_cell, log, (sa, sb, sc, sd, se) = adjust(cell, metric)
+            sa(k); sb(); sc(); sd(); se(k)
+            for entry in log:
+                entry["metric"] = metric
+                entry["horizon"] = f"+{k+1}"
+            adj_log.extend(log)
+            tot = sum(p_cell.values())
+            p_cell = {e: v / tot for e, v in p_cell.items()}
+            filed[metric].append(dict(before=before, after=p_cell))
+            print(f"  adj {metric} +{k+1}: "
+                  + " ".join(f"{e['tag']}:{e['src'][:2]}->{e['dst'][:2]}"
+                             f"={e['amount']:+.3f}" for e in log))
 
     # round to 2 dp, then repair so both identities hold exactly
     def round_cell(cell):
@@ -540,8 +649,7 @@ def main():
                                         s_d_cases=sd_case, s_d_deaths=sd_death),
                    base=dict(cases=base_c, deaths=base_d),
                    sweeps=sweep_out, dref_alternatives=dref_alt,
-                   adjustments=ADJUSTMENTS, adjustment_rationale=ADJ_RATIONALE,
-                   adjustment_log=adj_log,
+                   adjustment_fractions=ADJ, adjustment_log=adj_log,
                    filed=final, selfcheck_pass=bool(ok)),
               open(SIM_JSON, "w"), indent=1, default=str)
     print("\nwrote", OUT_CSV)

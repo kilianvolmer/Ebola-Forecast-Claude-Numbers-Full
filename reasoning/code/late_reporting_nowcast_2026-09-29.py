@@ -125,11 +125,14 @@ P_HORIZON0_DAY6 = 0.90
 LAG_LO, LAG_HI = 0.5, 2.0     # publication lag L ~ U(lo, hi) days, carried
 
 # --- permanent never-captured fraction: IMPORTED, not fitted -----------------
-# Newest in-repo output of the dedicated undercount estimator.  Its anchor
-# (2026-09-16) is 10 days behind this run's (2026-09-26) and the file is one week
-# old, so the Beta sd is inflated; the medians are NOT moved, because no in-repo
-# evidence this week bears on permanent ascertainment, only on timing.
-WNEVER_SD_INFLATION = 1.15
+# The dedicated undercount estimator's own 2026-09-29 output, published in-repo
+# during this run, is SAME-DATE and SAME-ANCHOR (2026-09-26) as this forecast, so
+# its medians are imported verbatim and its Beta sd is NOT inflated.  The source
+# is pinned by filename rather than "newest match" so the run is reproducible;
+# if that file is absent the newest one is used and the sd is inflated for
+# staleness instead.
+WNEVER_SRC = "2026-09-29_full.csv"
+WNEVER_SD_INFLATION_IF_STALE = 1.15
 
 # =====================================================================
 
@@ -155,17 +158,24 @@ def load_frame():
                 horizons={k: cwe + timedelta(days=7 * k) for k in range(5)})
 
 
-def load_wnever():
-    """Import the permanent never-captured fraction from the newest in-repo file."""
-    files = sorted(UNDERREP_DIR.glob("*_full.csv"))
-    src = files[-1]
+def load_wnever(anchor_date):
+    """Import the permanent never-captured fraction from the dedicated estimator.
+
+    Uses the pinned same-date file when present.  The sd is inflated only if the
+    imported file's anchor is older than this run's.
+    """
+    src = UNDERREP_DIR / WNEVER_SRC
+    if not src.exists():
+        src = sorted(UNDERREP_DIR.glob("*_full.csv"))[-1]
     out = {}
     for r in csv.DictReader(src.open()):
         if r["country"] == "DRC" and r["quantity"] == "underreporting_rate":
-            mean = float(r["median"])
+            stale_days = (anchor_date - date.fromisoformat(r["anchor_date"])).days
+            infl = 1.0 if stale_days <= 0 else WNEVER_SD_INFLATION_IF_STALE
             sd = (float(r["hi90"]) - float(r["lo90"])) / 3.29   # normal-equivalent
-            out[r["metric"]] = dict(mean=mean, sd=sd * WNEVER_SD_INFLATION,
-                                    raw_sd=sd, anchor=r["anchor_date"])
+            out[r["metric"]] = dict(mean=float(r["median"]), sd=sd * infl, raw_sd=sd,
+                                    anchor=r["anchor_date"], stale_days=stale_days,
+                                    inflation=infl)
     return src, out
 
 
@@ -250,7 +260,7 @@ def run(metric, frame, wnever, rng, r_override=None, p6_override=None, verbose=T
               + "  ".join(f"q{j}={v:.3f}" for j, v in enumerate(qs)))
         print(f"  w_never: mean {wnever[metric]['mean']:.3f} sd "
               f"{wnever[metric]['sd']:.4f} (raw {wnever[metric]['raw_sd']:.4f} "
-              f"x{WNEVER_SD_INFLATION}) -> realised median {np.median(wn):.3f}")
+              f"x{wnever[metric]['inflation']:.2f}) -> realised median {np.median(wn):.3f}")
         print("  C_k medians: " + "  ".join(f"C{k}={np.median(C[k]):.3f}" for k in range(5)))
 
     return dict(C=C, unrep=unrep, late=late, still=still, wn=wn)
@@ -276,7 +286,7 @@ def qrow(sample):
 def main():
     rng = np.random.default_rng(SEED)
     frame = load_frame()
-    src, wnever = load_wnever()
+    src, wnever = load_wnever(frame["anchor_date"])
 
     print(f"forecast_date        = {FORECAST_DATE}   (info cutoff {INFO_CUTOFF})")
     print(f"anchor_date          = {frame['anchor_date']}  "
@@ -286,8 +296,9 @@ def main():
           f"{frame['current_week_ending']})")
     print(f"horizons             = " +
           "  ".join(f"+{k} {frame['horizons'][k]}" for k in range(1, 5)))
-    print(f"w_never imported from {src.relative_to(ROOT)} "
-          f"(its anchor {wnever['cases']['anchor']})")
+    print(f"w_never imported from {src.relative_to(ROOT)} (its anchor "
+          f"{wnever['cases']['anchor']}, {wnever['cases']['stale_days']} d behind this run's; "
+          f"sd inflation x{wnever['cases']['inflation']:.2f})")
     print(f"draws = {N_DRAWS}  seed = {SEED}  r = {R_MED} (90% {R_LO90}-{R_HI90})  "
           f"P(horizon-0 cut = day 6) = {P_HORIZON0_DAY6}")
 
