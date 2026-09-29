@@ -1,82 +1,165 @@
 {
-  "anchor_date": "2026-09-26",
-  "anchor_cases": 8067,
-  "anchor_deaths": 3901,
-  "horizon_dates": [
-    "2026-10-04",
-    "2026-10-11",
-    "2026-10-18",
-    "2026-10-25"
+ "forecast_date": "2026-09-29",
+ "anchor_date": "2026-09-26",
+ "anchor_cases": 8067,
+ "anchor_deaths": 3901,
+ "horizon_dates": [
+  "2026-10-04",
+  "2026-10-11",
+  "2026-10-18",
+  "2026-10-25"
+ ],
+ "days_from_anchor": [
+  8,
+  15,
+  22,
+  29
+ ],
+ "current_week_ending": "2026-09-27",
+ "L0_cases": 395.0,
+ "L0_deaths": 202.0,
+ "share_A_mean": 0.73,
+ "share_A_sd": 0.06,
+ "L0_logsd": 0.06,
+ "gA_now_med": 0.905,
+ "gA_now_logsd": 0.07,
+ "gNat_now_med": 0.8143620784905803,
+ "gNat_now_logsd": 0.07,
+ "gB_floor": 0.25,
+ "gB_cap": 1.35,
+ "gA_inf_mean": 0.93,
+ "gA_inf_sd": 0.065,
+ "gA_inf_lo": 0.8,
+ "gA_inf_hi": 1.06,
+ "rhoA": 0.75,
+ "gB_inf_mean": 0.92,
+ "gB_inf_sd": 0.1,
+ "gB_inf_lo": 0.7,
+ "gB_inf_hi": 1.15,
+ "rhoB": 0.55,
+ "sig_gA": 0.09,
+ "sig_gB": 0.165,
+ "psi": 0.86,
+ "p_reaccel_shock": 0.1,
+ "reaccel_mu": 0.3,
+ "reaccel_sd": 0.15,
+ "p_control_shock": 0.06,
+ "control_mu": -0.25,
+ "control_sd": 0.12,
+ "p_report_shock": 0.12,
+ "backlog_share": 0.5,
+ "backlog_lo": 1.2,
+ "backlog_hi": 1.6,
+ "gap_lo": 0.62,
+ "gap_hi": 0.88,
+ "obs_logsd_cases": 0.115,
+ "obs_logsd_deaths": 0.13,
+ "death_kernel_w0": 0.85,
+ "phi0_med": 0.5,
+ "phi0_logsd": 0.055,
+ "phi_drift_mean": 0.0,
+ "phi_drift_sd": 0.015,
+ "phi_rw_sd": 0.03,
+ "phi_lo": 0.3,
+ "phi_hi": 0.7,
+ "dow_cases": {
+  "0": 0.940032414910859,
+  "1": 1.0243111831442464,
+  "2": 1.0818476499189627,
+  "3": 0.9489465153970826,
+  "4": 1.0745542949756888,
+  "5": 1.0437601296596435,
+  "6": 0.8865478119935171
+ },
+ "dow_deaths": {
+  "0": 1.0325311942959001,
+  "1": 1.0262923351158646,
+  "2": 0.948306595365419,
+  "3": 0.9015151515151516,
+  "4": 0.9607843137254902,
+  "5": 1.0387700534759359,
+  "6": 1.0918003565062389
+ },
+ "plateau_halfwidth_log": 0.07232066157962608,
+ "steeper_margin_log": 0.095,
+ "ghat_cases_now": 0.8143620784905803,
+ "ghat_deaths_now": 0.8338904187571334,
+ "rC_median": 0.66,
+ "rC_logit_sd": 0.62,
+ "rD_delta_mean": 0.47,
+ "rD_delta_sd": 0.28,
+ "cfr_reported_cum": 0.48357505888186436,
+ "case_delay": [
+  [
+   0.62,
+   7.0,
+   4.0,
+   "live case-finding: onset->alert->sample->sitrep"
   ],
-  "days_from_anchor": [
-    8,
-    15,
-    22,
-    29
+  [
+   0.33,
+   12.3,
+   5.5,
+   "post-mortem detection: onset->death (9.3d) + post-mortem confirmation"
   ],
-  "fitted": {
-    "L0_cases_per_day": 53.304903052828635,
-    "slope_per_day": -0.020049367644063936,
-    "weekly_factor_central": 0.8690578601271588,
-    "rho_deaths_per_case": 0.47527604416706676,
-    "window_fits": {
-      "cases_14d": {
-        "level_at_anchor_per_day": 53.60384203336825,
-        "slope_per_day": -0.017409102099444216,
-        "weekly_factor": 0.8852690094376232
-      },
-      "cases_21d": {
-        "level_at_anchor_per_day": 51.6820525741648,
-        "slope_per_day": -0.025755650250953426,
-        "weekly_factor": 0.8350283924655002
-      },
-      "cases_28d": {
-        "level_at_anchor_per_day": 55.95272604907707,
-        "slope_per_day": -0.016472347738082548,
-        "weekly_factor": 0.8910930407116197
-      }
-    }
-  },
-  "judgment_params": {
-    "LEVEL_FIT_WINDOWS_DAYS": [
-      14,
-      21,
-      28
-    ],
-    "LEVEL_FIT_WEIGHTS": [
-      0.4,
-      0.4,
-      0.2
-    ],
-    "LEVEL_LOG_SD": 0.06,
-    "GROWTH_FIT_WINDOWS_DAYS": [
-      14,
-      21,
-      28
-    ],
-    "GROWTH_FIT_WEIGHTS": [
-      0.35,
-      0.35,
-      0.3
-    ],
-    "GROWTH_LOG_SD_INIT": 0.085,
-    "GROWTH_LONGRUN_WEEKLY": 0.95,
-    "GROWTH_REVERSION_PER_WEEK": 0.25,
-    "GROWTH_INNOV_SD_WEEKLY": 0.055,
-    "GROWTH_INNOV_FAT_PROB": 0.1,
-    "GROWTH_INNOV_FAT_MULT": 3.0,
-    "NB_K_CASES_DAILY": 35.0,
-    "NB_K_DEATHS_DAILY": 20.0,
-    "RATIO_TRAILING_WINDOW_DAYS": 28,
-    "DEATH_LAG_DAYS": 2,
-    "RATIO_LOG_SD": 0.085,
-    "RATIO_DRIFT_SD_WEEKLY": 0.035,
-    "BACKLOG_PROB_PER_WEEK": 0.055,
-    "BACKLOG_SIZE_DAYS_MIN": 1.5,
-    "BACKLOG_SIZE_DAYS_MAX": 6.5,
-    "N_PATHS": 200000,
-    "SEED": 20260929
-  },
-  "forecast_date": "2026-09-29",
-  "cutoff": "2026-09-29T01:00Z"
+  [
+   0.05,
+   45.0,
+   30.0,
+   "retrospective case-finding / data reconciliation"
+  ]
+ ],
+ "death_delay": [
+  [
+   0.41,
+   2.0,
+   1.3,
+   "death in an ETU of an already-confirmed case (41% of deaths, MMWR)"
+  ],
+  [
+   0.56,
+   5.5,
+   3.4,
+   "community death, post-mortem confirmation (59% of deaths, MMWR)"
+  ],
+  [
+   0.03,
+   35.0,
+   25.0,
+   "retrospective reconciliation"
+  ]
+ ],
+ "delay_shared_logsd": 0.22,
+ "delay_comp_logsd": 0.12,
+ "delay_weight_conc": 55.0,
+ "cohort_daily_logslope": -0.029335742572781088,
+ "early_period_downweight": 0.03,
+ "jeffreys_a": 0.5,
+ "w": {
+  "Uganda": 1.0,
+  "South Sudan": 0.22,
+  "Rwanda": 0.16,
+  "Central African Republic": 0.1,
+  "Burundi": 0.07,
+  "Republic of the Congo": 0.06,
+  "Tanzania": 0.04,
+  "Zambia": 0.03,
+  "Angola": 0.025
+ },
+ "q": {
+  "Uganda": 0.3,
+  "South Sudan": 0.5,
+  "Rwanda": 0.22,
+  "Central African Republic": 0.48,
+  "Burundi": 0.38,
+  "Republic of the Congo": 0.4,
+  "Tanzania": 0.28,
+  "Zambia": 0.3,
+  "Angola": 0.32
+ },
+ "export_shared_logsd": 0.35,
+ "si_mean": 15.4,
+ "si_sd": 9.3,
+ "secdet_mean": 5.0,
+ "secdet_sd": 3.0
 }

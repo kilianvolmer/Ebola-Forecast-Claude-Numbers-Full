@@ -58,8 +58,8 @@ import numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SERIES_CSV = os.path.join(REPO, "data", "processed", "DRC_numerical_data_daily.csv")
 OUT_CSV = os.path.join(REPO, "forecasts", "numbers", "2026-09-29_full.csv")
-PARAM_JSON = os.path.join(REPO, "reasoning", "code", "_params_2026-09-29.json")
-FCST_JSON = os.path.join(REPO, "reasoning", "code", "_forecast_2026-09-29.json")
+PARAM_JSON = os.path.join(REPO, "reasoning", "code", "numbers_params_2026-09-29.json")
+FCST_JSON = os.path.join(REPO, "reasoning", "code", "numbers_simrows_2026-09-29.json")
 
 FORECAST_DATE = dt.date(2026, 9, 29)
 CUTOFF_DATE = dt.date(2026, 9, 29)  # 2026-09-29T01:00Z
@@ -92,10 +92,12 @@ LEVEL_LOG_SD = 0.06
 # lean on the recent signal while not discarding the 28d view.
 GROWTH_FIT_WINDOWS_DAYS = (14, 21, 28)
 GROWTH_FIT_WEIGHTS = (0.35, 0.35, 0.30)
-# Per-path uncertainty in the initial weekly log growth rate.  0.085 puts a
-# 90% interval on the weekly factor of roughly x0.87..x1.15 around the
-# fitted central value.
-GROWTH_LOG_SD_INIT = 0.085
+# Per-path uncertainty in the initial weekly log growth rate.  0.110 puts a
+# 90% interval on the weekly factor of roughly x0.83..x1.20 around the
+# fitted central value.  RAISED FROM 0.085 after the backtest sweep: the
+# central 50% band was badly under-covering (full-period cov50 33%), and
+# growth-rate uncertainty is where that missing bulk variance belongs.
+GROWTH_LOG_SD_INIT = 0.110
 # Damped-random-walk parameters on the weekly log growth rate.
 #   g_inf: the long-run weekly factor the decay reverts toward.  Set >
 #   central (i.e. a FLATTER decline) because late-phase EVD outbreaks
@@ -107,9 +109,11 @@ GROWTH_REVERSION_PER_WEEK = 0.25
 GROWTH_INNOV_SD_WEEKLY = 0.055
 # Fat tails: with this probability a given week's innovation is drawn with
 # the sd multiplied, representing flare-ups / newly seeded chains or an
-# abrupt control gain.  Keeps the 90% band honest at +3/+4.
+# abrupt control gain.  Keeps the 90% band honest at +3/+4.  Trimmed 3.0 ->
+# 2.5 in the sweep: variance was moved out of the extreme tail and into the
+# bulk, where the backtest said it was missing.
 GROWTH_INNOV_FAT_PROB = 0.10
-GROWTH_INNOV_FAT_MULT = 3.0
+GROWTH_INNOV_FAT_MULT = 2.5
 
 # -- Observation noise ---------------------------------------------------
 # Negative-binomial dispersion of DAILY reported increments about the local
@@ -121,8 +125,11 @@ NB_K_DEATHS_DAILY = 20.0
 
 # -- Deaths --------------------------------------------------------------
 # Reported death:case ratio.  Central value is COMPUTED from the trailing
-# window below (lag-matched), not typed.
-RATIO_TRAILING_WINDOW_DAYS = 28
+# window below (lag-matched), not typed.  21d rather than 28d: the weekly
+# reported death:case ratio has drifted down (0.573, 0.536, 0.523, 0.471,
+# 0.497, 0.467 over the last six weeks), so a 28d window is partly stale and
+# the backtest showed death medians running ~7-8% high in the recent regime.
+RATIO_TRAILING_WINDOW_DAYS = 21
 DEATH_LAG_DAYS = 2  # near-contemporaneous: both flow through the same sitrep
 # Per-path uncertainty in rho, plus a slow weekly drift.  The weekly
 # lag-0 ratio has run 0.467..0.497 over the last three weeks and 0.52..0.57
@@ -135,6 +142,26 @@ RATIO_DRIFT_SD_WEEKLY = 0.035
 RATIO_DETERMINISTIC_DRIFT_WEEKLY = 0.0
 # Hard plausibility clamp on rho.
 RATIO_MIN, RATIO_MAX = 0.25, 0.75
+
+# -- Week-to-week reporting-completeness noise ---------------------------
+# CALIBRATED ON THE BACKTEST (numbers_backtest_2026-09-29.py).
+# Independent daily NB noise alone made the predictive intervals far too
+# narrow: replaying this machinery over 12 historical rounds gave 26%/71%
+# empirical coverage of the nominal 50%/90% bands, with a U-shaped PIT.
+# The missing variance is NOT daily and NOT trend: it is a whole-interval
+# multiplier -- reporting effort, sitrep batching, verification backlogs and
+# data reconciliation move every day of a reporting week together.  Modelled
+# as a log-normal factor drawn independently for each horizon interval
+# (independent, because reporting wobble mostly RE-ALLOCATES counts between
+# weeks rather than creating them, so it should partly average out in the
+# cumulative -- which is the conservative choice there).
+# The factor is COMMON to cases and deaths within an interval (same sitrep),
+# which preserves their observed co-movement, plus a smaller independent
+# death-specific component.
+# 0.17 chosen by the sweep in numbers_backtest_2026-09-29.py (it lifted
+# full-period cov50 from 33% to ~45% while leaving cov90 at ~83%).
+REPORT_INTERVAL_LOG_SD_COMMON = 0.17
+REPORT_INTERVAL_LOG_SD_DEATHS_EXTRA = 0.06
 
 # -- Reporting artefacts -------------------------------------------------
 # One unambiguous backlog dump in ~19 weeks of series (2026-07-22, +369 on a
@@ -309,6 +336,8 @@ def simulate(cases, deaths, anchor_date, horizon_dates, n_paths=N_PATHS, seed=SE
             "DEATH_LAG_DAYS": DEATH_LAG_DAYS,
             "RATIO_LOG_SD": RATIO_LOG_SD,
             "RATIO_DRIFT_SD_WEEKLY": RATIO_DRIFT_SD_WEEKLY,
+            "REPORT_INTERVAL_LOG_SD_COMMON": REPORT_INTERVAL_LOG_SD_COMMON,
+            "REPORT_INTERVAL_LOG_SD_DEATHS_EXTRA": REPORT_INTERVAL_LOG_SD_DEATHS_EXTRA,
             "BACKLOG_PROB_PER_WEEK": BACKLOG_PROB_PER_WEEK,
             "BACKLOG_SIZE_DAYS_MIN": BACKLOG_SIZE_DAYS_MIN,
             "BACKLOG_SIZE_DAYS_MAX": BACKLOG_SIZE_DAYS_MAX,
@@ -332,8 +361,26 @@ def simulate(cases, deaths, anchor_date, horizon_dates, n_paths=N_PATHS, seed=SE
     for back in range(0, DEATH_LAG_DAYS + 1):
         mu_c_hist[-back] = L0 * np.exp((g / 7.0) * (-back))
 
-    new_cases = np.zeros((N, 4), dtype=np.int64)
-    new_deaths = np.zeros((N, 4), dtype=np.int64)
+    nH = len(bounds)
+    new_cases = np.zeros((N, nH), dtype=np.int64)
+    new_deaths = np.zeros((N, nH), dtype=np.int64)
+
+    # Which horizon interval does each day t belong to?  (t = 1..n_days)
+    interval_of_day = {}
+    for t in range(1, n_days + 1):
+        for hi, ub in enumerate(bounds):
+            lb = 0 if hi == 0 else bounds[hi - 1]
+            if lb < t <= ub:
+                interval_of_day[t] = hi
+                break
+
+    # Per-interval reporting-completeness multipliers (see parameter notes).
+    # Mean-zero in log, so the median path is unchanged; drawn once per
+    # interval per path and applied to every day inside that interval.
+    rep_common = np.exp(rng.normal(0.0, REPORT_INTERVAL_LOG_SD_COMMON, (N, nH)))
+    rep_d_extra = np.exp(rng.normal(0.0, REPORT_INTERVAL_LOG_SD_DEATHS_EXTRA, (N, nH)))
+    rep_cases = rep_common
+    rep_deaths = rep_common * rep_d_extra
 
     week_of_day = lambda t: (t - 1) // 7  # 0-based week index
 
@@ -359,27 +406,27 @@ def simulate(cases, deaths, anchor_date, horizon_dates, n_paths=N_PATHS, seed=SE
         rho = np.clip(np.exp(log_rho), RATIO_MIN, RATIO_MAX)
         mu_d = rho * mu_c_hist[t - DEATH_LAG_DAYS]
 
-        c_t = nbinom(rng, mu_c, NB_K_CASES_DAILY)
-        d_t = nbinom(rng, mu_d, NB_K_DEATHS_DAILY)
+        # apply this interval's reporting-completeness multiplier
+        hidx = interval_of_day[t]
+        mu_c_obs = mu_c * rep_cases[:, hidx]
+        mu_d_obs = mu_d * rep_deaths[:, hidx]
+
+        c_t = nbinom(rng, mu_c_obs, NB_K_CASES_DAILY)
+        d_t = nbinom(rng, mu_d_obs, NB_K_DEATHS_DAILY)
 
         # backlog dump (daily probability derived from the weekly rate)
         p_day = BACKLOG_PROB_PER_WEEK / 7.0
         dump = rng.random(N) < p_day
         if dump.any():
             size_days = rng.uniform(BACKLOG_SIZE_DAYS_MIN, BACKLOG_SIZE_DAYS_MAX, N)
-            extra_c = np.where(dump, rng.poisson(np.maximum(size_days * mu_c, 1e-9)), 0)
+            extra_c = np.where(dump, rng.poisson(np.maximum(size_days * mu_c_obs, 1e-9)), 0)
             c_t = c_t + extra_c
             if BACKLOG_DEATHS_FOLLOW:
-                extra_d = np.where(dump, rng.poisson(np.maximum(size_days * mu_d, 1e-9)), 0)
+                extra_d = np.where(dump, rng.poisson(np.maximum(size_days * mu_d_obs, 1e-9)), 0)
                 d_t = d_t + extra_d
 
-        # accumulate into the horizon bucket this day belongs to
-        for hi, ub in enumerate(bounds):
-            lb = 0 if hi == 0 else bounds[hi - 1]
-            if lb < t <= ub:
-                new_cases[:, hi] += c_t
-                new_deaths[:, hi] += d_t
-                break
+        new_cases[:, hidx] += c_t
+        new_deaths[:, hidx] += d_t
 
         # keep history small
         old = t - DEATH_LAG_DAYS - 1

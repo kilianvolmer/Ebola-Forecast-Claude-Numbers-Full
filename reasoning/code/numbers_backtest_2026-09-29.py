@@ -182,7 +182,7 @@ def main():
                   % (r["forecast_date"], r["horizon"], r["horizon_date"],
                      r["actual"], r["median"], r["log_ratio"], r["in50"], r["in90"]))
 
-    out = os.path.join(HERE, "_backtest_2026-09-29.json")
+    out = os.path.join(HERE, "numbers_backtest_2026-09-29.json")
     with open(out, "w") as fh:
         json.dump({"summary": summary, "records": records}, fh, indent=2)
     print("\nwrote", out)
