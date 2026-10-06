@@ -1,0 +1,734 @@
+{
+ "seed": 20261006,
+ "npath": 240000,
+ "frame": {
+  "forecast_date": "2026-10-06",
+  "anchor_date": "2026-10-02",
+  "anchor": {
+   "cases": 8442,
+   "deaths": 4080
+  },
+  "horizons": [
+   "2026-10-11",
+   "2026-10-18",
+   "2026-10-25",
+   "2026-11-01"
+  ],
+  "days_from_anchor": [
+   9,
+   16,
+   23,
+   30
+  ],
+  "current_week_ending": "2026-10-04"
+ },
+ "L0": {
+  "cases": 453.0,
+  "deaths": 228.0
+ },
+ "bloc_median_weekly_equiv_before_blend": [
+  428.0468469760941,
+  416.73820751372375,
+  408.6287875853011,
+  406.2623463584731
+ ],
+ "persistence_target": [
+  423.516352239746,
+  408.6226546784777,
+  398.57358075252364,
+  384.32637461167917
+ ],
+ "blend_factor": [
+  0.9952232114695302,
+  0.9911892989826049,
+  0.9888508635992609,
+  0.9753312233377806
+ ],
+ "median_new_cases": [
+  544,
+  410,
+  398,
+  394
+ ],
+ "median_new_deaths": [
+  281,
+  209,
+  203,
+  201
+ ],
+ "median_weekly_equiv_cases": [
+  423.1111111111111,
+  410.0,
+  398.0,
+  394.0
+ ],
+ "median_weekly_equiv_deaths": [
+  218.55555555555554,
+  209.0,
+  203.0,
+  201.0
+ ],
+ "median_cum_cases": [
+  8986,
+  9403,
+  9810,
+  10214
+ ],
+ "median_cum_deaths": [
+  4361,
+  4574,
+  4783,
+  4988
+ ],
+ "median_DC_ratio_block": [
+  0.5165441176470589,
+  0.5097560975609756,
+  0.5100502512562815,
+  0.5101522842639594
+ ],
+ "implied_logsd_cases_new": [
+  0.2260712416528386,
+  0.3083947130469153,
+  0.4007365452076194,
+  0.517441851342321
+ ],
+ "implied_logsd_deaths_new": [
+  0.2412779295029391,
+  0.32892959765964147,
+  0.41924477828450357,
+  0.5423701897170352
+ ],
+ "turning_points": {
+  "cases|+1": {
+   "raw_unrounded": {
+    "reacceleration": 0.26,
+    "plateau": 0.1533,
+    "peak_decline": 0.2803,
+    "continued_trend": 0.3063
+   },
+   "published": {
+    "reacceleration": 0.26,
+    "plateau": 0.15,
+    "peak_decline": 0.28,
+    "continued_trend": 0.31,
+    "any_substantial_change": 0.69
+   },
+   "W_median": 423.1111111111111,
+   "c_median": -0.06825730690799758,
+   "threshold_gbar_peak": -0.15157035148839434,
+   "threshold_gbar_plateau": -0.01657035148839435,
+   "band": 0.07232066157962608
+  },
+  "cases|+2": {
+   "raw_unrounded": {
+    "reacceleration": 0.284,
+    "plateau": 0.1315,
+    "peak_decline": 0.2064,
+    "continued_trend": 0.3782
+   },
+   "published": {
+    "reacceleration": 0.28,
+    "plateau": 0.13,
+    "peak_decline": 0.21,
+    "continued_trend": 0.38,
+    "any_substantial_change": 0.62
+   },
+   "W_median": 410.0,
+   "c_median": -0.09973496578468058,
+   "threshold_gbar_peak": -0.15157035148839434,
+   "threshold_gbar_plateau": -0.01657035148839435,
+   "band": 0.07232066157962608
+  },
+  "cases|+3": {
+   "raw_unrounded": {
+    "reacceleration": 0.3055,
+    "plateau": 0.1186,
+    "peak_decline": 0.166,
+    "continued_trend": 0.4099
+   },
+   "published": {
+    "reacceleration": 0.31,
+    "plateau": 0.12,
+    "peak_decline": 0.17,
+    "continued_trend": 0.4,
+    "any_substantial_change": 0.6
+   },
+   "W_median": 398.0,
+   "c_median": -0.12944012019859627,
+   "threshold_gbar_peak": -0.15157035148839434,
+   "threshold_gbar_plateau": -0.01657035148839435,
+   "band": 0.07232066157962608
+  },
+  "cases|+4": {
+   "raw_unrounded": {
+    "reacceleration": 0.3372,
+    "plateau": 0.1087,
+    "peak_decline": 0.141,
+    "continued_trend": 0.4131
+   },
+   "published": {
+    "reacceleration": 0.34,
+    "plateau": 0.11,
+    "peak_decline": 0.14,
+    "continued_trend": 0.41,
+    "any_substantial_change": 0.59
+   },
+   "W_median": 394.0,
+   "c_median": -0.1395412161851002,
+   "threshold_gbar_peak": -0.15157035148839434,
+   "threshold_gbar_plateau": -0.01657035148839435,
+   "band": 0.07232066157962608
+  },
+  "deaths|+1": {
+   "raw_unrounded": {
+    "reacceleration": 0.3128,
+    "plateau": 0.1676,
+    "peak_decline": 0.2418,
+    "continued_trend": 0.2779
+   },
+   "published": {
+    "reacceleration": 0.31,
+    "plateau": 0.17,
+    "peak_decline": 0.24,
+    "continued_trend": 0.28,
+    "any_substantial_change": 0.72
+   },
+   "W_median": 218.55555555555554,
+   "c_median": -0.042305387901601155,
+   "threshold_gbar_peak": -0.15900532997591244,
+   "threshold_gbar_plateau": -0.024005329975912433,
+   "band": 0.07232066157962608
+  },
+  "deaths|+2": {
+   "raw_unrounded": {
+    "reacceleration": 0.3073,
+    "plateau": 0.1536,
+    "peak_decline": 0.1934,
+    "continued_trend": 0.3457
+   },
+   "published": {
+    "reacceleration": 0.31,
+    "plateau": 0.15,
+    "peak_decline": 0.19,
+    "continued_trend": 0.35,
+    "any_substantial_change": 0.65
+   },
+   "W_median": 209.0,
+   "c_median": -0.08701137698962981,
+   "threshold_gbar_peak": -0.15900532997591244,
+   "threshold_gbar_plateau": -0.024005329975912433,
+   "band": 0.07232066157962608
+  },
+  "deaths|+3": {
+   "raw_unrounded": {
+    "reacceleration": 0.3249,
+    "plateau": 0.1421,
+    "peak_decline": 0.1542,
+    "continued_trend": 0.3788
+   },
+   "published": {
+    "reacceleration": 0.32,
+    "plateau": 0.14,
+    "peak_decline": 0.15,
+    "continued_trend": 0.39,
+    "any_substantial_change": 0.61
+   },
+   "W_median": 203.0,
+   "c_median": -0.11613964991265345,
+   "threshold_gbar_peak": -0.15900532997591244,
+   "threshold_gbar_plateau": -0.024005329975912433,
+   "band": 0.07232066157962608
+  },
+  "deaths|+4": {
+   "raw_unrounded": {
+    "reacceleration": 0.3508,
+    "plateau": 0.1307,
+    "peak_decline": 0.1332,
+    "continued_trend": 0.3853
+   },
+   "published": {
+    "reacceleration": 0.35,
+    "plateau": 0.13,
+    "peak_decline": 0.13,
+    "continued_trend": 0.39,
+    "any_substantial_change": 0.61
+   },
+   "W_median": 201.0,
+   "c_median": -0.12604072089536505,
+   "threshold_gbar_peak": -0.15900532997591244,
+   "threshold_gbar_plateau": -0.024005329975912433,
+   "band": 0.07232066157962608
+  }
+ },
+ "spillover": {
+  "gamma_a": 0.77,
+  "gamma_b": 7425.44,
+  "lamU_mean": 0.00010388655325152994,
+  "lamU_q5_50_95": [
+   2.5296152275429237e-06,
+   6.35296777838398e-05,
+   0.0003430702780407182
+  ],
+  "median_cum_exposure": [
+   547.0007272103023,
+   964.2207566898112,
+   1369.5437684246222,
+   1772.5028870615047
+  ],
+  "raw_any_before_rounding": {
+   "imported": [
+    0.08625615521365049,
+    0.14064237377399483,
+    0.18761392110814948,
+    0.22995317400174112
+   ],
+   "local": [
+    0.0004628030838675264,
+    0.005515297371599304,
+    0.018135498870162376,
+    0.03604242105147175
+   ]
+  },
+  "imported": {
+   "Angola": [
+    0.001,
+    0.002,
+    0.003,
+    0.004
+   ],
+   "Burundi": [
+    0.003,
+    0.006,
+    0.008,
+    0.011
+   ],
+   "Central African Republic": [
+    0.005,
+    0.009,
+    0.013,
+    0.017
+   ],
+   "Republic of the Congo": [
+    0.003,
+    0.006,
+    0.008,
+    0.011
+   ],
+   "Rwanda": [
+    0.008,
+    0.014,
+    0.02,
+    0.027
+   ],
+   "South Sudan": [
+    0.014,
+    0.025,
+    0.035,
+    0.046
+   ],
+   "Tanzania": [
+    0.002,
+    0.004,
+    0.005,
+    0.007
+   ],
+   "Uganda": [
+    0.054,
+    0.091,
+    0.124,
+    0.156
+   ],
+   "Zambia": [
+    0.002,
+    0.003,
+    0.004,
+    0.005
+   ],
+   "ANY_NEIGHBOUR": [
+    0.086,
+    0.141,
+    0.188,
+    0.23
+   ]
+  },
+  "local": {
+   "Angola": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Burundi": [
+    0.0,
+    0.0,
+    0.001,
+    0.001
+   ],
+   "Central African Republic": [
+    0.0,
+    0.0,
+    0.001,
+    0.003
+   ],
+   "Republic of the Congo": [
+    0.0,
+    0.0,
+    0.001,
+    0.001
+   ],
+   "Rwanda": [
+    0.0,
+    0.0,
+    0.001,
+    0.002
+   ],
+   "South Sudan": [
+    0.0,
+    0.001,
+    0.004,
+    0.008
+   ],
+   "Tanzania": [
+    0.0,
+    0.0,
+    0.0,
+    0.001
+   ],
+   "Uganda": [
+    0.0,
+    0.003,
+    0.01,
+    0.02
+   ],
+   "Zambia": [
+    0.0,
+    0.0,
+    0.0,
+    0.001
+   ],
+   "ANY_NEIGHBOUR": [
+    0.0,
+    0.004,
+    0.018,
+    0.036
+   ]
+  },
+  "sum_pi_imported": [
+   0.092,
+   0.16,
+   0.22,
+   0.284
+  ],
+  "max_pi_imported": [
+   0.054,
+   0.091,
+   0.124,
+   0.156
+  ]
+ },
+ "underreporting": {
+  "cases|reporting_rate": [
+   0.386,
+   0.44,
+   0.478,
+   0.508,
+   0.534,
+   0.557,
+   0.578,
+   0.598,
+   0.617,
+   0.635,
+   0.653,
+   0.67,
+   0.688,
+   0.707,
+   0.725,
+   0.746,
+   0.768,
+   0.794,
+   0.829
+  ],
+  "cases|underreporting_rate": [
+   0.171,
+   0.206,
+   0.232,
+   0.254,
+   0.275,
+   0.293,
+   0.312,
+   0.33,
+   0.347,
+   0.365,
+   0.383,
+   0.402,
+   0.422,
+   0.443,
+   0.466,
+   0.492,
+   0.522,
+   0.56,
+   0.614
+  ],
+  "cases|underreporting_factor": [
+   1.21,
+   1.26,
+   1.3,
+   1.34,
+   1.38,
+   1.42,
+   1.45,
+   1.49,
+   1.53,
+   1.58,
+   1.62,
+   1.67,
+   1.73,
+   1.8,
+   1.87,
+   1.97,
+   2.09,
+   2.27,
+   2.59
+  ],
+  "deaths|reporting_rate": [
+   0.491,
+   0.553,
+   0.593,
+   0.625,
+   0.651,
+   0.674,
+   0.695,
+   0.713,
+   0.731,
+   0.747,
+   0.763,
+   0.778,
+   0.793,
+   0.808,
+   0.824,
+   0.84,
+   0.857,
+   0.876,
+   0.901
+  ],
+  "deaths|underreporting_rate": [
+   0.099,
+   0.124,
+   0.143,
+   0.16,
+   0.176,
+   0.192,
+   0.207,
+   0.222,
+   0.237,
+   0.253,
+   0.269,
+   0.287,
+   0.305,
+   0.326,
+   0.349,
+   0.375,
+   0.407,
+   0.447,
+   0.509
+  ],
+  "deaths|underreporting_factor": [
+   1.11,
+   1.14,
+   1.17,
+   1.19,
+   1.21,
+   1.24,
+   1.26,
+   1.28,
+   1.31,
+   1.34,
+   1.37,
+   1.4,
+   1.44,
+   1.48,
+   1.54,
+   1.6,
+   1.69,
+   1.81,
+   2.03
+  ]
+ },
+ "implied_true_cfr_q5_50_95": [
+  0.33844898316215316,
+  0.41676384887335427,
+  0.4733378936337592
+ ],
+ "reported_cfr_anchor": 0.48329779673063256,
+ "late_reporting": {
+  "cases": {
+   "scenario_identity_max_abs_error": 0.0,
+   "unreported": 0.8909912915500109,
+   "late": [
+    0.4655738258153124,
+    0.27023102510374625,
+    0.08113552912085181,
+    0.022862778514620707
+   ],
+   "still": [
+    0.42404915326697046,
+    0.15077240760763733,
+    0.06928079707394391,
+    0.044076984360708116
+   ]
+  },
+  "deaths": {
+   "scenario_identity_max_abs_error": 0.0,
+   "unreported": 0.5939775865461921,
+   "late": [
+    0.48343747598661047,
+    0.07362042163845278,
+    0.010764264797768819,
+    0.004166785237853465
+   ],
+   "still": [
+    0.1027046672427992,
+    0.027832620032909428,
+    0.015373258619632069,
+    0.010923565176023109
+   ]
+  }
+ },
+ "params": {
+  "NPATH": 240000,
+  "catchup_haircut": 0.98,
+  "catchup_logsd": 0.115,
+  "level_poisson_logsd_cases": 0.047,
+  "level_poisson_logsd_deaths": 0.066,
+  "share_Ituri": 0.5733,
+  "share_Ituri_sd": 0.045,
+  "share_Other": 0.0693,
+  "share_Other_sd": 0.012,
+  "gA0": 0.885,
+  "gA0_logsd": 0.055,
+  "gB0": 1.12,
+  "gB0_logsd": 0.16,
+  "gC0": 1.05,
+  "gC0_logsd": 0.12,
+  "gAinf": 0.93,
+  "gAinf_sd": 0.055,
+  "rhoA": 0.7,
+  "gBinf": 0.95,
+  "gBinf_sd": 0.09,
+  "rhoB": 0.6,
+  "gCinf": 0.97,
+  "gCinf_sd": 0.08,
+  "rhoC": 0.6,
+  "ar_memory": 0.85,
+  "sigA": 0.075,
+  "sigB": 0.15,
+  "sigC": 0.16,
+  "pA_up": 0.06,
+  "pA_dn": 0.08,
+  "pB_up": 0.12,
+  "pB_dn": 0.08,
+  "pC_up": 0.1,
+  "pC_dn": 0.06,
+  "shock_up_mean": 0.28,
+  "shock_up_sd": 0.14,
+  "shock_dn_mean": -0.25,
+  "shock_dn_sd": 0.12,
+  "w_bloc": 0.55,
+  "backtest_bias": [
+   -0.0673,
+   -0.1031,
+   -0.128,
+   -0.1644
+  ],
+  "model_err_step_sd": 0.072,
+  "cfrA": 0.4604,
+  "cfrB": 0.5908,
+  "cfrC": 0.4048,
+  "cfr_path_logsd": 0.05,
+  "death_kernel_w0": 0.9,
+  "p_report_shock": 0.12,
+  "backlog_lo": 1.15,
+  "backlog_hi": 1.55,
+  "gap_lo": 0.65,
+  "gap_hi": 0.9,
+  "borrow_back": 0.45,
+  "obs_logsd_cases": 0.105,
+  "obs_logsd_deaths": 0.12,
+  "plateau_band": 0.075,
+  "steeper_margin_log": 0.095,
+  "flatter_margin_log": 0.04,
+  "g_cur_cases": 0.945,
+  "g_cur_deaths": 0.938,
+  "rC_median": 0.635,
+  "rC_logit_sd": 0.62,
+  "delta_mean": 0.53,
+  "delta_sd": 0.28,
+  "NDRAW_UR": 400000,
+  "NSCEN": 120000,
+  "case_mix": [
+   [
+    0.6,
+    7.5,
+    4.3
+   ],
+   [
+    0.33,
+    12.3,
+    5.5
+   ],
+   [
+    0.07,
+    45.0,
+    30.0
+   ]
+  ],
+  "death_mix": [
+   [
+    0.36,
+    2.0,
+    1.3
+   ],
+   [
+    0.61,
+    5.5,
+    3.4
+   ],
+   [
+    0.03,
+    35.0,
+    25.0
+   ]
+  ],
+  "delay_shared_logsd": 0.22,
+  "delay_comp_logsd": 0.12,
+  "dirichlet_conc": 50.0,
+  "early_period_downweight": 0.03,
+  "xi_logsd": 0.35,
+  "corridor_w": {
+   "Uganda": 1.0,
+   "South Sudan": 0.25,
+   "Rwanda": 0.14,
+   "Central African Republic": 0.09,
+   "Burundi": 0.055,
+   "Republic of the Congo": 0.055,
+   "Tanzania": 0.035,
+   "Zambia": 0.028,
+   "Angola": 0.022
+  },
+  "q_local": {
+   "Uganda": 0.3,
+   "South Sudan": 0.5,
+   "Rwanda": 0.22,
+   "Central African Republic": 0.48,
+   "Burundi": 0.38,
+   "Republic of the Congo": 0.4,
+   "Tanzania": 0.28,
+   "Zambia": 0.3,
+   "Angola": 0.32
+  },
+  "gi_mean": 15.4,
+  "gi_sd": 9.3,
+  "conf_mean": 5.0,
+  "conf_sd": 3.0
+ }
+}

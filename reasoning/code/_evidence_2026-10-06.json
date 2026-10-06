@@ -1,0 +1,591 @@
+{
+ "forecast_date": "2026-10-06",
+ "cutoff": "2026-10-06T01:00Z",
+ "anchor_date": "2026-10-02",
+ "anchor_cases": 8442,
+ "anchor_deaths": 4080,
+ "L0_cases": 453.0,
+ "L0_deaths": 228.0,
+ "screen": {
+  "n_case_rows": 133,
+  "n_death_rows": 133,
+  "first_date": "2026-05-14",
+  "anchor_date": "2026-10-02",
+  "case_monotonicity_violations": [],
+  "death_monotonicity_violations": [],
+  "isolation_last_date": "2026-10-02",
+  "recovered_last_date": "2026-10-02",
+  "case_spikes_x3": [
+   {
+    "date": "2026-05-28",
+    "value": 85,
+    "trailing14_median": 11.5
+   },
+   {
+    "date": "2026-05-29",
+    "value": 53,
+    "trailing14_median": 13
+   },
+   {
+    "date": "2026-06-04",
+    "value": 71,
+    "trailing14_median": 18.5
+   },
+   {
+    "date": "2026-07-22",
+    "value": 369,
+    "trailing14_median": 51.0
+   }
+  ],
+  "death_spikes_x3": [
+   {
+    "date": "2026-05-26",
+    "value": 5,
+    "trailing14_median": 0.5
+   },
+   {
+    "date": "2026-06-01",
+    "value": 12,
+    "trailing14_median": 0.5
+   },
+   {
+    "date": "2026-06-04",
+    "value": 18,
+    "trailing14_median": 2.0
+   },
+   {
+    "date": "2026-06-07",
+    "value": 10,
+    "trailing14_median": 3.0
+   },
+   {
+    "date": "2026-06-08",
+    "value": 14,
+    "trailing14_median": 4.5
+   },
+   {
+    "date": "2026-06-17",
+    "value": 30,
+    "trailing14_median": 7.5
+   },
+   {
+    "date": "2026-06-30",
+    "value": 39,
+    "trailing14_median": 10.5
+   },
+   {
+    "date": "2026-07-06",
+    "value": 59,
+    "trailing14_median": 14.0
+   },
+   {
+    "date": "2026-07-22",
+    "value": 236,
+    "trailing14_median": 32.0
+   }
+  ]
+ },
+ "weekly": [
+  {
+   "week_ending": "2026-06-07",
+   "cases": 229.0,
+   "deaths": 53.0
+  },
+  {
+   "week_ending": "2026-06-14",
+   "cases": 258.0,
+   "deaths": 91.0
+  },
+  {
+   "week_ending": "2026-06-21",
+   "cases": 240.0,
+   "deaths": 75.0
+  },
+  {
+   "week_ending": "2026-06-28",
+   "cases": 255.5,
+   "deaths": 112.5
+  },
+  {
+   "week_ending": "2026-07-05",
+   "cases": 320.5,
+   "deaths": 141.5
+  },
+  {
+   "week_ending": "2026-07-12",
+   "cases": 339.0,
+   "deaths": 198.0
+  },
+  {
+   "week_ending": "2026-07-19",
+   "cases": 460.0,
+   "deaths": 248.0
+  },
+  {
+   "week_ending": "2026-07-26",
+   "cases": 839.0,
+   "deaths": 470.0
+  },
+  {
+   "week_ending": "2026-08-02",
+   "cases": 540.0,
+   "deaths": 270.0
+  },
+  {
+   "week_ending": "2026-08-09",
+   "cases": 579.0,
+   "deaths": 304.0
+  },
+  {
+   "week_ending": "2026-08-16",
+   "cases": 640.0,
+   "deaths": 367.0
+  },
+  {
+   "week_ending": "2026-08-23",
+   "cases": 563.0,
+   "deaths": 302.0
+  },
+  {
+   "week_ending": "2026-08-30",
+   "cases": 516.0,
+   "deaths": 270.0
+  },
+  {
+   "week_ending": "2026-09-06",
+   "cases": 586.0,
+   "deaths": 276.0
+  },
+  {
+   "week_ending": "2026-09-13",
+   "cases": 572.0,
+   "deaths": 284.0
+  },
+  {
+   "week_ending": "2026-09-20",
+   "cases": 475.0,
+   "deaths": 222.0
+  },
+  {
+   "week_ending": "2026-09-27",
+   "cases": 383.0,
+   "deaths": 192.0
+  }
+ ],
+ "rolling7_last40": [
+  {
+   "date": "2026-08-24",
+   "c7": 551.0,
+   "d7": 295.0
+  },
+  {
+   "date": "2026-08-25",
+   "c7": 505.0,
+   "d7": 268.0
+  },
+  {
+   "date": "2026-08-26",
+   "c7": 504.0,
+   "d7": 270.0
+  },
+  {
+   "date": "2026-08-27",
+   "c7": 488.0,
+   "d7": 267.0
+  },
+  {
+   "date": "2026-08-28",
+   "c7": 487.0,
+   "d7": 256.0
+  },
+  {
+   "date": "2026-08-29",
+   "c7": 527.0,
+   "d7": 269.0
+  },
+  {
+   "date": "2026-08-30",
+   "c7": 516.0,
+   "d7": 270.0
+  },
+  {
+   "date": "2026-08-31",
+   "c7": 530.0,
+   "d7": 292.0
+  },
+  {
+   "date": "2026-09-01",
+   "c7": 537.0,
+   "d7": 295.0
+  },
+  {
+   "date": "2026-09-02",
+   "c7": 548.0,
+   "d7": 286.0
+  },
+  {
+   "date": "2026-09-03",
+   "c7": 573.0,
+   "d7": 271.0
+  },
+  {
+   "date": "2026-09-04",
+   "c7": 577.0,
+   "d7": 272.0
+  },
+  {
+   "date": "2026-09-05",
+   "c7": 563.0,
+   "d7": 264.0
+  },
+  {
+   "date": "2026-09-06",
+   "c7": 586.0,
+   "d7": 276.0
+  },
+  {
+   "date": "2026-09-07",
+   "c7": 571.0,
+   "d7": 260.0
+  },
+  {
+   "date": "2026-09-08",
+   "c7": 593.0,
+   "d7": 271.0
+  },
+  {
+   "date": "2026-09-09",
+   "c7": 600.0,
+   "d7": 277.0
+  },
+  {
+   "date": "2026-09-10",
+   "c7": 586.0,
+   "d7": 303.0
+  },
+  {
+   "date": "2026-09-11",
+   "c7": 591.0,
+   "d7": 303.0
+  },
+  {
+   "date": "2026-09-12",
+   "c7": 596.0,
+   "d7": 300.0
+  },
+  {
+   "date": "2026-09-13",
+   "c7": 572.0,
+   "d7": 284.0
+  },
+  {
+   "date": "2026-09-14",
+   "c7": 588.0,
+   "d7": 278.0
+  },
+  {
+   "date": "2026-09-15",
+   "c7": 561.0,
+   "d7": 267.0
+  },
+  {
+   "date": "2026-09-16",
+   "c7": 533.0,
+   "d7": 256.0
+  },
+  {
+   "date": "2026-09-17",
+   "c7": 519.0,
+   "d7": 241.0
+  },
+  {
+   "date": "2026-09-18",
+   "c7": 501.0,
+   "d7": 239.0
+  },
+  {
+   "date": "2026-09-19",
+   "c7": 472.0,
+   "d7": 224.0
+  },
+  {
+   "date": "2026-09-20",
+   "c7": 475.0,
+   "d7": 222.0
+  },
+  {
+   "date": "2026-09-21",
+   "c7": 428.0,
+   "d7": 214.0
+  },
+  {
+   "date": "2026-09-22",
+   "c7": 416.0,
+   "d7": 202.0
+  },
+  {
+   "date": "2026-09-23",
+   "c7": 415.0,
+   "d7": 194.0
+  },
+  {
+   "date": "2026-09-24",
+   "c7": 405.0,
+   "d7": 194.0
+  },
+  {
+   "date": "2026-09-25",
+   "c7": 375.0,
+   "d7": 176.0
+  },
+  {
+   "date": "2026-09-26",
+   "c7": 395.0,
+   "d7": 202.0
+  },
+  {
+   "date": "2026-09-27",
+   "c7": 383.0,
+   "d7": 192.0
+  },
+  {
+   "date": "2026-09-28",
+   "c7": 398.0,
+   "d7": 195.0
+  },
+  {
+   "date": "2026-09-29",
+   "c7": 404.0,
+   "d7": 203.0
+  },
+  {
+   "date": "2026-09-30",
+   "c7": 410.0,
+   "d7": 219.0
+  },
+  {
+   "date": "2026-10-01",
+   "c7": 430.0,
+   "d7": 209.0
+  },
+  {
+   "date": "2026-10-02",
+   "c7": 453.0,
+   "d7": 228.0
+  }
+ ],
+ "growth_cases": {
+  "ratio_7on7": 1.208,
+  "ols_10d": 1.0775,
+  "ols_14d": 0.9616,
+  "ols_21d": 0.8665,
+  "ols_28d": 0.8798
+ },
+ "growth_deaths": {
+  "ratio_7on7": 1.2955,
+  "ols_10d": 1.1405,
+  "ols_14d": 0.9991,
+  "ols_21d": 0.8816,
+  "ols_28d": 0.8932
+ },
+ "g_reactive_cases": 1.0205,
+ "g_reactive_deaths": 1.0681,
+ "rt_proxy_cases_reactive": 1.0453,
+ "rt_proxy_deaths_reactive": 1.1516,
+ "dow_cases": {
+  "0": 0.9229,
+  "1": 0.9499,
+  "2": 1.1154,
+  "3": 0.9929,
+  "4": 1.0603,
+  "5": 1.0655,
+  "6": 0.8932
+ },
+ "dow_deaths": {
+  "0": 1.0318,
+  "1": 0.961,
+  "2": 0.9379,
+  "3": 0.9178,
+  "4": 1.0363,
+  "5": 1.0809,
+  "6": 1.0342
+ },
+ "weekly_death_case_ratio": [
+  {
+   "week_ending": "2026-08-02",
+   "ratio": 0.5
+  },
+  {
+   "week_ending": "2026-08-09",
+   "ratio": 0.525
+  },
+  {
+   "week_ending": "2026-08-16",
+   "ratio": 0.5734
+  },
+  {
+   "week_ending": "2026-08-23",
+   "ratio": 0.5364
+  },
+  {
+   "week_ending": "2026-08-30",
+   "ratio": 0.5233
+  },
+  {
+   "week_ending": "2026-09-06",
+   "ratio": 0.471
+  },
+  {
+   "week_ending": "2026-09-13",
+   "ratio": 0.4965
+  },
+  {
+   "week_ending": "2026-09-20",
+   "ratio": 0.4674
+  },
+  {
+   "week_ending": "2026-09-27",
+   "ratio": 0.5013
+  }
+ ],
+ "phi_recent": [
+  {
+   "end": "2026-10-02",
+   "phi": 0.5167
+  },
+  {
+   "end": "2026-09-25",
+   "phi": 0.4468
+  },
+  {
+   "end": "2026-09-18",
+   "phi": 0.4645
+  },
+  {
+   "end": "2026-09-11",
+   "phi": 0.5145
+  },
+  {
+   "end": "2026-09-04",
+   "phi": 0.4827
+  },
+  {
+   "end": "2026-08-28",
+   "phi": 0.5057
+  },
+  {
+   "end": "2026-08-21",
+   "phi": 0.5406
+  },
+  {
+   "end": "2026-08-14",
+   "phi": 0.575
+  }
+ ],
+ "phi_now": 0.4895,
+ "confirmation_yield": [
+  {
+   "week_ending": "2026-10-02",
+   "cases": 453.0,
+   "iso_mean": 822.4,
+   "yield_per_iso_day": 0.0787
+  },
+  {
+   "week_ending": "2026-09-25",
+   "cases": 375.0,
+   "iso_mean": 857.1,
+   "yield_per_iso_day": 0.0625
+  },
+  {
+   "week_ending": "2026-09-18",
+   "cases": 501.0,
+   "iso_mean": 920,
+   "yield_per_iso_day": 0.0778
+  },
+  {
+   "week_ending": "2026-09-11",
+   "cases": 591.0,
+   "iso_mean": 833,
+   "yield_per_iso_day": 0.1014
+  },
+  {
+   "week_ending": "2026-09-04",
+   "cases": 577.0,
+   "iso_mean": 779.6,
+   "yield_per_iso_day": 0.1057
+  },
+  {
+   "week_ending": "2026-08-28",
+   "cases": 487.0,
+   "iso_mean": 821.4,
+   "yield_per_iso_day": 0.0847
+  }
+ ],
+ "bloc": {
+  "wk_equiv_0923_0926": {
+   "national": 413.0,
+   "Ituri": 287.0,
+   "NordKivu": 100.3,
+   "Other": 25.7
+  },
+  "wk_equiv_0926_1002": {
+   "national": 437.5,
+   "Ituri": 250.8,
+   "NordKivu": 156.3,
+   "Other": 30.3
+  },
+  "wk_equiv_0923_1002": {
+   "national": 429.3,
+   "Ituri": 262.9,
+   "NordKivu": 137.7,
+   "Other": 28.8
+  },
+  "shares_recent": {
+   "Ituri": 0.5733,
+   "NordKivu": 0.3573,
+   "Other": 0.0693
+  },
+  "levels_on_L0": {
+   "Ituri": 259.7,
+   "NordKivu": 161.8,
+   "Other": 31.4
+  },
+  "measured_weekly_factor": {
+   "Ituri": 0.828,
+   "NordKivu": 1.8609,
+   "Other": 1.2593
+  }
+ },
+ "uganda": {
+  "report_days_with_new_cases": 9,
+  "last_new_case_report_date": "2026-06-21",
+  "cumulative_cases": 20,
+  "imported": 15,
+  "local": 5,
+  "deaths": 2,
+  "travellers_screened": 5465,
+  "dashboard_as_of": "2026-07-28",
+  "drc_confirmed_cases_at_uganda_last_importation": 1048,
+  "drc_confirmed_cases_since": 7394
+ },
+ "prior_scoring": {
+  "prior_forecast_date": "2026-09-29",
+  "prior_anchor": "2026-09-26",
+  "prior_anchor_cases": 8067,
+  "prior_anchor_deaths": 3901,
+  "observed_0927_1002_cases": 375,
+  "observed_0927_1002_deaths": 179,
+  "completion_1003_1004_cases": 126.8,
+  "completion_1003_1004_deaths": 68.9,
+  "realised_plus1_cases": 501.8,
+  "realised_plus1_deaths": 247.9,
+  "prior_plus1_cases_median": 369.0,
+  "prior_plus1_cases_median_over_realised": 0.7354,
+  "prior_plus1_cases_realised_pit_percentile": 95,
+  "prior_plus1_cases_log_error": 0.3073,
+  "prior_plus1_deaths_median": 195.0,
+  "prior_plus1_deaths_median_over_realised": 0.7866,
+  "prior_plus1_deaths_realised_pit_percentile": 95,
+  "prior_plus1_deaths_log_error": 0.24
+ }
+}
