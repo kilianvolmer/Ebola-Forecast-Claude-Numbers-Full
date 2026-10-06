@@ -1,0 +1,172 @@
+{
+  "forecast_date": "2026-10-06",
+  "cutoff": "2026-10-06T01:00Z",
+  "anchor_date": "2026-10-02",
+  "anchor_cases": 8442,
+  "anchor_deaths": 4080,
+  "horizons": [
+    {
+      "h": "+1",
+      "date": "2026-10-11",
+      "days_from_anchor": 9
+    },
+    {
+      "h": "+2",
+      "date": "2026-10-18",
+      "days_from_anchor": 16
+    },
+    {
+      "h": "+3",
+      "date": "2026-10-25",
+      "days_from_anchor": 23
+    },
+    {
+      "h": "+4",
+      "date": "2026-11-01",
+      "days_from_anchor": 30
+    }
+  ],
+  "central_level_cases_per_day": 62.000369021728055,
+  "central_growth_per_day": -0.0021727286311390265,
+  "central_growth_weekly_factor": 0.9849059738192575,
+  "central_rho": 0.48091290764322514,
+  "qp_fits": {
+    "14": [
+      67.70132323024805,
+      0.02136230048261362
+    ],
+    "21": [
+      58.66879663556688,
+      -0.007472803496646264
+    ],
+    "28": [
+      55.635750358140854,
+      -0.014946118899585317
+    ],
+    "56": [
+      61.08203699551673,
+      -0.007483356981862444
+    ]
+  },
+  "trailing_rates": {
+    "7": 64.71428571428571,
+    "10": 62.2,
+    "14": 59.142857142857146,
+    "21": 63.285714285714285,
+    "28": 68.57142857142857
+  },
+  "params": {
+    "GROWTH_WINDOW_WEIGHTS": [
+      [
+        14,
+        0.2
+      ],
+      [
+        21,
+        0.25
+      ],
+      [
+        28,
+        0.3
+      ],
+      [
+        56,
+        0.25
+      ]
+    ],
+    "GROWTH_PERSISTENCE_WEIGHT": 0.45,
+    "GROWTH_SD": 0.017,
+    "GROWTH_T_DF": 5,
+    "DAMP": 0.85,
+    "RW_SD": 0.0145,
+    "REGIME_SHIFT_SD": 0.05,
+    "LEVEL_WINDOW_WEIGHTS": [
+      [
+        7,
+        0.4
+      ],
+      [
+        10,
+        0.25
+      ],
+      [
+        14,
+        0.2
+      ],
+      [
+        21,
+        0.15
+      ]
+    ],
+    "LEVEL_LOGSD": 0.075,
+    "WIN_SHOCK_SD": 0.1,
+    "K_DAY_CASES": 36.0,
+    "K_DAY_DEATHS": 120.0,
+    "DEATH_LAG_DAYS": 1,
+    "RHO_WINDOW_WEIGHTS": [
+      [
+        7,
+        0.2
+      ],
+      [
+        14,
+        0.3
+      ],
+      [
+        21,
+        0.3
+      ],
+      [
+        28,
+        0.2
+      ]
+    ],
+    "RHO_ADJ": 0.98,
+    "RHO0_FALLBACK": 0.492,
+    "RHO_BETA": -0.004,
+    "RHO_BETA_T_SCALE": 0.018,
+    "RHO_EPS_SD": 0.025,
+    "RHO_CLIP": [
+      0.25,
+      0.75
+    ],
+    "DEATH_CASE_NOISE_SHARE": 0.85,
+    "DUMP_HAZARD_PER_DAY": 0.0045,
+    "DUMP_SIZE_MEDIAN": 250.0,
+    "DUMP_SIZE_LOGSD": 0.55,
+    "DUMP_DEATH_RATIO_MEDIAN": 0.6,
+    "DUMP_DEATH_RATIO_LOGSD": 0.2,
+    "DUMP_DEATH_RATIO_CLIP": [
+      0.2,
+      0.9
+    ],
+    "NDRAWS": 160000,
+    "SEED": 20261006
+  },
+  "medians": {
+    "new_cases": [
+      551,
+      423,
+      419,
+      416
+    ],
+    "new_deaths": [
+      265,
+      202,
+      199,
+      197
+    ],
+    "cum_cases": [
+      8993,
+      9425,
+      9854,
+      10281
+    ],
+    "cum_deaths": [
+      4345,
+      4551,
+      4757,
+      4959
+    ]
+  }
+}

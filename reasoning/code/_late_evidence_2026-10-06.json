@@ -1,0 +1,1103 @@
+{
+ "frame": {
+  "forecast_date": "2026-10-06",
+  "last_row": "2026-10-02",
+  "anchor_date": "2026-10-02",
+  "anchor_cases": 8442,
+  "anchor_deaths": 4080,
+  "current_week_ending": "2026-10-04",
+  "cohort_start": "2026-09-28",
+  "n_observed": 5,
+  "horizons": {
+   "0": "2026-10-04",
+   "1": "2026-10-11",
+   "2": "2026-10-18",
+   "3": "2026-10-25",
+   "4": "2026-11-01"
+  }
+ },
+ "weekly": [
+  {
+   "week_ending": "2026-08-09",
+   "cases": 579,
+   "deaths": 304,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-08-02",
+    "2026-08-09"
+   ],
+   "d_bounds": [
+    "2026-08-02",
+    "2026-08-09"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-08-16",
+   "cases": 640,
+   "deaths": 367,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-08-09",
+    "2026-08-16"
+   ],
+   "d_bounds": [
+    "2026-08-09",
+    "2026-08-16"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-08-23",
+   "cases": 563,
+   "deaths": 302,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-08-16",
+    "2026-08-23"
+   ],
+   "d_bounds": [
+    "2026-08-16",
+    "2026-08-23"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-08-30",
+   "cases": 516,
+   "deaths": 270,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-08-23",
+    "2026-08-30"
+   ],
+   "d_bounds": [
+    "2026-08-23",
+    "2026-08-30"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-09-06",
+   "cases": 586,
+   "deaths": 276,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-08-30",
+    "2026-09-06"
+   ],
+   "d_bounds": [
+    "2026-08-30",
+    "2026-09-06"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-09-13",
+   "cases": 572,
+   "deaths": 284,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-09-06",
+    "2026-09-13"
+   ],
+   "d_bounds": [
+    "2026-09-06",
+    "2026-09-13"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-09-20",
+   "cases": 475,
+   "deaths": 222,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-09-13",
+    "2026-09-20"
+   ],
+   "d_bounds": [
+    "2026-09-13",
+    "2026-09-20"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-09-27",
+   "cases": 383,
+   "deaths": 192,
+   "n_obs": 7,
+   "c_bounds": [
+    "2026-09-20",
+    "2026-09-27"
+   ],
+   "d_bounds": [
+    "2026-09-20",
+    "2026-09-27"
+   ],
+   "partial": false
+  },
+  {
+   "week_ending": "2026-10-04",
+   "cases": 326,
+   "deaths": 156,
+   "n_obs": 5,
+   "c_bounds": [
+    "2026-09-27",
+    "2026-10-02"
+   ],
+   "d_bounds": [
+    "2026-09-27",
+    "2026-10-02"
+   ],
+   "partial": true
+  }
+ ],
+ "wow_cases_raw": [
+  1.1053540587219344,
+  0.8796875,
+  0.91651865008881,
+  1.1356589147286822,
+  0.9761092150170648,
+  0.8304195804195804,
+  0.8063157894736842,
+  0.8511749347258486
+ ],
+ "wow_deaths_raw": [
+  1.207236842105263,
+  0.8228882833787466,
+  0.8940397350993378,
+  1.0222222222222221,
+  1.0289855072463767,
+  0.7816901408450704,
+  0.8648648648648649,
+  0.8125
+ ],
+ "dow_factors": {
+  "cases": {
+   "Mon": 0.9387283236994219,
+   "Tue": 1.0228901734104046,
+   "Wed": 1.0987283236994219,
+   "Thu": 0.9470520231213871,
+   "Fri": 1.0730635838150289,
+   "Sat": 1.0423121387283236,
+   "Sun": 0.8772254335260116
+  },
+  "deaths": {
+   "Mon": 1.051543049792531,
+   "Tue": 1.0451893153526972,
+   "Wed": 0.9367219917012447,
+   "Thu": 0.904045643153527,
+   "Fri": 0.9784751037344398,
+   "Sat": 1.0578967842323652,
+   "Sun": 1.026128112033195
+  }
+ },
+ "completion": {
+  "cases": {
+   "observed": 326,
+   "dow_share": 0.7257803468208092,
+   "dow_completed": 449.1717107359032,
+   "flat_share": 0.7142857142857143,
+   "flat_completed": 456.4
+  },
+  "deaths": {
+   "observed": 156,
+   "dow_share": 0.7022821576763485,
+   "dow_completed": 222.13293943870016,
+   "flat_share": 0.7142857142857143,
+   "flat_completed": 218.4
+  }
+ },
+ "wow_completed": {
+  "cases": 1.1727720906942642,
+  "deaths": 1.1569423929098968
+ },
+ "dispersion": [
+  {
+   "week_ending": "2026-08-09",
+   "cases": {
+    "n": 5,
+    "raw_cv": 0.112095370488919,
+    "slope": 1.0111674492546274,
+    "det_cv": 0.11378936329705396,
+    "mean": 86.4
+   },
+   "deaths": {
+    "n": 5,
+    "raw_cv": 0.20165233614984646,
+    "slope": 0.992514438619763,
+    "det_cv": 0.20668639304412512,
+    "mean": 43.6
+   }
+  },
+  {
+   "week_ending": "2026-08-16",
+   "cases": {
+    "n": 7,
+    "raw_cv": 0.24779791886484842,
+    "slope": 1.0078069236052252,
+    "det_cv": 0.25564105309891116,
+    "mean": 91.42857142857143
+   },
+   "deaths": {
+    "n": 7,
+    "raw_cv": 0.21547144562701126,
+    "slope": 0.9907960690363857,
+    "det_cv": 0.21838522884098938,
+    "mean": 52.42857142857143
+   }
+  },
+  {
+   "week_ending": "2026-08-23",
+   "cases": {
+    "n": 7,
+    "raw_cv": 0.18001347551841787,
+    "slope": 0.9392923591827865,
+    "det_cv": 0.12858159941607958,
+    "mean": 80.42857142857143
+   },
+   "deaths": {
+    "n": 7,
+    "raw_cv": 0.16193599063047692,
+    "slope": 0.9655717918334816,
+    "det_cv": 0.14014744105500587,
+    "mean": 43.142857142857146
+   }
+  },
+  {
+   "week_ending": "2026-08-30",
+   "cases": {
+    "n": 7,
+    "raw_cv": 0.18694603816241823,
+    "slope": 1.0164727000849518,
+    "det_cv": 0.18166657018482998,
+    "mean": 73.71428571428571
+   },
+   "deaths": {
+    "n": 7,
+    "raw_cv": 0.15901502949962706,
+    "slope": 1.0465362869066512,
+    "det_cv": 0.12738680499984575,
+    "mean": 38.57142857142857
+   }
+  },
+  {
+   "week_ending": "2026-09-06",
+   "cases": {
+    "n": 7,
+    "raw_cv": 0.117388283426074,
+    "slope": 1.010243065404608,
+    "det_cv": 0.1187034257750908,
+    "mean": 83.71428571428571
+   },
+   "deaths": {
+    "n": 7,
+    "raw_cv": 0.2949951850628243,
+    "slope": 1.0118210914301213,
+    "det_cv": 0.3106525148605109,
+    "mean": 39.42857142857143
+   }
+  },
+  {
+   "week_ending": "2026-09-13",
+   "cases": {
+    "n": 7,
+    "raw_cv": 0.16655863941614674,
+    "slope": 0.9764304444408644,
+    "det_cv": 0.1655735028376498,
+    "mean": 81.71428571428571
+   },
+   "deaths": {
+    "n": 7,
+    "raw_cv": 0.11009740026658467,
+    "slope": 0.9745473811116836,
+    "det_cv": 0.09740124836193641,
+    "mean": 40.57142857142857
+   }
+  },
+  {
+   "week_ending": "2026-09-20",
+   "cases": {
+    "n": 7,
+    "raw_cv": 0.15087066489345244,
+    "slope": 0.9624546911352595,
+    "det_cv": 0.11577338389476018,
+    "mean": 67.85714285714286
+   },
+   "deaths": {
+    "n": 7,
+    "raw_cv": 0.14980440674158457,
+    "slope": 0.9802584857574714,
+    "det_cv": 0.15051873915894126,
+    "mean": 31.714285714285715
+   }
+  },
+  {
+   "week_ending": "2026-09-27",
+   "cases": {
+    "n": 7,
+    "raw_cv": 0.2609834393569375,
+    "slope": 1.041355478374988,
+    "det_cv": 0.2475290770592783,
+    "mean": 54.714285714285715
+   },
+   "deaths": {
+    "n": 7,
+    "raw_cv": 0.3965180481390475,
+    "slope": 1.0460224356892829,
+    "det_cv": 0.3756578387259369,
+    "mean": 27.428571428571427
+   }
+  },
+  {
+   "week_ending": "2026-10-04",
+   "cases": {
+    "n": 5,
+    "raw_cv": 0.16919896160149214,
+    "slope": 1.0752018958431935,
+    "det_cv": 0.1303016729235291,
+    "mean": 65.2
+   },
+   "deaths": {
+    "n": 5,
+    "raw_cv": 0.18467769603702477,
+    "slope": 1.0323757376129736,
+    "det_cv": 0.17195298913350268,
+    "mean": 31.2
+   }
+  }
+ ],
+ "detector": {
+  "cases_4wk": {
+   "total": 1756,
+   "flagged": 0,
+   "share": 0.0
+  },
+  "cases_8wk": {
+   "total": 4061,
+   "flagged": 0,
+   "share": 0.0
+  },
+  "deaths_4wk": {
+   "total": 854,
+   "flagged": 0,
+   "share": 0.0
+  },
+  "deaths_8wk": {
+   "total": 2069,
+   "flagged": 0,
+   "share": 0.0
+  }
+ },
+ "nearmiss_14d": [
+  {
+   "metric": "cases",
+   "date": "2026-09-21",
+   "inc": 40,
+   "trail_med": 66.0,
+   "ratio": 0.6060606060606061,
+   "excess": -26.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-22",
+   "inc": 47,
+   "trail_med": 61.0,
+   "ratio": 0.7704918032786885,
+   "excess": -14.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-23",
+   "inc": 70,
+   "trail_med": 61.0,
+   "ratio": 1.1475409836065573,
+   "excess": 9.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-24",
+   "inc": 56,
+   "trail_med": 61.0,
+   "ratio": 0.9180327868852459,
+   "excess": -5.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-25",
+   "inc": 43,
+   "trail_med": 58.0,
+   "ratio": 0.7413793103448276,
+   "excess": -15.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-26",
+   "inc": 78,
+   "trail_med": 56.0,
+   "ratio": 1.3928571428571428,
+   "excess": 22.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-27",
+   "inc": 49,
+   "trail_med": 56.0,
+   "ratio": 0.875,
+   "excess": -7.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-28",
+   "inc": 55,
+   "trail_med": 49.0,
+   "ratio": 1.1224489795918366,
+   "excess": 6.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-29",
+   "inc": 53,
+   "trail_med": 55.0,
+   "ratio": 0.9636363636363636,
+   "excess": -2.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-09-30",
+   "inc": 76,
+   "trail_med": 55.0,
+   "ratio": 1.3818181818181818,
+   "excess": 21.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-10-01",
+   "inc": 76,
+   "trail_med": 55.0,
+   "ratio": 1.3818181818181818,
+   "excess": 21.0
+  },
+  {
+   "metric": "cases",
+   "date": "2026-10-02",
+   "inc": 66,
+   "trail_med": 55.0,
+   "ratio": 1.2,
+   "excess": 11.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-21",
+   "inc": 27,
+   "trail_med": 33.0,
+   "ratio": 0.8181818181818182,
+   "excess": -6.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-22",
+   "inc": 20,
+   "trail_med": 32.0,
+   "ratio": 0.625,
+   "excess": -12.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-23",
+   "inc": 20,
+   "trail_med": 28.0,
+   "ratio": 0.7142857142857143,
+   "excess": -8.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-24",
+   "inc": 34,
+   "trail_med": 27.0,
+   "ratio": 1.2592592592592593,
+   "excess": 7.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-25",
+   "inc": 19,
+   "trail_med": 27.0,
+   "ratio": 0.7037037037037037,
+   "excess": -8.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-26",
+   "inc": 49,
+   "trail_med": 23.0,
+   "ratio": 2.130434782608696,
+   "excess": 26.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-27",
+   "inc": 23,
+   "trail_med": 27.0,
+   "ratio": 0.8518518518518519,
+   "excess": -4.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-28",
+   "inc": 30,
+   "trail_med": 23.0,
+   "ratio": 1.3043478260869565,
+   "excess": 7.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-29",
+   "inc": 28,
+   "trail_med": 23.0,
+   "ratio": 1.2173913043478262,
+   "excess": 5.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-09-30",
+   "inc": 36,
+   "trail_med": 28.0,
+   "ratio": 1.2857142857142858,
+   "excess": 8.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-10-01",
+   "inc": 24,
+   "trail_med": 30.0,
+   "ratio": 0.8,
+   "excess": -6.0
+  },
+  {
+   "metric": "deaths",
+   "date": "2026-10-02",
+   "inc": 38,
+   "trail_med": 28.0,
+   "ratio": 1.3571428571428572,
+   "excess": 10.0
+  }
+ ],
+ "last_flagged_dump": "2026-07-22",
+ "congestion": [
+  {
+   "week_ending": "2026-08-09",
+   "iso_mean": 540.0,
+   "n": 5,
+   "confirmations": 579,
+   "ratio": 0.9326424870466321
+  },
+  {
+   "week_ending": "2026-08-16",
+   "iso_mean": 703.8571428571429,
+   "n": 7,
+   "confirmations": 640,
+   "ratio": 1.0997767857142857
+  },
+  {
+   "week_ending": "2026-08-23",
+   "iso_mean": 791.1428571428571,
+   "n": 7,
+   "confirmations": 563,
+   "ratio": 1.4052270997208829
+  },
+  {
+   "week_ending": "2026-08-30",
+   "iso_mean": 789.8571428571429,
+   "n": 7,
+   "confirmations": 516,
+   "ratio": 1.530730897009967
+  },
+  {
+   "week_ending": "2026-09-06",
+   "iso_mean": 813.4285714285714,
+   "n": 7,
+   "confirmations": 586,
+   "ratio": 1.3881033642125793
+  },
+  {
+   "week_ending": "2026-09-13",
+   "iso_mean": 855.5714285714286,
+   "n": 7,
+   "confirmations": 572,
+   "ratio": 1.4957542457542456
+  },
+  {
+   "week_ending": "2026-09-20",
+   "iso_mean": 902.7142857142857,
+   "n": 7,
+   "confirmations": 475,
+   "ratio": 1.9004511278195488
+  },
+  {
+   "week_ending": "2026-09-27",
+   "iso_mean": 840.4285714285714,
+   "n": 7,
+   "confirmations": 383,
+   "ratio": 2.194330473703842
+  },
+  {
+   "week_ending": "2026-10-04",
+   "iso_mean": 833.4,
+   "n": 5,
+   "confirmations": 449.1717107359032,
+   "ratio": 1.8554151565658354
+  }
+ ],
+ "under_investigation_stale_days": 58,
+ "apparent_cfr": [
+  {
+   "date": "2026-08-09",
+   "cfr": 0.459027619265008,
+   "drift_per_day": NaN
+  },
+  {
+   "date": "2026-08-16",
+   "cfr": 0.4736108344951205,
+   "drift_per_day": 0.002083316461444638
+  },
+  {
+   "date": "2026-08-23",
+   "cfr": 0.4799426934097421,
+   "drift_per_day": 0.0009045512735173748
+  },
+  {
+   "date": "2026-08-30",
+   "cfr": 0.48360655737704916,
+   "drift_per_day": 0.0005234091381867224
+  },
+  {
+   "date": "2026-09-06",
+   "cfr": 0.48250074783128927,
+   "drift_per_day": -0.00015797279225141355
+  },
+  {
+   "date": "2026-09-13",
+   "cfr": 0.48360429870487737,
+   "drift_per_day": 0.00015765012479829993
+  },
+  {
+   "date": "2026-09-20",
+   "cfr": 0.4826070089227984,
+   "drift_per_day": -0.0001424699688684242
+  },
+  {
+   "date": "2026-09-27",
+   "cfr": 0.4834894036471168,
+   "drift_per_day": 0.00012605638918834167
+  },
+  {
+   "date": "2026-10-02",
+   "cfr": 0.48329779673063256,
+   "drift_per_day": -3.8321383296846534e-05
+  }
+ ],
+ "resolved": [
+  {
+   "date": "2026-09-17",
+   "resolved_cfr": 0.6662394727206151,
+   "unresolved_share": 0.27569287892852407
+  },
+  {
+   "date": "2026-09-18",
+   "resolved_cfr": 0.6635379061371841,
+   "unresolved_share": 0.27239296033622273
+  },
+  {
+   "date": "2026-09-19",
+   "resolved_cfr": 0.6631409107206884,
+   "unresolved_share": 0.2729405630865485
+  },
+  {
+   "date": "2026-09-20",
+   "resolved_cfr": 0.6624068157614483,
+   "unresolved_share": 0.2714341135393767
+  },
+  {
+   "date": "2026-09-21",
+   "resolved_cfr": 0.660168598524763,
+   "unresolved_share": 0.2674642994982632
+  },
+  {
+   "date": "2026-09-22",
+   "resolved_cfr": 0.6595113438045376,
+   "unresolved_share": 0.2672634271099744
+  },
+  {
+   "date": "2026-09-23",
+   "resolved_cfr": 0.6589765828274068,
+   "unresolved_share": 0.2693282636248416
+  },
+  {
+   "date": "2026-09-24",
+   "resolved_cfr": 0.6570106273568735,
+   "unresolved_share": 0.265794110244148
+  },
+  {
+   "date": "2026-09-25",
+   "resolved_cfr": 0.6545454545454545,
+   "unresolved_share": 0.2633621229190136
+  },
+  {
+   "date": "2026-09-26",
+   "resolved_cfr": 0.6533244012728187,
+   "unresolved_share": 0.2598239742159415
+  },
+  {
+   "date": "2026-09-27",
+   "resolved_cfr": 0.6526946107784432,
+   "unresolved_share": 0.25924100542138984
+  },
+  {
+   "date": "2026-09-28",
+   "resolved_cfr": 0.6525829344776366,
+   "unresolved_share": 0.25847509484763187
+  },
+  {
+   "date": "2026-09-29",
+   "resolved_cfr": 0.6524660003277077,
+   "unresolved_share": 0.2579036964980545
+  },
+  {
+   "date": "2026-09-30",
+   "resolved_cfr": 0.6501618122977346,
+   "unresolved_share": 0.25542168674698795
+  },
+  {
+   "date": "2026-10-01",
+   "resolved_cfr": 0.6494215938303342,
+   "unresolved_share": 0.25692454632282713
+  },
+  {
+   "date": "2026-10-02",
+   "resolved_cfr": 0.6483394247576673,
+   "unresolved_share": 0.25456053067993367
+  }
+ ],
+ "dc_pooled_4wk": 0.48313492063492064,
+ "conflicts_since_0920": [
+  {
+   "date": "2026-09-23",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_recovered_cases",
+     "github_value": "1966",
+     "parser_value": "70",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_suspected_cases_in_isolation",
+     "github_value": "893",
+     "parser_value": "453",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n132-mve-bdbv-23-09-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/09/SitRep_MVEBDB_132_23_09_2026.pdf",
+   "filename": "2026-09-23_INSP_report.pdf",
+   "report_number": "132"
+  },
+  {
+   "date": "2026-09-24",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_recovered_cases",
+     "github_value": "2001",
+     "parser_value": "56",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_suspected_cases_in_isolation",
+     "github_value": "848",
+     "parser_value": "446",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n133-mve-bdbv-24-09-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/09/SitRep_MVEBDB_133_24_09_2026.pdf",
+   "filename": "2026-09-24_INSP_report.pdf",
+   "report_number": "133"
+  },
+  {
+   "date": "2026-09-25",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_recovered_cases",
+     "github_value": "2033",
+     "parser_value": "43",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_suspected_cases_in_isolation",
+     "github_value": "828",
+     "parser_value": "474",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n134-mve-bdbv-25-09-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/09/SitRep_MVEBDB_134_25_09_2026.pdf",
+   "filename": "2026-09-25_INSP_report.pdf",
+   "report_number": "134"
+  },
+  {
+   "date": "2026-09-27",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_confirmed_cases",
+     "github_value": "8116",
+     "parser_value": "270",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_cumulative_confirmed_deaths",
+     "github_value": "3924",
+     "parser_value": "49",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n136-mve-bdbv-27-09-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/09/SitRep_MVEBDB_136_27_09_2026.pdf",
+   "filename": "2026-09-27_INSP_report.pdf",
+   "report_number": "136"
+  },
+  {
+   "date": "2026-09-28",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_confirmed_cases",
+     "github_value": "8171",
+     "parser_value": "380",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_cumulative_confirmed_deaths",
+     "github_value": "3954",
+     "parser_value": "55",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n137-mve-bdbv-28-09-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/10/SitRep_MVEBDB_137_28_09_2026.pdf",
+   "filename": "2026-09-28_INSP_report.pdf",
+   "report_number": "137"
+  },
+  {
+   "date": "2026-09-29",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_confirmed_cases",
+     "github_value": "8224",
+     "parser_value": "328",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_cumulative_confirmed_deaths",
+     "github_value": "3982",
+     "parser_value": "53",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n138-mve-bdbv-29-09-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/10/SitRep_MVEBDB_138_29_09_2026.pdf",
+   "filename": "2026-09-29_INSP_report.pdf",
+   "report_number": "138"
+  },
+  {
+   "date": "2026-09-30",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_confirmed_cases",
+     "github_value": "8300",
+     "parser_value": "474",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_cumulative_confirmed_deaths",
+     "github_value": "4018",
+     "parser_value": "76",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n139-mve-bdbv-30-09-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/10/SitRep_MVEBDB_139_30_09_2026.pdf",
+   "filename": "2026-09-30_INSP_report.pdf",
+   "report_number": "139"
+  },
+  {
+   "date": "2026-10-01",
+   "preferred_source": "github",
+   "differences": [
+    {
+     "column": "national_cumulative_confirmed_cases",
+     "github_value": "8376",
+     "parser_value": "4",
+     "resolution": "github_retained"
+    },
+    {
+     "column": "national_cumulative_confirmed_deaths",
+     "github_value": "4042",
+     "parser_value": "2",
+     "resolution": "github_retained"
+    }
+   ],
+   "post_url": "https://insp.cd/sitrep-n141-mve-bdbv-01-10-2026/",
+   "pdf_url": "https://insp.cd/wp-content/uploads/2026/10/SitRep_MVEBDB_141_02_10_2026.pdf",
+   "filename": "2026-10-01_n141_INSP_report.pdf",
+   "report_number": "141"
+  }
+ ],
+ "github_latest": {
+  "national_cumulative_confirmed_cases": "2026-10-02",
+  "national_cumulative_confirmed_deaths": "2026-10-02",
+  "national_cumulative_recovered_cases": "2026-10-02",
+  "national_cumulative_suspected_cases": "2026-08-04",
+  "national_cumulative_suspected_deaths": "2026-07-11",
+  "national_suspected_cases_in_isolation": "2026-10-02",
+  "national_suspected_cases_under_investigation": "2026-08-04"
+ },
+ "outdated_reports": [
+  {
+   "moved_at": "2026-07-24T00:16:22.809844+00:00",
+   "filename": "2026-06-01_n18_INSP_report.pdf",
+   "report_date": "2026-06-01",
+   "report_number": "18",
+   "post_url": "https://insp.cd/sitrep-n018-mvb_01-06-2026/",
+   "superseded_by_filename": "2026-06-01_INSP_report.pdf"
+  },
+  {
+   "moved_at": "2026-07-24T00:16:22.810076+00:00",
+   "filename": "2026-07-02_n49_INSP_report.pdf",
+   "report_date": "2026-07-02",
+   "report_number": "49",
+   "post_url": "https://insp.cd/sitrep-n049-mvb_02-07-2026/",
+   "superseded_by_filename": "2026-07-02_INSP_report.pdf"
+  },
+  {
+   "moved_at": "2026-07-28T00:26:02.207694+00:00",
+   "filename": "2026-05-19_INSP_report_2.pdf",
+   "report_date": "2026-05-19",
+   "report_number": "",
+   "post_url": "https://insp.cd/sitrep-mve-n-003-2026/",
+   "superseded_by_filename": "2026-05-19_INSP_report.pdf"
+  },
+  {
+   "moved_at": "2026-09-26T00:19:34.622116+00:00",
+   "filename": "2026-09-22_n131_INSP_report.pdf",
+   "report_date": "2026-09-22",
+   "report_number": "131",
+   "post_url": "https://insp.cd/sitrep-n131-mve-bdbv-22-09-2026-2/",
+   "superseded_by_filename": "2026-09-22_INSP_report.pdf"
+  },
+  {
+   "moved_at": "2026-10-05T00:19:47.813031+00:00",
+   "filename": "2026-10-01_INSP_report.pdf",
+   "report_date": "2026-10-01",
+   "report_number": "140",
+   "post_url": "https://insp.cd/sitrep-n140-mve-bdbv-01-10-2026/",
+   "superseded_by_filename": "2026-10-01_n141_INSP_report.pdf"
+  }
+ ],
+ "restated": [
+  {
+   "date": "2026-09-23",
+   "column": "national_suspected_cases_in_isolation",
+   "prior": 453,
+   "now": 893
+  },
+  {
+   "date": "2026-09-24",
+   "column": "national_suspected_cases_in_isolation",
+   "prior": 446,
+   "now": 848
+  },
+  {
+   "date": "2026-09-25",
+   "column": "national_suspected_cases_in_isolation",
+   "prior": 474,
+   "now": 828
+  }
+ ],
+ "backfilled": [
+  {
+   "date": "2026-09-16",
+   "column": "national_cumulative_confirmed_deaths",
+   "now": 3605
+  },
+  {
+   "date": "2026-09-23",
+   "column": "national_cumulative_recovered_cases",
+   "now": 1966
+  },
+  {
+   "date": "2026-09-24",
+   "column": "national_cumulative_recovered_cases",
+   "now": 2001
+  },
+  {
+   "date": "2026-09-25",
+   "column": "national_cumulative_recovered_cases",
+   "now": 2033
+  },
+  {
+   "date": "2026-09-26",
+   "column": "national_suspected_cases_in_isolation",
+   "now": 773
+  },
+  {
+   "date": "2026-09-27",
+   "column": "national_suspected_cases_in_isolation",
+   "now": 817
+  }
+ ],
+ "prior_completion_score": {
+  "pred_cases": 381.7,
+  "pred_deaths": 198.2,
+  "act_cases": 383,
+  "act_deaths": 192,
+  "err_cases": -0.0033942558746736795,
+  "err_deaths": 0.03229166666666661
+ },
+ "like_for_like_mon_fri": {
+  "cases": {
+   "cur_mon_fri": 326,
+   "prev_mon_fri": 256,
+   "ratio": 1.2734375
+  },
+  "deaths": {
+   "cur_mon_fri": 156,
+   "prev_mon_fri": 120,
+   "ratio": 1.3
+  }
+ },
+ "prior_forward_check": {
+  "cases": {
+   "pred": 362.61499999999995,
+   "act": 449.1717107359032,
+   "ratio": 1.2387014071009288
+  },
+  "deaths": {
+   "pred": 188.29,
+   "act": 222.13293943870016,
+   "ratio": 1.17973837930161
+  }
+ },
+ "cv_8wk_medians": {
+  "cases_raw_cv_8wk_median": 0.17328605746728232,
+  "cases_det_cv_8wk_median": 0.1470775511268647,
+  "deaths_raw_cv_8wk_median": 0.1817941633901617,
+  "deaths_det_cv_8wk_median": 0.1786025661015332
+ }
+}
