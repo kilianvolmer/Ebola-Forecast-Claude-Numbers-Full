@@ -8,10 +8,11 @@ one shared frame across all five CSVs · `country` = DRC only**
 ## 0. Headline
 
 **The national curve has flattened. Reported confirmed cases have run between 448 and 504 per
-week for ten days, deaths between 209 and 235, and three of the five growth estimators now read
-at or above 1.00/week. The epidemic is no longer declining in aggregate: a steadily falling
-Ituri (−9.6%/week, 48% of incidence) is being offset almost exactly by a fast-growing North Kivu
-(+24 to +37%/week, 44% and rising). This round's central forecast is a shallow, decelerating
+week for ten days, deaths between 209 and 235, and the growth estimators that see only the most recent two-to-four
+weeks read 0.98–1.01 for cases and 1.01–1.05 for deaths. The epidemic is no longer declining in aggregate: a steadily falling
+Ituri (measured −9.6%/week, **50%** of incidence) is being offset almost exactly by a growing
+North Kivu (**42%** and rising; measured +36.7%/week on the latest window pair, +7.8%/week on the
+six-week view, **+18%/week adopted**). This round's central forecast is a shallow, decelerating
 drift downward — about −8% over four weeks — but with a near-symmetric two-sided band and
 `reacceleration` as the modal regime at six of eight metric × horizon cells.**
 
@@ -639,8 +640,8 @@ The `+1` block 10-11…10-18 therefore carries a day-of-week weight sum of **7.8
   block's 4.5-day midpoint offset (0.9852/week over 0.643 weeks = 0.9905) gives **501.7**. The
   published 498 is **0.7% below** that. The published median is, to within a percent, "the last
   seven days repeated, with a slight fade".
-* **Cumulative check against a pure constant −2.2%/week decline** from 450: blocks 495.6 / 430 /
-  421 / 411 → cumulative 10,736 at +4, **within 0.3%** of the published 10,764. **The cumulative
+* **Cumulative check against a pure constant −2.2%/week decline** from 449.7: blocks 499 / 433 /
+  423 / 414 → cumulative **10,748** at +4, **within 0.15%** of the published 10,764. **The cumulative
   forecast is robust to the choice of deceleration shape**; only the within-window split moves.
 * **Check against the previous round.** The 2026-10-06 round's +3 horizon was 2026-10-25, with
   median cumulative 9,810; this round's +2 is the same date at **9,913** (+1.1%). The two rounds
@@ -808,9 +809,9 @@ against a predictive log-sd of 21% — so an honest wide distribution necessaril
 on either side of it. The published numbers say: *the curve is flat, it will probably stay within
 a modest distance of where it is, and if it breaks it is somewhat more likely to break upward than
 downward* — which is exactly what a 42%-and-growing North Kivu against a 48%-and-declining Ituri
-implies. The median path itself lands in `continued_trend` at all eight cells (it is the modal
-regime at the four +3/+4 cells and the second-largest at the four +1/+2 cells), and that is
-reported rather than smoothed away.
+implies. The median path itself lands in `continued_trend` at all eight cells (where it is the modal regime
+at cases +3 and +4 and the second-largest elsewhere), and that is reported rather than smoothed
+away.
 
 **Reporting artifacts can change the regime, and they do here.** The 13% reporting-shock mixture
 moves roughly 2–3 points of probability into `plateau`/`reacceleration` at +1: a backlog release
@@ -901,7 +902,7 @@ the positive speaks to *process* coverage.
 The cohort is cases **by symptom onset** and deaths **by date of death** in 2026-10-05 … 10-11,
 restricted to those that **will eventually be reported as confirmed** (so the delay CDF integrates
 to 1; never-reported events live in §6). Cohort days carry ages 6 … 0 at 2026-10-11, weighted by
-the current trend (−0.50%/day, from ĝ_cases = 0.9657), giving a mean cohort age of **3.01 days**.
+the current trend (−0.50%/day, from ĝ_cases = 0.9657), giving a mean cohort age of **3.02 days**.
 
 Delay distributions are three-component gamma mixtures built from the evidence:
 
@@ -1072,9 +1073,9 @@ exposure at +4 exceeds 3,000 and Uganda's conditional importation probability ex
 
 **Movement from last round.** ANY_NEIGHBOUR at +4 rises **0.230 → 0.334** and Uganda
 **0.156 → 0.229**. Cumulative four-week exposure is essentially unchanged (1,787 vs 1,773), so
-**almost the whole rise is the hazard re-estimate**: λ_U mean 1.039e-4 → 1.595e-4 (+54%), of
-which the Kenya transit event accounts for +54 pp and the extra 536 DRC cases with no Uganda
-confirmation for −9 pp. A smaller part comes from the Rwanda and Burundi weight increases.
+**almost the whole rise is the hazard re-estimate**: λ_U mean 1.037e-4 → 1.595e-4 (**×1.538**),
+being **×1.649** from counting the Kenya transit as half an event and **×0.933** from the extra
+536 DRC confirmed cases with no Uganda confirmation. A smaller part comes from the Rwanda and Burundi weight increases.
 
 ### 8.3 Local transmission
 
@@ -1131,14 +1132,16 @@ all 24 boundary cells (tolerance 0.045; the worked trace in §5.3 reproduces 0.3
 
 | | +1 | +2 | +3 | +4 |
 |---|---|---|---|---|
-| cases: weekly-equiv median vs L₀ = 449.7 | 442 → continued_trend (0.26; modal reacceleration 0.33) | 430 → continued_trend (0.34, tied modal) | 419 → continued_trend (modal 0.38) | 413 → continued_trend (modal 0.39) |
+| cases: weekly-equiv median vs L₀ = 449.7 | 442 → continued_trend (0.26; modal reacceleration 0.33) | 430 → continued_trend (0.34; reacceleration 0.34, modal on the unrounded .3438 vs .3370) | 419 → continued_trend (**modal** 0.38) | 413 → continued_trend (**modal** 0.39) |
 | deaths: weekly-equiv median vs L₀ = 222.6 | 221 → continued_trend (0.22; modal reacceleration 0.36) | 217 → continued_trend (0.30) | 211 → continued_trend (0.33) | 209 → continued_trend (0.35) |
 
 The median path lands in `continued_trend` at **all eight** cells, which is the consistency the
 two deliverables must have: the Numbers median is a shallow continuation, and `continued_trend` is
-the regime that contains it. That it is not always the *modal* regime is a statement about the
-width of the predictive distribution relative to the regime bands, and is explained in §5.3 rather
-than smoothed away.
+the regime that contains it. `continued_trend` is also the *modal* regime at two of the eight
+cells (cases +3 and +4); at the other six `reacceleration` is modal. That a wide predictive
+distribution can put more mass in a neighbouring regime than in the one containing its own median
+is a statement about the width of the distribution relative to the regime bands (the four regimes
+are not equal-probability intervals), and is explained in §5.3 rather than smoothed away.
 
 ### 9.2 Numbers ↔ underreporting
 
@@ -1194,8 +1197,8 @@ on *how much* backlog is in flight, and they do:
   in the week ending 10-18, i.e. **0.464 × 714 ≈ 331 of the +1 block's reports come from that one
   cohort alone**; the rest of the +1 block's 498 comes from the week ending 10-18 (young, so
   little of it is reported yet) and from the tails of earlier cohorts. In a stationary system
-  these sum back to ≈ r_C × T per week = 450/week, i.e. 507 over the +1 block's day-of-week weight
-  of 7.8842 — against the published 498, the 1.8% gap being exactly the modelled fade. **The two
+  these sum back to ≈ r_C × T per week = 449.7/week, i.e. **506.5** over the +1 block's day-of-week
+  weight of 7.8842 — against the published **498**, the **1.7%** gap being exactly the modelled fade. **The two
   deliverables are describing the same flow.**
 * **Reading the recent dip and rebound in the light of §7.** The 09-19 … 09-25 trough (375) is, on
   a report-date series with a ~10-day mean delay, mostly the *reporting* of onsets around
