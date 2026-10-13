@@ -42,7 +42,7 @@ forecast_date,anchor_date,days_from_anchor,source_countries,neighbour_country,ev
 2026-10-13,2026-10-10,8,DRC,South Sudan,imported_case,+1,2026-10-18,0.020
 2026-10-13,2026-10-10,15,DRC,South Sudan,imported_case,+2,2026-10-25,0.037
 2026-10-13,2026-10-10,22,DRC,South Sudan,imported_case,+3,2026-11-01,0.053
-2026-10-13,2026-10-10,29,DRC,South Sudan,imported_case,+4,2026-11-08,0.069
+2026-10-13,2026-10-10,29,DRC,South Sudan,imported_case,+4,2026-11-08,0.070
 2026-10-13,2026-10-10,8,DRC,South Sudan,local_transmission,+1,2026-10-18,0.000
 2026-10-13,2026-10-10,15,DRC,South Sudan,local_transmission,+2,2026-10-25,0.001
 2026-10-13,2026-10-10,22,DRC,South Sudan,local_transmission,+3,2026-11-01,0.006
@@ -57,8 +57,8 @@ forecast_date,anchor_date,days_from_anchor,source_countries,neighbour_country,ev
 2026-10-13,2026-10-10,29,DRC,Tanzania,local_transmission,+4,2026-11-08,0.001
 2026-10-13,2026-10-10,8,DRC,Uganda,imported_case,+1,2026-10-18,0.075
 2026-10-13,2026-10-10,15,DRC,Uganda,imported_case,+2,2026-10-25,0.132
-2026-10-13,2026-10-10,22,DRC,Uganda,imported_case,+3,2026-11-01,0.182
-2026-10-13,2026-10-10,29,DRC,Uganda,imported_case,+4,2026-11-08,0.228
+2026-10-13,2026-10-10,22,DRC,Uganda,imported_case,+3,2026-11-01,0.183
+2026-10-13,2026-10-10,29,DRC,Uganda,imported_case,+4,2026-11-08,0.229
 2026-10-13,2026-10-10,8,DRC,Uganda,local_transmission,+1,2026-10-18,0.000
 2026-10-13,2026-10-10,15,DRC,Uganda,local_transmission,+2,2026-10-25,0.003
 2026-10-13,2026-10-10,22,DRC,Uganda,local_transmission,+3,2026-11-01,0.012
@@ -73,8 +73,8 @@ forecast_date,anchor_date,days_from_anchor,source_countries,neighbour_country,ev
 2026-10-13,2026-10-10,29,DRC,Zambia,local_transmission,+4,2026-11-08,0.001
 2026-10-13,2026-10-10,8,DRC,ANY_NEIGHBOUR,imported_case,+1,2026-10-18,0.120
 2026-10-13,2026-10-10,15,DRC,ANY_NEIGHBOUR,imported_case,+2,2026-10-25,0.204
-2026-10-13,2026-10-10,22,DRC,ANY_NEIGHBOUR,imported_case,+3,2026-11-01,0.273
-2026-10-13,2026-10-10,29,DRC,ANY_NEIGHBOUR,imported_case,+4,2026-11-08,0.332
+2026-10-13,2026-10-10,22,DRC,ANY_NEIGHBOUR,imported_case,+3,2026-11-01,0.274
+2026-10-13,2026-10-10,29,DRC,ANY_NEIGHBOUR,imported_case,+4,2026-11-08,0.334
 2026-10-13,2026-10-10,8,DRC,ANY_NEIGHBOUR,local_transmission,+1,2026-10-18,0.000
 2026-10-13,2026-10-10,15,DRC,ANY_NEIGHBOUR,local_transmission,+2,2026-10-25,0.005
 2026-10-13,2026-10-10,22,DRC,ANY_NEIGHBOUR,local_transmission,+3,2026-11-01,0.023

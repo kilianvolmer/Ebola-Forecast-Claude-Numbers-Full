@@ -114,7 +114,13 @@ P = dict(
     backtest_bias=[-0.0397, -0.0821, -0.1507, -0.2089],
 
     # ---- structural model error ---------------------------------------------
-    model_err_step_sd=0.092,
+    # Structural model error the parametric bloc model does not contain, applied
+    # as a WIDENING random walk on the national log level: the week-k innovation
+    # has sd model_err_step_sd * sqrt(k), so the cumulative log-sd grows linearly
+    # in weeks rather than as sqrt(weeks).  Funk et al. show probabilistic
+    # calibration collapsing beyond two weeks, which is a linear-in-horizon, not
+    # a sqrt-in-horizon, degradation.  Symmetric in log, so median-neutral.
+    model_err_step_sd=0.090,
 
     # ---- reported death-to-case relationship ---------------------------------
     # reported province CFRs at 2026-10-10 (ECDC): Ituri 3074/6639 = .4630,
@@ -293,7 +299,8 @@ me = np.zeros((len(days), N))
 acc = np.zeros(N)
 for u in range(1, NDAY + 1):
     if (u - 1) % 7 == 0:
-        acc = acc + rng.normal(0, P["model_err_step_sd"], N)
+        wk = (u - 1) // 7 + 1
+        acc = acc + rng.normal(0, P["model_err_step_sd"] * math.sqrt(wk), N)
     me[didx[u]] = acc
 
 mask7 = (days >= -6) & (days <= 0)
