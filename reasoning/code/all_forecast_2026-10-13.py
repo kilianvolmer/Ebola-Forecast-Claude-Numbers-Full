@@ -82,7 +82,7 @@ P = dict(
     # 6-week view (24% of 516 at end-Aug -> 42% of ~450 now) is +7.8%/wk; UN's
     # 21-day read to 09-23 was +73%/21 d = 1.200/wk.  1.18 shrinks the short,
     # catch-up-contaminated read toward the longer ones; widest sd in the model.
-    gB0=1.180, gB0_logsd=0.175,
+    gB0=1.180, gB0_logsd=0.165,
     # Haut-Uele (+23.6/wk) + Tshopo (renewed, +9.6/wk) + Bas-Uele + South Kivu +
     # Sud Ubangi: 28.6 -> 35.5/wk = 1.207/wk on small numbers; shrunk to 1.08.
     gC0=1.080, gC0_logsd=0.130,
@@ -91,9 +91,15 @@ P = dict(
     # DRC EVD waves stall rather than decline monotonically (Chowell 2019), so
     # neither the Ituri decline nor the North Kivu growth is extrapolated.
     gAinf=0.940, gAinf_sd=0.055, rhoA=0.70,
-    gBinf=0.970, gBinf_sd=0.095, rhoB=0.55,
+    gBinf=0.970, gBinf_sd=0.080, rhoB=0.55,
     gCinf=0.980, gCinf_sd=0.085, rhoC=0.60,
-    ar_memory=0.85, sigA=0.075, sigB=0.150, sigC=0.160,
+    # AR memory and bloc innovation sds are deliberately lower than the previous
+    # round (0.85 / .075,.150,.160): with North Kivu now 42% of incidence, a
+    # heavily right-skewed bloc B dragged the MEDIAN of the national sum ~12%
+    # above the mechanism's own central path.  The width removed here is put back
+    # on the national level as model_err_step_sd, which is symmetric in log and
+    # therefore median-neutral.
+    ar_memory=0.72, sigA=0.065, sigB=0.115, sigC=0.130,
 
     # ---- regime shocks (per bloc, persistent from a uniformly chosen week) ----
     pA_up=0.06, pA_dn=0.09, pB_up=0.12, pB_dn=0.09, pC_up=0.10, pC_dn=0.06,
@@ -108,7 +114,7 @@ P = dict(
     backtest_bias=[-0.0397, -0.0821, -0.1507, -0.2089],
 
     # ---- structural model error ---------------------------------------------
-    model_err_step_sd=0.070,
+    model_err_step_sd=0.092,
 
     # ---- reported death-to-case relationship ---------------------------------
     # reported province CFRs at 2026-10-10 (ECDC): Ituri 3074/6639 = .4630,
@@ -127,6 +133,12 @@ P = dict(
     plateau_band=0.075,           # +7.5% net endpoint change = reacceleration cut
     steeper_margin_log=0.090,     # per week below the current rate = peak_decline
     flatter_margin_log=0.040,     # per week above the current rate = plateau
+    # the current regime is only -3.4%/wk (cases), so ln(ghat)+0.040 > 0: without
+    # the cap the `plateau` bar would drift ABOVE the current level as the horizon
+    # grows and the bucket would shrink to nothing by +4.  Capping the cumulative
+    # flat margin at c = 0 makes `plateau` mean exactly what 3.2 says it means -
+    # net near-zero change (0 to +7.5%) - at every horizon.
+    plateau_cap_at_zero=True,
     # current regime, weighted ensemble of five estimators (see reasoning 3.6)
     g_est_weights=dict(blk4=0.25, blk3=0.15, postpeak=0.15, wk4reg=0.25, glm14=0.20),
 
@@ -211,6 +223,15 @@ dowc = DOWC[dow_idx]
 dowd = DOWD[dow_idx]
 BLOCK_START, BLOCK_END = [1, 9, 16, 23], [8, 15, 22, 29]
 BLOCK_DAYS = [DFA[0]] + [DFA[k] - DFA[k - 1] for k in range(1, 4)]      # 8,7,7,7
+# The +1 block 2026-10-11..10-18 runs Sunday-to-Sunday, i.e. 8 days containing
+# TWO Sundays, the lowest reporting day for cases.  Converting it to a weekly
+# equivalent with the naive 7/8 understates the level by 1.5% for cases.  The
+# day-of-week sum of each block gives the faithful conversion and is used for
+# the turning-point classification.
+BLOCK_DOWSUM = {m: [sum(DOW[(ANCHOR_DATE + TD(days=u)).weekday()]
+                        for u in range(BLOCK_START[k], BLOCK_END[k] + 1))
+                    for k in range(4)]
+                for m, DOW in (("cases", DOWC), ("deaths", DOWD))}
 
 
 def trunc_normal(mean, sd, lo, hi, size):
@@ -295,7 +316,23 @@ def weekly_equiv(mu, u_end):
     return mu[didx[u_end - 6]:didx[u_end] + 1].sum(axis=0)
 
 
+# deterministic bloc path at the median parameter values, for comparison
+det = {}
+_lvl = {"A": P["share_Ituri"] * L0_C,
+        "B": (1 - P["share_Ituri"] - P["share_Other"]) * L0_C,
+        "C": P["share_Other"] * L0_C}
+_det_path = [sum(_lvl.values())]
+for _k in range(1, 5):
+    for _b, _g0, _gi, _rho in (("A", P["gA0"], P["gAinf"], P["rhoA"]),
+                               ("B", P["gB0"], P["gBinf"], P["rhoB"]),
+                               ("C", P["gC0"], P["gCinf"], P["rhoC"])):
+        _g = math.exp(math.log(_gi) + (_rho ** _k) * (math.log(_g0) - math.log(_gi)))
+        _lvl[_b] *= _g
+    _det_path.append(sum(_lvl.values()))
+det["deterministic_bloc_weekly_equiv"] = _det_path
+
 bloc_med = [float(np.median(weekly_equiv(muC, u))) for u in BLOCK_END]
+det["sim_over_det"] = [round(bloc_med[k] / _det_path[k + 1], 4) for k in range(4)]
 pers_med = [L0_C * math.exp(P["backtest_bias"][k]) for k in range(4)]
 blend_f = [math.exp((1 - P["w_bloc"]) * math.log(pers_med[k] / bloc_med[k])) for k in range(4)]
 blend_day = np.ones(len(days))
@@ -404,12 +441,16 @@ for metric, A, L0, gcur in (("cases", newc, L0_C, G_CUR["cases"]),
     thr_steep = math.log(gcur) - P["steeper_margin_log"]
     thr_flat = math.log(gcur) + P["flatter_margin_log"]
     for k in range(4):
-        W = A[k] * 7.0 / BLOCK_DAYS[k]
+        tk = DFA[k] / 7.0
+        W = A[k] * 7.0 / BLOCK_DOWSUM[metric][k]
         c = np.log(np.maximum(W, 0.5) / L0)
-        gbar = c / (DFA[k] / 7.0)
+        c_peak = thr_steep * tk
+        c_flat = thr_flat * tk
+        if P["plateau_cap_at_zero"]:
+            c_flat = min(c_flat, 0.0)
         reacc = c > BAND
-        peak = (~reacc) & (gbar <= thr_steep)
-        plat = (~reacc) & (~peak) & (gbar >= thr_flat)
+        peak = (~reacc) & (c <= c_peak)
+        plat = (~reacc) & (~peak) & (c >= c_flat)
         cont = (~reacc) & (~peak) & (~plat)
         raw = {"reacceleration": float(reacc.mean()), "plateau": float(plat.mean()),
                "peak_decline": float(peak.mean()), "continued_trend": float(cont.mean())}
@@ -424,9 +465,10 @@ for metric, A, L0, gcur in (("cases", newc, L0_C, G_CUR["cases"]),
         tp_summary[f"{metric}|+{k+1}"] = dict(
             raw_unrounded={kk: round(v, 4) for kk, v in raw.items()}, published=pr,
             W_median=float(np.median(W)), c_median=float(np.median(c)),
-            new_threshold_reaccel=float(L0 * math.exp(BAND) * BLOCK_DAYS[k] / 7.0),
-            new_threshold_plateau=float(L0 * math.exp(thr_flat * DFA[k] / 7.0) * BLOCK_DAYS[k] / 7.0),
-            new_threshold_peak=float(L0 * math.exp(thr_steep * DFA[k] / 7.0) * BLOCK_DAYS[k] / 7.0),
+            new_threshold_reaccel=float(L0 * math.exp(BAND) * BLOCK_DOWSUM[metric][k] / 7.0),
+            new_threshold_plateau=float(L0 * math.exp(c_flat) * BLOCK_DOWSUM[metric][k] / 7.0),
+            new_threshold_peak=float(L0 * math.exp(c_peak) * BLOCK_DOWSUM[metric][k] / 7.0),
+            c_thresholds=[c_peak, c_flat, BAND], dowsum=BLOCK_DOWSUM[metric][k],
             gbar_thresholds=[thr_steep, thr_flat], band=BAND, L0=L0, g_cur=gcur)
         for ev_name in ("continued_trend", "any_substantial_change", "plateau",
                         "peak_decline", "reacceleration"):
@@ -665,6 +707,7 @@ diag = {
                           ** ((15.4 / 9.3) ** 2)) for m in G_CUR},
     "halving_days": {m: float(-math.log(2) / (math.log(G_CUR[m]) / 7.0)) for m in G_CUR},
     "bloc_median_weekly_equiv_before_blend": bloc_med,
+    "deterministic_bloc_path": det,
     "persistence_target": pers_med, "blend_factor": blend_f,
     "composition_DC_ratio_path": comp_ratio_path,
     "bloc_share_path_ItNkOt": bloc_share_path,
@@ -680,6 +723,11 @@ diag = {
     "spillover": {"gamma_a": a_gam, "gamma_b": b_gam,
                   "lamU_mean": float(lamU.mean()),
                   "lamU_q5_50_95": [float(np.percentile(lamU, p)) for p in (5, 50, 95)],
+                  "uganda_p4_sensitivity_kenya_weight": {
+                      str(kw): round(float(1 - (1 + float(np.median(X[3])) /
+                                   b_gam) ** (-(0.5 + P["early_period_downweight"] *
+                                                ug["n_report_days_with_new_cases"] + kw))), 4)
+                      for kw in (0.0, 0.25, 0.5, 1.0)},
                   "median_cum_exposure": [float(np.median(X[k])) for k in range(4)],
                   "raw_any_before_rounding": raw_any,
                   "imported": {nb: [float(v) for v in p_imp[nb]] for nb in p_imp},
@@ -700,6 +748,7 @@ diag = {
 }
 json.dump(diag, open(os.path.join(CODE, "_forecast_2026-10-13.json"), "w"), indent=1, default=str)
 for k in ("L0", "g_current", "g_estimator_parts", "rt_proxy", "halving_days",
+          "deterministic_bloc_path",
           "bloc_median_weekly_equiv_before_blend", "persistence_target", "blend_factor",
           "composition_DC_ratio_path", "median_new_cases", "median_new_deaths",
           "median_weekly_equiv_cases", "median_weekly_equiv_deaths",
