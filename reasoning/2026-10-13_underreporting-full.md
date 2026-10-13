@@ -341,15 +341,16 @@ enters the confirmed column). `underreporting_factor` in the CSV *is* Gibbons' M
 
   | s | a (at q = 0.77) | confirmed/known (mechanistic) | blended 0.75/0.25 with 0.878 |
   |---|---|---|---|
-  | 0.59 (S1, 2026-08-21) | 0.2730 | 0.8502 | 0.8571 |
-  | 0.65 | 0.2583 | 0.8374 | 0.8476 |
-  | 0.68 (≈ B10's two-thirds) | 0.2512 | 0.8312 | 0.8429 |
+  | 0.59 (S1, 2026-08-21) | 0.3486 | 0.8502 | 0.8571 |
+  | 0.65 | 0.2931 | 0.8374 | 0.8476 |
+  | 0.68 (≈ B10's two-thirds) | 0.2660 | 0.8312 | 0.8429 |
   | **0.70 (applied)** | **0.2481** | **0.8271** | **0.8398** |
-  | 0.71 (X4 verbatim) | 0.2393* | 0.8250 | 0.8383 |
-  | 0.75 | 0.2322 | 0.8170 | 0.8322 |
+  | 0.71 (X4 verbatim) | 0.2393 | 0.8250 | 0.8383 |
+  | 0.75 | 0.2042 | 0.8170 | 0.8322 |
 
-  \* the generator computes `a` exactly from the formula at each `s`; the table reproduces its
-  printed grid.
+  Worked at the applied value: `a = 0.77 × 0.30 / (0.70 + 0.77 × 0.30) = 0.231/0.931 = 0.2481`;
+  `confirmed/known = 0.2481 + 0.7519 × 0.77 = 0.8271`. The generator prints the `mech` and
+  `blend` columns of this grid verbatim.
 
   **`s` is set to 0.70, not X4's 0.710 verbatim**, for two documented reasons. (i) X4 says
   "reported deaths" without a case classification, while its own Description reports **379
@@ -617,7 +618,10 @@ of 0.4830. For comparison, X1's infection median at the same cut-off is **19 792
 above this estimate's case median and inside this estimate's own 90% interval, while this estimate
 sits comfortably inside X1's 90% range of 14 026–29 234.
 
-**Sensitivity (all medians, from the generator's own grid):**
+**Sensitivity (all medians, from the generator's own grid).** Each row re-runs the combination
+with one input pinned to a constant, drawing fresh shocks; pinning removes that input's variance,
+so the "applied" entry of each row lands within a few thousandths of the published 0.545 / 0.709
+rather than exactly on it. Read the rows as *differences*, not as restatements of the headline.
 
 | Lever | Values → combined ρ_c (or ρ_d) |
 |---|---|

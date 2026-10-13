@@ -106,9 +106,10 @@ Anchor-aligned (Saturday-ending) weekly totals put the same thing in level terms
 | deaths | 317 | 269 | 264 | 300 | 224 | 202 | 213 | **222** |
 | deaths/cases | 0.557 | 0.510 | 0.469 | 0.503 | 0.475 | 0.511 | 0.468 | **0.487** |
 
-Read as blocks: the four weeks to 2026-09-19 averaged **539.5** cases/week, the four weeks to
-2026-10-10 averaged **444.5** — a step down of 17.6%, i.e. ≈ −4.7%/week across the two blocks. But
-*within* the last four weeks (472, 395, 455.5, 455.5) there is no trend at all. The honest reading is
+Read as two non-overlapping blocks: the four weeks ending 2026-09-12 averaged **563.75**
+cases/week, the four weeks ending 2026-10-10 averaged **444.5** — a step down of 21.2% over the four
+weeks between the block midpoints, i.e. 0.7885^(1/4) = **×0.943/week**. But *within* the last four
+weeks (472, 395, 455.5, 455.5) there is no trend at all. The honest reading is
 **one step down in late September onto a new plateau of ≈455 cases and ≈215–222 deaths per week**,
 not a steady exponential decay.
 
@@ -131,7 +132,8 @@ interval dropped) — diag E:
 
 The sign flips twice. It flips because of window *alignment*, not because of new information: the
 10-day window **starts on the 10-01/10-02 rebound peak and ends on the quiet anchor**, so it reads
-−17%/week; the 14–24-day windows **start inside the 09-21…09-25 trough**, so they read +4% to +9%/week;
+−17%/week; the 21-day window **starts on 09-19 and so opens inside the 09-21…09-25 trough**, and the
+14-day window opens on 09-26, two days after it, so they read +4% to +9%/week;
 only the 35–56-day windows are long enough to average over both and they settle at **−4% to −5%/week**
 with t-statistics of −2.3 to −3.6. Log-linear regressions on Sunday-ending weekly totals say the same
 from the other side: ×1.013/wk over 3 weeks, ×0.933 over 4, ×0.926 over 5, ×0.951 over 6, ×0.957 over
@@ -219,7 +221,8 @@ points spanning the July growth phase, the August plateau and the September fall
 |---|---|---|---|
 | 0.00 — pure fitted trend | −0.080 | −0.144 | 0.299 |
 | 0.30 | −0.030 | −0.067 | 0.263 |
-| **0.50 — shipped** (interpolated) | **≈ +0.008** | **≈ −0.009** | **0.257** |
+| 0.45 | −0.005 | −0.028 | 0.257 |
+| **0.50 — shipped** (measured directly for this window set) | **+0.003** | **−0.015** | **0.257** |
 | 0.60 | +0.020 | +0.010 | 0.258 |
 | 1.00 — pure persistence | +0.086 | +0.113 | 0.262 |
 
@@ -280,7 +283,8 @@ the trailing 14-day ratio (0.4775) and the trailing 21-day (0.4878).
 Per path (all drawn once per path unless stated):
 
 1. **Level** multiplier `lognormal(0, LEVEL_LOGSD = 0.075)` — the four re-centred estimators span
-   61.9–67.6/day (±4.4% about L0), and the sampling error of a 7-day mean at ~455/week is ±4.7%;
+   61.9–67.6/day, i.e. −5.0% to +3.8% about L0, and the sampling error of a 7-day mean at ~455/week
+   is ±4.7%;
    level and trend are not separately identified over a fortnight. PART G confirmed that raising this
    to 0.150 moves full-record coverage by under 2 points, so it is left at the measured value.
 2. **Growth** `r ~ r0 + GROWTH_SD · t₅`, `GROWTH_SD = 0.0220`/day, Student-t(5) tails rescaled to unit
@@ -444,8 +448,8 @@ trend to the late-September fall (×0.869/week) and was immediately beaten upwar
 The 2026-10-06 round diagnosed that as trend-chasing, shrank the trend 45% toward persistence and
 landed at the 65th percentile — the best-calibrated round in the record, and only ~9% low. The
 2026-10-11 target is one day past the end of the current series, so that score is over 8 of its 9 days;
-on the days that are reported the series ran **67.0 cases/day against the 54.4/day the prior median
-implied over its 9-day window**, or 536 against 489.8 pro-rated.
+on the days that are reported the series ran **67.0 cases/day against the 61.2/day the prior median
+implied** (551 cases over a 9-day window), or 536 observed against 489.8 pro-rated.
 
 Changes made this round as a direct result:
 
@@ -542,7 +546,7 @@ At +1 the width is dominated by the window reporting shock (0.140), the anchor-l
 ×0.46 … ×2.18 of the median. That is honest for a four-week-ahead reported count on a curve whose
 10-day and 21-day fits disagree by 26 percentage points per week — and it is **beyond the 21-day
 maximum operational horizon that the published rolling-origin evaluation of this outbreak
-recommends**, which is itself a reason the +4 band is this wide. Deaths are 2–3% wider than cases at
+recommends**, which is itself a reason the +4 band is this wide. Deaths are 1–3% wider than cases at
 every horizon because the ratio carries its own slope and noise on top of the shared case spread.
 
 Cumulative bands are proportionally far tighter (+4: 10 198–12 124 around 10 902, ×0.94 … ×1.11)
