@@ -1,0 +1,510 @@
+{
+  "det_nat": [
+    485.5,
+    483.7,
+    476.0,
+    464.9,
+    451.8
+  ],
+  "pers_nat": [
+    485.5,
+    489.1,
+    492.7,
+    496.4,
+    500.0
+  ],
+  "blend_nat": [
+    485.5,
+    486.4,
+    484.3,
+    480.4,
+    475.3
+  ],
+  "det_dc": [
+    0.4746,
+    0.4754,
+    0.476,
+    0.4765,
+    0.4769
+  ],
+  "lambda_U_mean": 0.00014879139212506913,
+  "lambda_a": 1.27,
+  "lambda_b": 8535.44,
+  "A_conv": [
+    [
+      0.0047,
+      0.1235,
+      0.4196,
+      0.6948
+    ],
+    [
+      0.0,
+      0.0047,
+      0.1235,
+      0.4196
+    ],
+    [
+      0.0,
+      0.0,
+      0.0047,
+      0.1235
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0047
+    ]
+  ],
+  "turning_points": {
+    "cases_+1": {
+      "raw": {
+        "continued_trend": 0.2454,
+        "plateau": 0.0502,
+        "peak_decline": 0.3401,
+        "reacceleration": 0.3643
+      },
+      "thresholds_log": {
+        "peak<=": -0.0865,
+        "cont<=": 0.0435,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 445.3,
+        "cont<=": 507.1,
+        "plat<=": 521.9
+      }
+    },
+    "cases_+2": {
+      "raw": {
+        "continued_trend": 0.2848,
+        "plateau": 0.0338,
+        "peak_decline": 0.2867,
+        "reacceleration": 0.3947
+      },
+      "thresholds_log": {
+        "peak<=": -0.173,
+        "cont<=": 0.047,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 408.4,
+        "cont<=": 508.9,
+        "plat<=": 521.9
+      }
+    },
+    "cases_+3": {
+      "raw": {
+        "continued_trend": 0.3029,
+        "plateau": 0.0212,
+        "peak_decline": 0.2635,
+        "reacceleration": 0.4125
+      },
+      "thresholds_log": {
+        "peak<=": -0.2595,
+        "cont<=": 0.0505,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 374.5,
+        "cont<=": 510.6,
+        "plat<=": 521.9
+      }
+    },
+    "cases_+4": {
+      "raw": {
+        "continued_trend": 0.311,
+        "plateau": 0.014,
+        "peak_decline": 0.2528,
+        "reacceleration": 0.4221
+      },
+      "thresholds_log": {
+        "peak<=": -0.346,
+        "cont<=": 0.054,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 343.5,
+        "cont<=": 512.4,
+        "plat<=": 521.9
+      }
+    },
+    "deaths_+1": {
+      "raw": {
+        "continued_trend": 0.2292,
+        "plateau": 0.0821,
+        "peak_decline": 0.3187,
+        "reacceleration": 0.37
+      },
+      "thresholds_log": {
+        "peak<=": -0.1067,
+        "cont<=": 0.0233,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 201.3,
+        "cont<=": 229.3,
+        "plat<=": 240.8
+      }
+    },
+    "deaths_+2": {
+      "raw": {
+        "continued_trend": 0.2679,
+        "plateau": 0.0821,
+        "peak_decline": 0.2579,
+        "reacceleration": 0.3921
+      },
+      "thresholds_log": {
+        "peak<=": -0.2135,
+        "cont<=": 0.0065,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 180.9,
+        "cont<=": 225.5,
+        "plat<=": 240.8
+      }
+    },
+    "deaths_+3": {
+      "raw": {
+        "continued_trend": 0.2837,
+        "plateau": 0.081,
+        "peak_decline": 0.2294,
+        "reacceleration": 0.4059
+      },
+      "thresholds_log": {
+        "peak<=": -0.3202,
+        "cont<=": -0.0102,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 162.6,
+        "cont<=": 221.7,
+        "plat<=": 240.8
+      }
+    },
+    "deaths_+4": {
+      "raw": {
+        "continued_trend": 0.2932,
+        "plateau": 0.0764,
+        "peak_decline": 0.2195,
+        "reacceleration": 0.4109
+      },
+      "thresholds_log": {
+        "peak<=": -0.427,
+        "cont<=": -0.027,
+        "plat<=": 0.0723
+      },
+      "thresholds_count": {
+        "peak<=": 146.2,
+        "cont<=": 218.0,
+        "plat<=": 240.8
+      }
+    }
+  },
+  "underreporting": {
+    "cases": {
+      "reporting_rate_q": [
+        0.3744,
+        0.4269,
+        0.4642,
+        0.494,
+        0.5195,
+        0.5421,
+        0.563,
+        0.5826,
+        0.6015,
+        0.6198,
+        0.6377,
+        0.6555,
+        0.6732,
+        0.6915,
+        0.7106,
+        0.7311,
+        0.7537,
+        0.7807,
+        0.8163
+      ]
+    },
+    "deaths": {
+      "reporting_rate_q": [
+        0.4748,
+        0.536,
+        0.5771,
+        0.6091,
+        0.6353,
+        0.6585,
+        0.6791,
+        0.6979,
+        0.7158,
+        0.7324,
+        0.7487,
+        0.7647,
+        0.7803,
+        0.796,
+        0.8117,
+        0.8282,
+        0.8462,
+        0.8668,
+        0.8926
+      ]
+    }
+  },
+  "late_reporting": {
+    "cases": {
+      "mean_cohort_age": 2.998,
+      "max_identity_error_on_scenarios": 2.220446049250313e-16,
+      "median_unreported": 0.8959,
+      "median_late": [
+        0.4593,
+        0.2709,
+        0.0831,
+        0.0243
+      ],
+      "median_still": [
+        0.4349,
+        0.1604,
+        0.077,
+        0.0504
+      ],
+      "mix_mean_delay": 12.12,
+      "delay_p50_day": 8.81,
+      "delay_p90_day": 20.26
+    },
+    "deaths": {
+      "mean_cohort_age": 3.01,
+      "max_identity_error_on_scenarios": 2.220446049250313e-16,
+      "median_unreported": 0.6276,
+      "median_late": [
+        0.4964,
+        0.0837,
+        0.0131,
+        0.0056
+      ],
+      "median_still": [
+        0.1211,
+        0.0363,
+        0.0214,
+        0.0155
+      ],
+      "mix_mean_delay": 5.7,
+      "delay_p50_day": 3.78,
+      "delay_p90_day": 10.21
+    }
+  },
+  "numbers_median": {
+    "cases_new_+1": 485,
+    "cases_new_+2": 482,
+    "cases_new_+3": 479,
+    "cases_new_+4": 474,
+    "cases_cumulative_+1": 10037,
+    "cases_cumulative_+2": 10529,
+    "cases_cumulative_+3": 11023,
+    "cases_cumulative_+4": 11517,
+    "deaths_new_+1": 224,
+    "deaths_new_+2": 221,
+    "deaths_new_+3": 219,
+    "deaths_new_+4": 215,
+    "deaths_cumulative_+1": 4826,
+    "deaths_cumulative_+2": 5051,
+    "deaths_cumulative_+3": 5277,
+    "deaths_cumulative_+4": 5503
+  },
+  "numbers_logsd": {
+    "cases_new_+1": 0.2129,
+    "cases_new_+2": 0.2975,
+    "cases_new_+3": 0.3915,
+    "cases_new_+4": 0.4855,
+    "deaths_new_+1": 0.2252,
+    "deaths_new_+2": 0.3117,
+    "deaths_new_+3": 0.402,
+    "deaths_new_+4": 0.4999
+  },
+  "calibration": {
+    "widen": [
+      0.0507,
+      0.1147,
+      0.1728,
+      0.215
+    ],
+    "widen_d": [
+      0.0355,
+      0.1105,
+      0.1448,
+      0.184
+    ],
+    "align": [
+      0.9943,
+      0.9901,
+      0.9837,
+      0.9692
+    ],
+    "pilot_logsd_cases": [
+      0.2089,
+      0.2772,
+      0.3496,
+      0.4348
+    ],
+    "pilot2_logsd_deaths": [
+      0.2222,
+      0.2896,
+      0.3729,
+      0.4596
+    ],
+    "pilot_median_rawC": [
+      488.8,
+      491.3,
+      494.2,
+      498.9
+    ],
+    "pilot2_median_rawC": [
+      489.2,
+      489.2,
+      488.3,
+      490.4
+    ]
+  },
+  "params": {
+    "L0_cases": 485.5,
+    "L0_deaths": 224.0,
+    "level_logsd": 0.08,
+    "ghat_cases": 1.0035,
+    "ghat_deaths": 0.9834,
+    "share_A": 0.555,
+    "share_A_sd": 0.04,
+    "share_C": 0.09,
+    "share_C_sd": 0.013,
+    "gA0": 0.98,
+    "gA0_logsd": 0.095,
+    "gAinf": 0.95,
+    "gAinf_sd": 0.055,
+    "rhoA": 0.7,
+    "gB0": 1.05,
+    "gB0_logsd": 0.175,
+    "gBinf": 0.97,
+    "gBinf_sd": 0.08,
+    "rhoB": 0.6,
+    "gC0": 1.12,
+    "gC0_logsd": 0.14,
+    "gCinf": 1.0,
+    "gCinf_sd": 0.085,
+    "rhoC": 0.6,
+    "ar_memory": 0.72,
+    "ar_sd_A": 0.075,
+    "ar_sd_B": 0.13,
+    "ar_sd_C": 0.14,
+    "shock_up_p": {
+      "A": 0.06,
+      "B": 0.12,
+      "C": 0.1
+    },
+    "shock_up_mean": 0.28,
+    "shock_up_sd": 0.14,
+    "shock_dn_p": {
+      "A": 0.09,
+      "B": 0.09,
+      "C": 0.06
+    },
+    "shock_dn_mean": -0.25,
+    "shock_dn_sd": 0.12,
+    "g_floor": 0.72,
+    "g_ceil": 1.2,
+    "backtest_drift_per_week": 1.0074,
+    "w_bloc": 0.5,
+    "model_err_step": 0.11,
+    "cfr_A": 0.441,
+    "cfr_B": 0.529,
+    "cfr_C": 0.467,
+    "death_lag_w": 0.15,
+    "psi_logsd": 0.05,
+    "w_death_drift": 0.2,
+    "p_report_shock": 0.13,
+    "backlog_lo": 1.12,
+    "backlog_hi": 1.5,
+    "gap_lo": 0.68,
+    "gap_hi": 0.92,
+    "borrow_back": 0.45,
+    "obs_logsd_cases": 0.098,
+    "obs_logsd_deaths": 0.112,
+    "tp_steeper": 0.09,
+    "tp_flatter": 0.04,
+    "tp_reaccel": 0.075,
+    "uganda_event_days": 9,
+    "uganda_early_cases": 1048,
+    "early_downweight": 0.03,
+    "kenya_transit_weight": 0.5,
+    "lambda_prior_a": 0.5,
+    "xi_logsd": 0.35,
+    "w_corr": {
+      "Uganda": 1.0,
+      "South Sudan": 0.265,
+      "Rwanda": 0.14,
+      "Central African Republic": 0.115,
+      "Republic of the Congo": 0.06,
+      "Burundi": 0.056,
+      "Tanzania": 0.035,
+      "Zambia": 0.028,
+      "Angola": 0.022
+    },
+    "q_loc": {
+      "Uganda": 0.32,
+      "South Sudan": 0.57,
+      "Rwanda": 0.28,
+      "Central African Republic": 0.55,
+      "Republic of the Congo": 0.47,
+      "Burundi": 0.45,
+      "Tanzania": 0.34,
+      "Zambia": 0.36,
+      "Angola": 0.38
+    },
+    "gen_mean": 15.4,
+    "gen_sd": 9.3,
+    "conf_mean": 5.0,
+    "conf_sd": 3.0,
+    "rr_cases_median": 0.62,
+    "rr_logit_sd": 0.61,
+    "delta_mean": 0.52,
+    "delta_sd": 0.285,
+    "case_mix": [
+      [
+        0.57,
+        7.4,
+        4.2
+      ],
+      [
+        0.35,
+        12.3,
+        5.5
+      ],
+      [
+        0.08,
+        45.0,
+        30.0
+      ]
+    ],
+    "death_mix": [
+      [
+        0.3,
+        2.0,
+        1.3
+      ],
+      [
+        0.66,
+        5.6,
+        3.4
+      ],
+      [
+        0.04,
+        35.0,
+        25.0
+      ]
+    ],
+    "delay_shared_logsd": 0.22,
+    "delay_comp_logsd": 0.12,
+    "dirichlet_conc": 50.0,
+    "N_paths": 200000,
+    "N_pilot": 40000,
+    "N_ur": 400000,
+    "N_delay": 120000
+  }
+}
