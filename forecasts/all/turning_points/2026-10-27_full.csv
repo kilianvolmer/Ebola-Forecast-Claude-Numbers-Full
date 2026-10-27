@@ -1,8 +1,8 @@
 forecast_date,anchor_date,days_from_anchor,country,metric,event,horizon,horizon_date,probability
 2026-10-27,2026-10-24,8,DRC,cases,continued_trend,+1,2026-11-01,0.26
 2026-10-27,2026-10-24,8,DRC,cases,any_substantial_change,+1,2026-11-01,0.74
-2026-10-27,2026-10-24,8,DRC,cases,plateau,+1,2026-11-01,0.06
-2026-10-27,2026-10-24,8,DRC,cases,peak_decline,+1,2026-11-01,0.32
+2026-10-27,2026-10-24,8,DRC,cases,plateau,+1,2026-11-01,0.07
+2026-10-27,2026-10-24,8,DRC,cases,peak_decline,+1,2026-11-01,0.31
 2026-10-27,2026-10-24,8,DRC,cases,reacceleration,+1,2026-11-01,0.36
 2026-10-27,2026-10-24,15,DRC,cases,continued_trend,+2,2026-11-08,0.29
 2026-10-27,2026-10-24,15,DRC,cases,any_substantial_change,+2,2026-11-08,0.71
@@ -21,8 +21,8 @@ forecast_date,anchor_date,days_from_anchor,country,metric,event,horizon,horizon_
 2026-10-27,2026-10-24,29,DRC,cases,reacceleration,+4,2026-11-22,0.45
 2026-10-27,2026-10-24,8,DRC,deaths,continued_trend,+1,2026-11-01,0.16
 2026-10-27,2026-10-24,8,DRC,deaths,any_substantial_change,+1,2026-11-01,0.84
-2026-10-27,2026-10-24,8,DRC,deaths,plateau,+1,2026-11-01,0.16
-2026-10-27,2026-10-24,8,DRC,deaths,peak_decline,+1,2026-11-01,0.51
+2026-10-27,2026-10-24,8,DRC,deaths,plateau,+1,2026-11-01,0.15
+2026-10-27,2026-10-24,8,DRC,deaths,peak_decline,+1,2026-11-01,0.52
 2026-10-27,2026-10-24,8,DRC,deaths,reacceleration,+1,2026-11-01,0.17
 2026-10-27,2026-10-24,15,DRC,deaths,continued_trend,+2,2026-11-08,0.16
 2026-10-27,2026-10-24,15,DRC,deaths,any_substantial_change,+2,2026-11-08,0.84
@@ -36,6 +36,6 @@ forecast_date,anchor_date,days_from_anchor,country,metric,event,horizon,horizon_
 2026-10-27,2026-10-24,22,DRC,deaths,reacceleration,+3,2026-11-15,0.08
 2026-10-27,2026-10-24,29,DRC,deaths,continued_trend,+4,2026-11-22,0.17
 2026-10-27,2026-10-24,29,DRC,deaths,any_substantial_change,+4,2026-11-22,0.83
-2026-10-27,2026-10-24,29,DRC,deaths,plateau,+4,2026-11-22,0.20
-2026-10-27,2026-10-24,29,DRC,deaths,peak_decline,+4,2026-11-22,0.56
+2026-10-27,2026-10-24,29,DRC,deaths,plateau,+4,2026-11-22,0.21
+2026-10-27,2026-10-24,29,DRC,deaths,peak_decline,+4,2026-11-22,0.55
 2026-10-27,2026-10-24,29,DRC,deaths,reacceleration,+4,2026-11-22,0.07

@@ -169,7 +169,7 @@ GH_D, EST_D, WK_D = ghat(DD, MD)
 # 4. NUMBERS  -- predictive simulation
 # =====================================================================================
 # ---- JUDGMENT CALLS, all named -------------------------------------------------------
-N_PILOT, N_FULL = 30000, 120000
+N_PILOT, N_PILOT2, N_FULL = 30000, 50000, 120000
 LEVEL_LOGSD   = 0.075   # ambiguity about the current national level (shared by both metrics)
 # bloc structure: provincial composition of the CURRENT week, from INSP SitRep 163 (10-24)
 # and UKHSA week-42 (10-18) laid on the repo's own national totals (see reasoning 1.2/3.5)
@@ -214,7 +214,9 @@ def pois(lam):
     return max(0, int(round(lam + math.sqrt(lam)*norm())))
 
 def simulate(n, widen_c=(0,0,0,0), widen_d=(0,0,0,0), align_c=(1,1,1,1), align_d=(1,1,1,1)):
-    """Returns list of paths; each path = (wk_cases[4], wk_deaths[4], new_c[4], new_d[4])
+    """Three-pass design: pass 1 sets `widen` (spread), pass 2 sets `align` (centre)
+    with the widening already in place, pass 3 is published.
+    Returns list of paths; each path = (wk_cases[4], wk_deaths[4], new_c[4], new_d[4])
     where wk_* are DOW-corrected weekly-equivalent levels and new_* the reported counts."""
     out = []
     for _ in range(n):
@@ -289,9 +291,9 @@ CENTRAL_WK_C = [L0_CASES*(R**W_BLOC) for R in R_CENTRAL]
 RHO_CENTRAL  = [DC_TARGET_M + (DC_NOW-DC_TARGET_M)*(DC_PHI_M**k) for k in (1,2,3,4)]
 CENTRAL_WK_D = [c*r for c, r in zip(CENTRAL_WK_C, RHO_CENTRAL)]
 
-# ---- pass 1: pilot -> widen & align scalars ------------------------------------------
+# ---- pass 1: pilot -> `widen` (spread only) -----------------------------------------
 pilot = simulate(N_PILOT)
-widen_c, widen_d, align_c, align_d = [], [], [], []
+widen_c, widen_d = [], []
 for k in range(4):
     wc = sorted(p[0][k] for p in pilot); wd = sorted(p[1][k] for p in pilot)
     sd_c = (math.log(qtl(wc,0.95)) - math.log(qtl(wc,0.05)))/3.28970725
@@ -299,8 +301,14 @@ for k in range(4):
     widen_c.append(math.sqrt(max(0.0, TGT_LOGSD_C[k]**2 - sd_c**2)))
     # deaths inherit the cases widening (deaths = cases x ratio), so subtract it too
     widen_d.append(math.sqrt(max(0.0, TGT_LOGSD_D[k]**2 - sd_d**2 - widen_c[k]**2)))
+# ---- pass 2: pilot WITH the widening -> `align` (centre only) ------------------------
+pilot2 = simulate(N_PILOT2, tuple(widen_c), tuple(widen_d))
+align_c, align_d = [], []
+for k in range(4):
+    wc = sorted(p[0][k] for p in pilot2); wd = sorted(p[1][k] for p in pilot2)
     align_c.append(CENTRAL_WK_C[k]/qtl(wc,0.5))
     align_d.append(CENTRAL_WK_D[k]/(qtl(wd,0.5)*align_c[k]))
+# ---- pass 3: the published ensemble --------------------------------------------------
 paths = simulate(N_FULL, tuple(widen_c), tuple(widen_d), tuple(align_c), tuple(align_d))
 
 QL = [0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,
@@ -414,7 +422,10 @@ NEIGHBOURS = ["Angola","Burundi","Central African Republic","Republic of the Con
 W_I = {"Uganda":1.000,"South Sudan":0.255,"Rwanda":0.155,"Central African Republic":0.120,
        "Republic of the Congo":0.060,"Burundi":0.058,"Tanzania":0.035,"Zambia":0.028,
        "Angola":0.022}
-Q_I = {"Uganda":0.34,"South Sudan":0.57,"Rwanda":0.28,"Central African Republic":0.55,
+# Uganda q is CUT (0.32 -> 0.26): Uganda announced on 2026-10-25 a 21-day quarantine for
+# citizens returning from the DRC, which lowers the chance an importation produces a
+# locally-acquired case while RAISING the chance the importation itself is confirmed there.
+Q_I = {"Uganda":0.26,"South Sudan":0.57,"Rwanda":0.28,"Central African Republic":0.55,
        "Republic of the Congo":0.47,"Burundi":0.45,"Tanzania":0.34,"Zambia":0.36,
        "Angola":0.38}
 # lambda_U: confirmed-importation hazard per reported DRC case on the Uganda corridor
