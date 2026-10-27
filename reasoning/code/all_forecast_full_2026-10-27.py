@@ -190,6 +190,9 @@ BACKLOG_LO, BACKLOG_HI = 1.12, 1.50
 GAP_LO, GAP_HI         = 0.68, 0.92
 BORROW = 0.45                                   # share of a block's artifact borrowed back next block
 OBS_LOGSD_C, OBS_LOGSD_D = 0.098, 0.112
+# the calibration `widen` term is split into a persistent (path-level) and a per-block part:
+# most of the extra uncertainty is about the level/regime, which does not re-draw each week.
+WIDEN_RHO = 0.60                                # share of the widen VARIANCE that is persistent
 # deaths: modelled as cases x a mean-reverting reported death-to-case ratio
 DC_TARGET_M, DC_TARGET_SD = 0.500, 0.030        # reversion target for D/C
 DC_PHI_M,   DC_PHI_SD     = 0.50, 0.28          # weekly AR coefficient; phi->1 = the step persists
@@ -235,6 +238,7 @@ def simulate(n, widen_c=(0,0,0,0), widen_d=(0,0,0,0), align_c=(1,1,1,1), align_d
         # D/C ratio path parameters for this path
         dtar = max(0.30, min(0.70, DC_TARGET_M + DC_TARGET_SD*norm()))
         dphi = max(0.0, min(1.0, DC_PHI_M + DC_PHI_SD*norm()))
+        zc_w = norm(); zd_w = norm()   # persistent components of the calibration widening
         lI = lN = lO = 0.0          # cumulative log bloc growth
         eI = eN = eO = 0.0          # AR(1) innovation memory
         struct = 0.0
@@ -250,7 +254,8 @@ def simulate(n, widen_c=(0,0,0,0), widen_d=(0,0,0,0), align_c=(1,1,1,1), align_d
             R = sI*math.exp(lI) + sN*math.exp(lN) + sO*math.exp(lO)      # bloc mechanism
             struct += STRUCT_STEP*math.sqrt(k)*norm()
             mult_k = (R**W_BLOC) * math.exp(struct)                      # blend vs flat persistence
-            lvl_c = base_c * mult_k * align_c[k-1] * math.exp(widen_c[k-1]*norm())
+            wz_c = math.sqrt(WIDEN_RHO)*zc_w + math.sqrt(1-WIDEN_RHO)*norm()
+            lvl_c = base_c * mult_k * align_c[k-1] * math.exp(widen_c[k-1]*wz_c)
             # reporting artifact on the block
             art = 1.0
             if random.random() < P_REPORT_SHOCK:
@@ -261,7 +266,8 @@ def simulate(n, widen_c=(0,0,0,0), widen_d=(0,0,0,0), align_c=(1,1,1,1), align_d
             lvl_c_rep = lvl_c*eff
             rho = dtar + (DC_NOW - dtar)*(dphi**k)
             rho = max(DC_FLOOR, min(DC_CEIL, rho*math.exp(DC_NOISE_SD*norm())))
-            lvl_d_rep = lvl_c_rep*rho*align_d[k-1]*math.exp(widen_d[k-1]*norm())
+            wz_d = math.sqrt(WIDEN_RHO)*zd_w + math.sqrt(1-WIDEN_RHO)*norm()
+            lvl_d_rep = lvl_c_rep*rho*align_d[k-1]*math.exp(widen_d[k-1]*wz_d)
             lam_c = lvl_c_rep*EXPC[k-1]/7.0*math.exp(OBS_LOGSD_C*norm() - 0.5*OBS_LOGSD_C**2)
             lam_d = lvl_d_rep*EXPD[k-1]/7.0*math.exp(OBS_LOGSD_D*norm() - 0.5*OBS_LOGSD_D**2)
             c = pois(lam_c); d = pois(lam_d)
