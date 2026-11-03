@@ -188,3 +188,34 @@ for m,dm,mult in (("cases",DC,MC),("deaths",DD,MD)):
 # realised D/C on the observed part
 print(f"  realised D/C over 10-25..10-31: {blk(DD,pblo,ANCHOR)/blk(DC,pblo,ANCHOR):.4f}  "
       f"(prior round's rho_1 forecast was 0.5457)")
+
+# ---------------- ADDENDUM: Saturday-ending week diagnostics ----------------
+print("\n==== ADDENDUM: Sat-ending week diagnostics (anchor-aligned) ====")
+recd={r['date']:r['rec'] for r in rows if r['rec'] is not None}
+isod={r['date']:r['iso'] for r in rows if r['iso'] is not None}
+for i in (3,2,1,0):
+    hi=ANCHOR-dt.timedelta(days=7*i); lo=hi-dt.timedelta(days=6)
+    c=blk(DC,lo,hi); dd=blk(DD,lo,hi)
+    iso=[isod[lo+dt.timedelta(days=j)] for j in range(7) if (lo+dt.timedelta(days=j)) in isod]
+    mi=sum(iso)/len(iso)
+    dr=recd[hi]-recd[lo-dt.timedelta(days=1)]
+    print(f"  {lo}..{hi}  cases {c:6.1f} deaths {dd:6.1f} D/C {dd/c:.4f} | mean-iso {mi:7.1f} "
+          f"yield {c/(7*mi):.4f} | recov {dr:5.0f} resolutions {dd+dr:6.1f} death-share {dd/(dd+dr):.4f}")
+print("\n  provincial decomposition, 2026-10-25..10-31 (INSP SitRep n.170 minus n.163):")
+prov24={'Ituri':(7179,3355),'Nord-Kivu':(2251,1262),'Haut-Uele':(436,190),'Tshopo':(77,27),
+        'Bas-Uele':(13,4),'Sud-Kivu':(3,1),'Nord-Ubangi':(3,1),'Sud-Ubangi':(2,1)}
+prov31={'Ituri':(7412,3483),'Nord-Kivu':(2479,1382),'Haut-Uele':(460,204),'Tshopo':(92,27),
+        'Bas-Uele':(13,4),'Sud-Kivu':(3,1),'Nord-Ubangi':(6,1),'Sud-Ubangi':(2,1)}
+tc=td=0
+for p in prov31:
+    dc_=prov31[p][0]-prov24[p][0]; dd_=prov31[p][1]-prov24[p][1]; tc+=dc_; td+=dd_
+    if dc_ or dd_:
+        print(f"    {p:12s} +{dc_:4d} cases  +{dd_:4d} deaths  share {dc_/503:6.2%}  incident D/C "
+              f"{(dd_/dc_ if dc_ else float('nan')):.3f}")
+print(f"    TOTAL        +{tc} cases  +{td} deaths   (repo 7-day increments: "
+      f"{blk(DC,ANCHOR-dt.timedelta(days=6),ANCHOR):.0f} / {blk(DD,ANCHOR-dt.timedelta(days=6),ANCHOR):.0f})")
+print(f"    sums: 10-24 {sum(v[0] for v in prov24.values())}/{sum(v[1] for v in prov24.values())}  "
+      f"10-31 {sum(v[0] for v in prov31.values())}/{sum(v[1] for v in prov31.values())}")
+pw={'Ituri':255.5,'Nord-Kivu':194.8,'other':30.3}   # 10-18..10-24 (6 d) scaled x7/6
+cw={'Ituri':233,'Nord-Kivu':228,'other':42}
+for p in pw: print(f"    bloc weekly ratio {p:10s} {cw[p]/pw[p]:.4f}  (prev wk-equiv {pw[p]}, now {cw[p]})")
