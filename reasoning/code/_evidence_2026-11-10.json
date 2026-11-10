@@ -1,0 +1,661 @@
+{
+ "anchor": {
+  "date": "2026-11-07",
+  "weekday": "Saturday",
+  "cases": 10920,
+  "deaths": 5323,
+  "rec": 2940,
+  "iso": 1010
+ },
+ "data_quality": {
+  "nonmono": [],
+  "missing_rows": [
+   "2026-11-02 (Mon)"
+  ],
+  "blank_cells": [
+   "2026-10-07 cases=None deaths=None",
+   "2026-10-08 cases=None deaths=None"
+  ],
+  "spikes": []
+ },
+ "sat_weeks": [
+  {
+   "week_ending": "2026-08-08",
+   "cases": 546.0,
+   "deaths": 303.0,
+   "dc": 0.5549
+  },
+  {
+   "week_ending": "2026-08-15",
+   "cases": 651.0,
+   "deaths": 365.0,
+   "dc": 0.5607
+  },
+  {
+   "week_ending": "2026-08-22",
+   "cases": 569.0,
+   "deaths": 317.0,
+   "dc": 0.5571
+  },
+  {
+   "week_ending": "2026-08-29",
+   "cases": 527.0,
+   "deaths": 269.0,
+   "dc": 0.5104
+  },
+  {
+   "week_ending": "2026-09-05",
+   "cases": 563.0,
+   "deaths": 264.0,
+   "dc": 0.4689
+  },
+  {
+   "week_ending": "2026-09-12",
+   "cases": 596.0,
+   "deaths": 300.0,
+   "dc": 0.5034
+  },
+  {
+   "week_ending": "2026-09-19",
+   "cases": 472.0,
+   "deaths": 224.0,
+   "dc": 0.4746
+  },
+  {
+   "week_ending": "2026-09-26",
+   "cases": 395.0,
+   "deaths": 202.0,
+   "dc": 0.5114
+  },
+  {
+   "week_ending": "2026-10-03",
+   "cases": 477.0,
+   "deaths": 213.0,
+   "dc": 0.4465
+  },
+  {
+   "week_ending": "2026-10-10",
+   "cases": 434.0,
+   "deaths": 222.0,
+   "dc": 0.5115
+  },
+  {
+   "week_ending": "2026-10-17",
+   "cases": 477.0,
+   "deaths": 225.0,
+   "dc": 0.4717
+  },
+  {
+   "week_ending": "2026-10-24",
+   "cases": 509.0,
+   "deaths": 280.0,
+   "dc": 0.5501
+  },
+  {
+   "week_ending": "2026-10-31",
+   "cases": 503.0,
+   "deaths": 262.0,
+   "dc": 0.5209
+  },
+  {
+   "week_ending": "2026-11-07",
+   "cases": 453.0,
+   "deaths": 220.0,
+   "dc": 0.4857
+  }
+ ],
+ "monsun_weeks": [
+  {
+   "week_ending": "2026-09-06",
+   "cases": 586.0,
+   "deaths": 276.0
+  },
+  {
+   "week_ending": "2026-09-13",
+   "cases": 572.0,
+   "deaths": 284.0
+  },
+  {
+   "week_ending": "2026-09-20",
+   "cases": 475.0,
+   "deaths": 222.0
+  },
+  {
+   "week_ending": "2026-09-27",
+   "cases": 383.0,
+   "deaths": 192.0
+  },
+  {
+   "week_ending": "2026-10-04",
+   "cases": 487.0,
+   "deaths": 224.0
+  },
+  {
+   "week_ending": "2026-10-11",
+   "cases": 463.0,
+   "deaths": 233.0
+  },
+  {
+   "week_ending": "2026-10-18",
+   "cases": 486.0,
+   "deaths": 221.0
+  },
+  {
+   "week_ending": "2026-10-25",
+   "cases": 508.0,
+   "deaths": 285.0
+  },
+  {
+   "week_ending": "2026-11-01",
+   "cases": 472.0,
+   "deaths": 239.0
+  }
+ ],
+ "dow": {
+  "cases": {
+   "Mon": 1.0242,
+   "Tue": 0.9246,
+   "Wed": 1.1,
+   "Thu": 0.959,
+   "Fri": 0.9879,
+   "Sat": 0.947,
+   "Sun": 1.0574
+  },
+  "deaths": {
+   "Mon": 1.041,
+   "Tue": 0.9624,
+   "Wed": 1.0506,
+   "Thu": 0.951,
+   "Fri": 1.0019,
+   "Sat": 0.9513,
+   "Sun": 1.0419
+  }
+ },
+ "estimators": {
+  "cases": {
+   "m7": 453.0,
+   "prev7": 503.0,
+   "m14": 478.0,
+   "m28": 485.5
+  },
+  "deaths": {
+   "m7": 220.0,
+   "prev7": 262.0,
+   "m14": 241.0,
+   "m28": 246.75
+  }
+ },
+ "level_blend_backtest_cases": {
+  "prior(.40/.20/.15/.25)": {
+   "1": {
+    "n": 21,
+    "bias": 0.0428,
+    "rms": 0.2274
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.0857,
+    "rms": 0.2933
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1215,
+    "rms": 0.3581
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1542,
+    "rms": 0.4341
+   }
+  },
+  "m7 only": {
+   "1": {
+    "n": 21,
+    "bias": 0.0252,
+    "rms": 0.2275
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.0676,
+    "rms": 0.2866
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1043,
+    "rms": 0.343
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1383,
+    "rms": 0.4147
+   }
+  },
+  "heavy m7(.55/.15/.10/.20)": {
+   "1": {
+    "n": 21,
+    "bias": 0.038,
+    "rms": 0.2241
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.0807,
+    "rms": 0.289
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1167,
+    "rms": 0.3521
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1497,
+    "rms": 0.4274
+   }
+  },
+  "even m7/m28(.30/.20/.20/.30)": {
+   "1": {
+    "n": 21,
+    "bias": 0.0464,
+    "rms": 0.2303
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.0894,
+    "rms": 0.2972
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1251,
+    "rms": 0.3628
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1576,
+    "rms": 0.4388
+   }
+  },
+  "m14 only": {
+   "1": {
+    "n": 21,
+    "bias": 0.0371,
+    "rms": 0.2303
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.0803,
+    "rms": 0.2894
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1161,
+    "rms": 0.3554
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1482,
+    "rms": 0.4344
+   }
+  },
+  "m28 only": {
+   "1": {
+    "n": 21,
+    "bias": 0.0795,
+    "rms": 0.2615
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.1223,
+    "rms": 0.3408
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1582,
+    "rms": 0.4063
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1915,
+    "rms": 0.4756
+   }
+  },
+  "very heavy m7(.70/.10/.05/.15)": {
+   "1": {
+    "n": 21,
+    "bias": 0.0338,
+    "rms": 0.2231
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.0763,
+    "rms": 0.2868
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1126,
+    "rms": 0.3478
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1459,
+    "rms": 0.4221
+   }
+  }
+ },
+ "level_blend_backtest_deaths": {
+  "prior(.40/.20/.15/.25)": {
+   "1": {
+    "n": 21,
+    "bias": 0.0804,
+    "rms": 0.2942
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.1486,
+    "rms": 0.4025
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.2023,
+    "rms": 0.5119
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.2368,
+    "rms": 0.6212
+   }
+  },
+  "m7 only": {
+   "1": {
+    "n": 21,
+    "bias": 0.0426,
+    "rms": 0.2804
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.1086,
+    "rms": 0.3668
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1654,
+    "rms": 0.4538
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.1986,
+    "rms": 0.5566
+   }
+  },
+  "heavy m7(.55/.15/.10/.20)": {
+   "1": {
+    "n": 21,
+    "bias": 0.0701,
+    "rms": 0.2857
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.1376,
+    "rms": 0.3896
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1921,
+    "rms": 0.4945
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.2262,
+    "rms": 0.6026
+   }
+  },
+  "even m7/m28(.30/.20/.20/.30)": {
+   "1": {
+    "n": 21,
+    "bias": 0.0879,
+    "rms": 0.3016
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.1564,
+    "rms": 0.413
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.2098,
+    "rms": 0.5247
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.2445,
+    "rms": 0.6343
+   }
+  },
+  "m14 only": {
+   "1": {
+    "n": 21,
+    "bias": 0.0708,
+    "rms": 0.2899
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.1399,
+    "rms": 0.388
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.193,
+    "rms": 0.4979
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.2273,
+    "rms": 0.6107
+   }
+  },
+  "m28 only": {
+   "1": {
+    "n": 21,
+    "bias": 0.1528,
+    "rms": 0.3812
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.2215,
+    "rms": 0.5174
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.275,
+    "rms": 0.6362
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.312,
+    "rms": 0.7409
+   }
+  },
+  "very heavy m7(.70/.10/.05/.15)": {
+   "1": {
+    "n": 21,
+    "bias": 0.0609,
+    "rms": 0.2808
+   },
+   "2": {
+    "n": 20,
+    "bias": 0.1279,
+    "rms": 0.38
+   },
+   "3": {
+    "n": 19,
+    "bias": 0.1831,
+    "rms": 0.4798
+   },
+   "4": {
+    "n": 18,
+    "bias": 0.2169,
+    "rms": 0.5863
+   }
+  }
+ },
+ "ghat": {
+  "cases": {
+   "adopted": 0.9838,
+   "ln": -0.01634,
+   "r7_7": 0.9006,
+   "w2": 0.9847,
+   "w3": 1.0182,
+   "w4": 1.0223,
+   "postpeak": 0.9702,
+   "reg4": 0.9835,
+   "reg6": 1.0072
+  },
+  "deaths": {
+   "adopted": 0.9816,
+   "ln": -0.01857,
+   "r7_7": 0.8397,
+   "w2": 0.977,
+   "w3": 1.0491,
+   "w4": 1.0347,
+   "postpeak": 0.9587,
+   "reg4": 0.9867,
+   "reg6": 1.0254
+  }
+ },
+ "ghat_monsun_alignment": {
+  "cases": 0.99977,
+  "deaths": 1.00364
+ },
+ "branch": {
+  "cut_ln": 0.00808,
+  "cut_g": 1.00811,
+  "cases": "A",
+  "deaths": "A",
+  "cases_monsun": "A",
+  "deaths_monsun": "A"
+ },
+ "death_to_case": {
+  "last": 0.4857,
+  "prev": 0.5209,
+  "mean12": 0.50101,
+  "ratio_of_sums12": 0.50176,
+  "ar1_beta": 0.0349,
+  "ar1_longrun": 0.4998,
+  "ar1_resid_logsd": 0.0691,
+  "cumulative_cfr": 0.48745
+ },
+ "yield": [
+  {
+   "week_ending": "2026-10-03",
+   "cases": 477.0,
+   "deaths": 213.0,
+   "iso_mean": 829.7,
+   "iso_days": 7,
+   "conf_per_iso_day": 0.08213,
+   "recoveries": 159.0,
+   "resolutions": 372.0,
+   "death_share_res": 0.5726
+  },
+  {
+   "week_ending": "2026-10-10",
+   "cases": 434.0,
+   "deaths": 222.0,
+   "iso_mean": 953.3,
+   "iso_days": 7,
+   "conf_per_iso_day": 0.06504,
+   "recoveries": 127.0,
+   "resolutions": 349.0,
+   "death_share_res": 0.6361
+  },
+  {
+   "week_ending": "2026-10-17",
+   "cases": 477.0,
+   "deaths": 225.0,
+   "iso_mean": 911.1,
+   "iso_days": 7,
+   "conf_per_iso_day": 0.07479,
+   "recoveries": 174.0,
+   "resolutions": 399.0,
+   "death_share_res": 0.5639
+  },
+  {
+   "week_ending": "2026-10-24",
+   "cases": 509.0,
+   "deaths": 280.0,
+   "iso_mean": 1036.3,
+   "iso_days": 7,
+   "conf_per_iso_day": 0.07017,
+   "recoveries": 140.0,
+   "resolutions": 420.0,
+   "death_share_res": 0.6667
+  },
+  {
+   "week_ending": "2026-10-31",
+   "cases": 503.0,
+   "deaths": 262.0,
+   "iso_mean": 1011.7,
+   "iso_days": 6,
+   "conf_per_iso_day": 0.07103,
+   "recoveries": 154.0,
+   "resolutions": 416.0,
+   "death_share_res": 0.6298
+  },
+  {
+   "week_ending": "2026-11-07",
+   "cases": 453.0,
+   "deaths": 220.0,
+   "iso_mean": 1014.8,
+   "iso_days": 6,
+   "conf_per_iso_day": 0.06377,
+   "recoveries": 116.0,
+   "resolutions": 336.0,
+   "death_share_res": 0.6548
+  }
+ ],
+ "score_2026_11_03_plus1": {
+  "cases": {
+   "published_median": 580,
+   "observed_7d": 453.0,
+   "scaled_block": 521.8,
+   "log_error": -0.1058,
+   "published_log_sd": 0.19,
+   "z": -0.557
+  },
+  "deaths": {
+   "published_median": 299,
+   "observed_7d": 220.0,
+   "scaled_block": 254.3,
+   "log_error": -0.1621,
+   "published_log_sd": 0.252,
+   "z": -0.643
+  }
+ },
+ "score_history_plus1_cases_logerr": [
+  0.085,
+  0.142,
+  0.013,
+  0.044,
+  -0.1058
+ ],
+ "score_history_summary": {
+  "mean_logerr": 0.0356,
+  "rms_logerr": 0.0902,
+  "rms_z": 0.439
+ },
+ "bloc_mechanism_check": {
+  "prior_R1": 1.020445,
+  "prior_W_BLOC": 0.5,
+  "prior_blended_week_ratio": 1.01017,
+  "prior_L0": 499.09,
+  "implied_week_level": 504.2,
+  "realised_week_level": 453.0,
+  "log_miss": -0.107
+ },
+ "uganda": {
+  "last_row": "2026-07-28",
+  "cumulative": 20,
+  "last_day_with_new_case": "2026-06-21",
+  "n_report_days_with_new_cases": 9,
+  "drc_cum_cases_at_ug_last_case": 1048,
+  "drc_cases_since_with_zero_events": 9872
+ }
+}
