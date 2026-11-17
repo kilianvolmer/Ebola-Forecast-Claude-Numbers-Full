@@ -1,0 +1,532 @@
+{
+ "Q1_audit": [
+  {
+   "round": "2026-07-28",
+   "anchor_date": "2026-07-25",
+   "cases": {
+    "implied_anchor": 3200,
+    "series_now": 3200,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 1405,
+    "series_now": 1405,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-08-04",
+   "anchor_date": "2026-08-02",
+   "cases": {
+    "implied_anchor": 3802,
+    "series_now": 3802,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 1707,
+    "series_now": 1707,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-08-11",
+   "anchor_date": "2026-08-08",
+   "cases": {
+    "implied_anchor": 4209,
+    "series_now": 4294,
+    "match": false
+   },
+   "deaths": {
+    "implied_anchor": 1916,
+    "series_now": 1960,
+    "match": false
+   }
+  },
+  {
+   "round": "2026-08-18",
+   "anchor_date": "2026-08-15",
+   "cases": {
+    "implied_anchor": 4945,
+    "series_now": 4945,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 2325,
+    "series_now": 2325,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-08-25",
+   "anchor_date": "2026-08-20",
+   "cases": {
+    "implied_anchor": 5375,
+    "series_now": 5375,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 2557,
+    "series_now": 2557,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-09-01",
+   "anchor_date": "2026-08-28",
+   "cases": {
+    "implied_anchor": 5945,
+    "series_now": 5945,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 2862,
+    "series_now": 2862,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-09-08",
+   "anchor_date": "2026-09-05",
+   "cases": {
+    "implied_anchor": 6604,
+    "series_now": 6604,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 3175,
+    "series_now": 3175,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-09-15",
+   "anchor_date": "2026-09-12",
+   "cases": {
+    "implied_anchor": 7200,
+    "series_now": 7200,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 3475,
+    "series_now": 3475,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-09-22",
+   "anchor_date": "2026-09-18",
+   "cases": {
+    "implied_anchor": 7614,
+    "series_now": 7614,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 3676,
+    "series_now": 3676,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-09-29",
+   "anchor_date": "2026-09-26",
+   "cases": {
+    "implied_anchor": 8067,
+    "series_now": 8067,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 3901,
+    "series_now": 3901,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-10-06",
+   "anchor_date": "2026-10-02",
+   "cases": {
+    "implied_anchor": 8442,
+    "series_now": 8442,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 4080,
+    "series_now": 4080,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-10-13",
+   "anchor_date": "2026-10-10",
+   "cases": {
+    "implied_anchor": 8978,
+    "series_now": 8978,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 4336,
+    "series_now": 4336,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-10-20",
+   "anchor_date": "2026-10-18",
+   "cases": {
+    "implied_anchor": 9552,
+    "series_now": 9552,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 4602,
+    "series_now": 4602,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-10-27",
+   "anchor_date": "2026-10-24",
+   "cases": {
+    "implied_anchor": 9964,
+    "series_now": 9964,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 4841,
+    "series_now": 4841,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-11-03",
+   "anchor_date": "2026-10-31",
+   "cases": {
+    "implied_anchor": 10467,
+    "series_now": 10467,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 5103,
+    "series_now": 5103,
+    "match": true
+   }
+  },
+  {
+   "round": "2026-11-10",
+   "anchor_date": "2026-11-07",
+   "cases": {
+    "implied_anchor": 10920,
+    "series_now": 10920,
+    "match": true
+   },
+   "deaths": {
+    "implied_anchor": 5323,
+    "series_now": 5323,
+    "match": true
+   }
+  }
+ ],
+ "Q1_n_mismatch": 1,
+ "Q1_mismatches": [
+  {
+   "round": "2026-08-11",
+   "anchor_date": "2026-08-08",
+   "cases": {
+    "implied_anchor": 4209,
+    "series_now": 4294,
+    "match": false
+   },
+   "deaths": {
+    "implied_anchor": 1916,
+    "series_now": 1960,
+    "match": false
+   }
+  }
+ ],
+ "Q1_still_blank_2026_11_02": true,
+ "Q2_weeks": [
+  {
+   "end": "2026-11-14",
+   "c": 456,
+   "d": 245
+  },
+  {
+   "end": "2026-11-07",
+   "c": 453,
+   "d": 220
+  },
+  {
+   "end": "2026-10-31",
+   "c": 503,
+   "d": 262
+  },
+  {
+   "end": "2026-10-24",
+   "c": 509,
+   "d": 280
+  },
+  {
+   "end": "2026-10-17",
+   "c": 477,
+   "d": 225
+  },
+  {
+   "end": "2026-10-10",
+   "c": 434,
+   "d": 222
+  },
+  {
+   "end": "2026-10-03",
+   "c": 477,
+   "d": 213
+  },
+  {
+   "end": "2026-09-26",
+   "c": 395,
+   "d": 202
+  },
+  {
+   "end": "2026-09-19",
+   "c": 472,
+   "d": 224
+  },
+  {
+   "end": "2026-09-12",
+   "c": 596,
+   "d": 300
+  },
+  {
+   "end": "2026-09-05",
+   "c": 563,
+   "d": 264
+  },
+  {
+   "end": "2026-08-29",
+   "c": 527,
+   "d": 269
+  },
+  {
+   "end": "2026-08-22",
+   "c": 569,
+   "d": 317
+  },
+  {
+   "end": "2026-08-15",
+   "c": 651,
+   "d": 365
+  },
+  {
+   "end": "2026-08-08",
+   "c": 546,
+   "d": 303
+  },
+  {
+   "end": "2026-08-01",
+   "c": 548,
+   "d": 252
+  },
+  {
+   "end": "2026-07-25",
+   "c": 856,
+   "d": 475
+  },
+  {
+   "end": "2026-07-18",
+   "c": 418,
+   "d": 228
+  },
+  {
+   "end": "2026-07-11",
+   "c": 365,
+   "d": 196
+  },
+  {
+   "end": "2026-07-04",
+   "c": 287,
+   "d": 146
+  },
+  {
+   "end": "2026-06-27",
+   "c": 271,
+   "d": 106
+  },
+  {
+   "end": "2026-06-20",
+   "c": 221,
+   "d": 73
+  },
+  {
+   "end": "2026-06-13",
+   "c": 267,
+   "d": 90
+  },
+  {
+   "end": "2026-06-06",
+   "c": 233,
+   "d": 49
+  },
+  {
+   "end": "2026-05-30",
+   "c": 181,
+   "d": 32
+  }
+ ],
+ "Q2_slopes": {
+  "4": {
+   "slope_per_week": -0.014074746955718774,
+   "se": 0.027915821032625333,
+   "t": -0.5041853126680229,
+   "resid_sd": 0.062421673476668625
+  },
+  "6": {
+   "slope_per_week": 0.007958001199848807,
+   "se": 0.015200917993131518,
+   "t": 0.5235210928343014,
+   "resid_sd": 0.06359000225737861
+  },
+  "8": {
+   "slope_per_week": 0.011590537415763375,
+   "se": 0.010545268671894524,
+   "t": 1.0991220590381658,
+   "resid_sd": 0.06834115185759225
+  },
+  "10": {
+   "slope_per_week": 0.008393949259986763,
+   "se": 0.0068498950936729825,
+   "t": 1.2254128194955818,
+   "resid_sd": 0.06221726191766903
+  },
+  "12": {
+   "slope_per_week": 0.006121388727522217,
+   "se": 0.005008187385995563,
+   "t": 1.2222762959388278,
+   "resid_sd": 0.05988921061204634
+  },
+  "25": {
+   "slope_per_week": 0.02369972354716431,
+   "se": 0.006723279026061396,
+   "t": 3.5250245386659174,
+   "resid_sd": 0.24241127267715953
+  }
+ },
+ "Q2_last4_mean": 0.5234762248001468,
+ "Q2_all_mean": 0.468665126819542,
+ "Q2_boot_p_ge_last4": 0.17715,
+ "Q2_rho_last28_vs_prior28": {
+  "last28": 0.5242061426340447,
+  "prior28": 0.4834548513740886
+ },
+ "Q3_cases": {
+  "latest_log": 0.0066006840313520936,
+  "n": 24,
+  "sd": 0.2220230805492677,
+  "z": 0.02972972005893495,
+  "n_more_extreme": 23
+ },
+ "Q3_deaths": {
+  "latest_log": 0.10763066419236536,
+  "n": 24,
+  "sd": 0.2979187148728645,
+  "z": 0.36127527012962674,
+  "n_more_extreme": 18
+ },
+ "Q4_ac1_weekly_logchange_cases": -0.235289943199702,
+ "Q4_ac1_weekly_logchange_deaths": -0.1469237933172356,
+ "Q4_beta_cases": -0.2303838837795465,
+ "Q4_beta_deaths": -0.142502236461174,
+ "Q5_observed_8day_spans": [
+  {
+   "end": "2026-11-14",
+   "cases8": 498,
+   "deaths8": 266
+  },
+  {
+   "end": "2026-11-07",
+   "cases8": 506,
+   "deaths8": 265
+  },
+  {
+   "end": "2026-10-31",
+   "cases8": 591,
+   "deaths8": 300
+  },
+  {
+   "end": "2026-10-24",
+   "cases8": 549,
+   "deaths8": 305
+  },
+  {
+   "end": "2026-10-17",
+   "cases8": 541,
+   "deaths8": 246
+  },
+  {
+   "end": "2026-10-10",
+   "cases8": 536,
+   "deaths8": 256
+  }
+ ],
+ "Q5_bridge_days": [
+  "2026-11-15",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22"
+ ],
+ "Q5_n_sundays_in_bridge": 2,
+ "Q6_balance": [
+  {
+   "block_end": "2026-11-14",
+   "cases": 909,
+   "deaths": 465,
+   "recovered": 259,
+   "death_share": 0.5115511551155115,
+   "recov_share": 0.28492849284928495,
+   "unresolved_growth_share": 0.20352035203520352
+  },
+  {
+   "block_end": "2026-10-31",
+   "cases": 1012,
+   "deaths": 542,
+   "recovered": 294,
+   "death_share": 0.5355731225296443,
+   "recov_share": 0.29051383399209485,
+   "unresolved_growth_share": 0.17391304347826086
+  },
+  {
+   "block_end": "2026-10-17",
+   "cases": 911,
+   "deaths": 447,
+   "recovered": 301,
+   "death_share": 0.49066959385290887,
+   "recov_share": 0.33040614709110866,
+   "unresolved_growth_share": 0.17892425905598244
+  },
+  {
+   "block_end": "2026-10-03",
+   "cases": 872,
+   "deaths": 415,
+   "recovered": 350,
+   "death_share": 0.47591743119266056,
+   "recov_share": 0.4013761467889908,
+   "unresolved_growth_share": 0.12270642201834862
+  },
+  {
+   "block_end": "2026-09-19",
+   "cases": 1068,
+   "deaths": 524,
+   "recovered": 331,
+   "death_share": 0.49063670411985016,
+   "recov_share": 0.3099250936329588,
+   "unresolved_growth_share": 0.199438202247191
+  }
+ ],
+ "Q7_saturday_rel": {
+  "n": 23,
+  "mean": 1.0303783347066204,
+  "sd": 0.32544973848488173,
+  "latest": 0.9589041095890412
+ }
+}

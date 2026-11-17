@@ -1,0 +1,1946 @@
+{
+ "anchor_date": "2026-11-14",
+ "anchor_cases": 11376,
+ "anchor_deaths": 5568,
+ "anchor_weekday": "Saturday",
+ "n_rows_cases": 174,
+ "n_rows_deaths": 174,
+ "first_date": "2026-05-14",
+ "A_rate_cases": {
+  "5": 66.8,
+  "7": 65.14285714285714,
+  "8": 62.25,
+  "10": 63.5,
+  "12": 64.92307692307692,
+  "14": 64.92857142857143,
+  "18": 65.72222222222223,
+  "21": 67.23809523809524,
+  "24": 67.125,
+  "28": 68.60714285714286,
+  "35": 68.51428571428572,
+  "42": 67.42857142857143,
+  "56": 66.14285714285714,
+  "84": 69.78571428571429
+ },
+ "A_rate_deaths": {
+  "5": 36.2,
+  "7": 35.0,
+  "8": 33.25,
+  "10": 33.8,
+  "12": 34.0,
+  "14": 33.214285714285715,
+  "18": 33.77777777777778,
+  "21": 34.61904761904762,
+  "24": 35.041666666666664,
+  "28": 35.964285714285715,
+  "35": 35.2,
+  "42": 34.61904761904762,
+  "56": 33.375,
+  "84": 34.833333333333336
+ },
+ "B_sat_cases": [
+  {
+   "end": "2026-11-14",
+   "inc": 456
+  },
+  {
+   "end": "2026-11-07",
+   "inc": 453
+  },
+  {
+   "end": "2026-10-31",
+   "inc": 503
+  },
+  {
+   "end": "2026-10-24",
+   "inc": 509
+  },
+  {
+   "end": "2026-10-17",
+   "inc": 477
+  },
+  {
+   "end": "2026-10-10",
+   "inc": 434
+  },
+  {
+   "end": "2026-10-03",
+   "inc": 477
+  },
+  {
+   "end": "2026-09-26",
+   "inc": 395
+  },
+  {
+   "end": "2026-09-19",
+   "inc": 472
+  },
+  {
+   "end": "2026-09-12",
+   "inc": 596
+  },
+  {
+   "end": "2026-09-05",
+   "inc": 563
+  },
+  {
+   "end": "2026-08-29",
+   "inc": 527
+  }
+ ],
+ "B_sat_deaths": [
+  {
+   "end": "2026-11-14",
+   "inc": 245
+  },
+  {
+   "end": "2026-11-07",
+   "inc": 220
+  },
+  {
+   "end": "2026-10-31",
+   "inc": 262
+  },
+  {
+   "end": "2026-10-24",
+   "inc": 280
+  },
+  {
+   "end": "2026-10-17",
+   "inc": 225
+  },
+  {
+   "end": "2026-10-10",
+   "inc": 222
+  },
+  {
+   "end": "2026-10-03",
+   "inc": 213
+  },
+  {
+   "end": "2026-09-26",
+   "inc": 202
+  },
+  {
+   "end": "2026-09-19",
+   "inc": 224
+  },
+  {
+   "end": "2026-09-12",
+   "inc": 300
+  },
+  {
+   "end": "2026-09-05",
+   "inc": 264
+  },
+  {
+   "end": "2026-08-29",
+   "inc": 269
+  }
+ ],
+ "last_sunday": "2026-11-08",
+ "B_sun_cases": [
+  {
+   "end": "2026-11-08",
+   "inc": 458
+  },
+  {
+   "end": "2026-11-01",
+   "inc": 472
+  },
+  {
+   "end": "2026-10-25",
+   "inc": 508
+  },
+  {
+   "end": "2026-10-18",
+   "inc": 486
+  },
+  {
+   "end": "2026-10-11",
+   "inc": 463
+  },
+  {
+   "end": "2026-10-04",
+   "inc": 487
+  },
+  {
+   "end": "2026-09-27",
+   "inc": 383
+  },
+  {
+   "end": "2026-09-20",
+   "inc": 475
+  },
+  {
+   "end": "2026-09-13",
+   "inc": 572
+  },
+  {
+   "end": "2026-09-06",
+   "inc": 586
+  },
+  {
+   "end": "2026-08-30",
+   "inc": 516
+  },
+  {
+   "end": "2026-08-23",
+   "inc": 563
+  }
+ ],
+ "B_sun_deaths": [
+  {
+   "end": "2026-11-08",
+   "inc": 228
+  },
+  {
+   "end": "2026-11-01",
+   "inc": 239
+  },
+  {
+   "end": "2026-10-25",
+   "inc": 285
+  },
+  {
+   "end": "2026-10-18",
+   "inc": 221
+  },
+  {
+   "end": "2026-10-11",
+   "inc": 233
+  },
+  {
+   "end": "2026-10-04",
+   "inc": 224
+  },
+  {
+   "end": "2026-09-27",
+   "inc": 192
+  },
+  {
+   "end": "2026-09-20",
+   "inc": 222
+  },
+  {
+   "end": "2026-09-13",
+   "inc": 284
+  },
+  {
+   "end": "2026-09-06",
+   "inc": 276
+  },
+  {
+   "end": "2026-08-30",
+   "inc": 270
+  },
+  {
+   "end": "2026-08-23",
+   "inc": 302
+  }
+ ],
+ "C_rho_window": {
+  "7": 0.537280701754386,
+  "10": 0.5322834645669291,
+  "14": 0.5115511551155115,
+  "21": 0.5148725212464589,
+  "28": 0.5242061426340447,
+  "35": 0.5137614678899083,
+  "42": 0.5134180790960452,
+  "56": 0.5045896328293736,
+  "84": 0.4991470487888093
+ },
+ "C_rho_blocks14": [
+  {
+   "end": "2026-11-14",
+   "cases": 909,
+   "deaths": 465,
+   "recov": 259,
+   "rho": 0.5115511551155115,
+   "rec_share": 0.28492849284928495,
+   "unresolved_share": 0.20352035203520352
+  },
+  {
+   "end": "2026-10-31",
+   "cases": 1012,
+   "deaths": 542,
+   "recov": 294,
+   "rho": 0.5355731225296443,
+   "rec_share": 0.29051383399209485,
+   "unresolved_share": 0.17391304347826086
+  },
+  {
+   "end": "2026-10-17",
+   "cases": 911,
+   "deaths": 447,
+   "recov": 301,
+   "rho": 0.49066959385290887,
+   "rec_share": 0.33040614709110866,
+   "unresolved_share": 0.17892425905598244
+  },
+  {
+   "end": "2026-10-03",
+   "cases": 872,
+   "deaths": 415,
+   "recov": 350,
+   "rho": 0.47591743119266056,
+   "rec_share": 0.4013761467889908,
+   "unresolved_share": 0.12270642201834862
+  },
+  {
+   "end": "2026-09-19",
+   "cases": 1068,
+   "deaths": 524,
+   "recov": 331,
+   "rho": 0.49063670411985016,
+   "rec_share": 0.3099250936329588,
+   "unresolved_share": 0.199438202247191
+  },
+  {
+   "end": "2026-09-05",
+   "cases": 1090,
+   "deaths": 533,
+   "recov": 348,
+   "rho": 0.4889908256880734,
+   "rec_share": 0.3192660550458716,
+   "unresolved_share": 0.19174311926605506
+  },
+  {
+   "end": "2026-08-22",
+   "cases": 1220,
+   "deaths": 682,
+   "recov": 351,
+   "rho": 0.559016393442623,
+   "rec_share": 0.28770491803278686,
+   "unresolved_share": 0.15327868852459017
+  }
+ ],
+ "C_cum_cfr": 0.48945147679324896,
+ "C_rho_slope": {
+  "4": 0.01690439353247789,
+  "6": 0.017829878171754455,
+  "8": 0.0117433104333735,
+  "9": 0.007743293438186972,
+  "10": 0.008162059906260198
+ },
+ "D_weekday_cases": {
+  "rel": {
+   "0": 0.9777983348751157,
+   "1": 0.9108849830403948,
+   "2": 1.0986740672217084,
+   "3": 0.9713228492136913,
+   "4": 0.941103916127043,
+   "5": 0.995336108541474,
+   "6": 1.1048797409805735
+  },
+  "spread_sd": 0.0747034262362205,
+  "se_per_cell": 0.0815934944480045,
+  "n_per_cell": 7.285714285714286
+ },
+ "D_weekday_deaths": {
+  "rel": {
+   "0": 1.0118137595552468,
+   "1": 0.9728978457261986,
+   "2": 1.0161377499806963,
+   "3": 0.9728978457261986,
+   "4": 0.9642498648752992,
+   "5": 1.0177592463902398,
+   "6": 1.0442436877461199
+  },
+  "spread_sd": 0.03005553837201578,
+  "se_per_cell": 0.08605361539824094,
+  "n_per_cell": 7.285714285714286
+ },
+ "D_bridge_factor_cases": {
+  "raw": 8.104879740980575,
+  "naive": 8,
+  "shrunk25": 8.026219935245143
+ },
+ "D_bridge_factor_deaths": {
+  "raw": 8.04424368774612,
+  "naive": 8,
+  "shrunk25": 8.01106092193653
+ },
+ "E_growth_cases": {
+  "10": 0.002386088245957405,
+  "14": -0.005123417338659265,
+  "21": -0.010736020901339351,
+  "28": -0.008390799908528231,
+  "42": -0.0008559997283171921,
+  "56": 0.0017708207822614132
+ },
+ "E_phi_cases": {
+  "10": 2.5215835848371446,
+  "14": 1.9136196416739466,
+  "21": 2.280589821400153,
+  "28": 2.5901280101394746,
+  "42": 2.6831219349359534,
+  "56": 3.1358186692238745
+ },
+ "E_growth_deaths": {
+  "10": 0.006096849094066229,
+  "14": 0.009484545477002946,
+  "21": -0.005782389499436432,
+  "28": -0.00861706835014992,
+  "42": 0.0007258999634521805,
+  "56": 0.003581913674434798
+ },
+ "E_phi_deaths": {
+  "10": 1.4767130193013747,
+  "14": 1.382387193671596,
+  "21": 1.3174368864291288,
+  "28": 1.111339949147047,
+  "42": 1.420796399656529,
+  "56": 1.6661602397025586
+ },
+ "F_k_cases": {
+  "14": 69.7573760400747,
+  "21": 40.5170088341421,
+  "28": 34.33846541824013,
+  "35": 35.3042891020093,
+  "56": 29.91790856369333
+ },
+ "F_k_deaths": {
+  "14": 79.71748310810811,
+  "21": 93.73725480675861,
+  "28": 122.50086877564279,
+  "35": 97.05625129606084,
+  "56": 42.15643317732616
+ },
+ "G_dumps": [
+  {
+   "date": "2026-05-28",
+   "inc": 85,
+   "trailing": 8.714285714285714
+  },
+  {
+   "date": "2026-07-22",
+   "inc": 369,
+   "trailing": 63.666666666666664
+  }
+ ],
+ "G_days_since_last_dump": 115,
+ "H_span_days": 185,
+ "H_missing_both": [
+  "2026-05-15",
+  "2026-05-16",
+  "2026-06-12",
+  "2026-06-26",
+  "2026-06-28",
+  "2026-07-16",
+  "2026-07-28",
+  "2026-07-29",
+  "2026-10-07",
+  "2026-10-08",
+  "2026-11-02"
+ ],
+ "H_missing_last30": [
+  "2026-11-02"
+ ],
+ "H_sundays_reported": [
+  25,
+  26
+ ],
+ "H_sundays_reported_last12": 12,
+ "H_death_only_blanks": [],
+ "I_ac1_cases": {
+  "28": 0.1886310332246284,
+  "56": 0.07043673634227607,
+  "84": 0.16738740928341522
+ },
+ "I_ac1_deaths": {
+  "28": 0.10503753757459822,
+  "56": 0.005062214360206627,
+  "84": 0.1484733325375933
+ },
+ "J_last_cases": {
+  "mean": 0.9974754622926187,
+  "sd": 0.2094378229377003,
+  "last": [
+   [
+    "2026-11-10",
+    1.1550802139037433
+   ],
+   [
+    "2026-11-11",
+    1.3026905829596411
+   ],
+   [
+    "2026-11-12",
+    0.875
+   ],
+   [
+    "2026-11-13",
+    0.9623059866962306
+   ],
+   [
+    "2026-11-14",
+    0.9589041095890412
+   ]
+  ]
+ },
+ "J_last_deaths": {
+  "mean": 0.9992010905429669,
+  "sd": 0.24258842884860557,
+  "last": [
+   [
+    "2026-11-10",
+    1.4603174603174602
+   ],
+   [
+    "2026-11-11",
+    1.1319148936170214
+   ],
+   [
+    "2026-11-12",
+    0.987551867219917
+   ],
+   [
+    "2026-11-13",
+    0.7941176470588235
+   ],
+   [
+    "2026-11-14",
+    1.0956521739130436
+   ]
+  ]
+ },
+ "K_jackknife_cases": {
+  "10": {
+   "r_full": 0.002386088245957405,
+   "min": -0.00028807530481867166,
+   "max": 0.007826742127068001,
+   "sd": 0.0025691854121343595,
+   "most_influential": "2026-11-14",
+   "r_without": 0.007826742127068001
+  },
+  "14": {
+   "r_full": -0.005123417338659265,
+   "min": -0.006087171665275822,
+   "max": -0.003459279720168082,
+   "sd": 0.0007697576408535446,
+   "most_influential": "2026-11-14",
+   "r_without": -0.003459279720168082
+  },
+  "21": {
+   "r_full": -0.010736020901339351,
+   "min": -0.011025099811395106,
+   "max": -0.010422822210313149,
+   "sd": 0.00017598493936789785,
+   "most_influential": "2026-11-06",
+   "r_without": -0.010422822210313149
+  },
+  "28": {
+   "r_full": -0.008390799908528231,
+   "min": -0.00850928104137625,
+   "max": -0.008246575188479965,
+   "sd": 7.433903764493954e-05,
+   "most_influential": "2026-11-14",
+   "r_without": -0.008246575188479965
+  },
+  "42": {
+   "r_full": -0.0008559997283171921,
+   "min": -0.0009246072393553726,
+   "max": -0.0005155879575565826,
+   "sd": 5.881387003414077e-05,
+   "most_influential": "2026-11-14",
+   "r_without": -0.0005155879575565826
+  },
+  "56": {
+   "r_full": 0.0017708207822614132,
+   "min": 0.0017414089358117359,
+   "max": 0.0020535352746585706,
+   "sd": 4.01291535125671e-05,
+   "most_influential": "2026-11-14",
+   "r_without": 0.0020535352746585706
+  }
+ },
+ "L_step_cases": {
+  "recent_rate": 64.92307692307692,
+  "prior_rate": 68.84615384615384,
+  "ratio": 0.9430167597765363,
+  "log": -0.05867122367889825,
+  "z_poisson": -1.217811485385747
+ },
+ "L_step_deaths": {
+  "recent_rate": 34.0,
+  "prior_rate": 36.92307692307692,
+  "ratio": 0.9208333333333334,
+  "log": -0.08247622182423843,
+  "z_poisson": -1.2454290521468632
+ },
+ "M_weeks_cases": [
+  456.0,
+  453.0,
+  503.0,
+  509.0,
+  477.0,
+  434.0,
+  477.0,
+  395.0,
+  472.0,
+  596.0,
+  563.0,
+  527.0,
+  569.0,
+  651.0,
+  546.0,
+  548.0,
+  856.0,
+  418.0,
+  365.0,
+  287.0,
+  271.0,
+  221.0,
+  267.0,
+  233.0,
+  181.0
+ ],
+ "M_weeks_deaths": [
+  245.0,
+  220.0,
+  262.0,
+  280.0,
+  225.0,
+  222.0,
+  213.0,
+  202.0,
+  224.0,
+  300.0,
+  264.0,
+  269.0,
+  317.0,
+  365.0,
+  303.0,
+  252.0,
+  475.0,
+  228.0,
+  196.0,
+  146.0,
+  106.0,
+  73.0,
+  90.0,
+  49.0,
+  32.0
+ ],
+ "M_wow_cases": {
+  "n": 24,
+  "sd": 0.2220230805492677,
+  "latest": 0.006600684031352093,
+  "n_at_least_as_neg": 11
+ },
+ "M_wow_deaths": {
+  "n": 24,
+  "sd": 0.2979187148728645,
+  "latest": 0.10763066419236536,
+  "n_at_least_as_pos": 12
+ },
+ "M_ratio_logsd": {
+  "4": 0.08329289544473636,
+  "6": 0.06855488018580758,
+  "8": 0.061663804958073866,
+  "9": 0.06005933829139411
+ },
+ "N_saturday_cases": {
+  "n": 23,
+  "mean": 1.0303783347066204,
+  "sd": 0.32544973848488173,
+  "last6": [
+   [
+    "2026-10-10",
+    0.8971962616822431
+   ],
+   [
+    "2026-10-17",
+    0.5588822355289421
+   ],
+   [
+    "2026-10-24",
+    1.3362255965292842
+   ],
+   [
+    "2026-10-31",
+    0.6895910780669144
+   ],
+   [
+    "2026-11-07",
+    0.6445012787723785
+   ],
+   [
+    "2026-11-14",
+    0.9589041095890412
+   ]
+  ]
+ },
+ "N_saturday_deaths": {
+  "n": 23,
+  "mean": 0.9256592986792881,
+  "sd": 0.36302915067556146,
+  "last6": [
+   [
+    "2026-10-10",
+    0.6737967914438503
+   ],
+   [
+    "2026-10-17",
+    0.7918552036199095
+   ],
+   [
+    "2026-10-24",
+    0.99625468164794
+   ],
+   [
+    "2026-10-31",
+    1.2352941176470587
+   ],
+   [
+    "2026-11-07",
+    0.6176470588235294
+   ],
+   [
+    "2026-11-14",
+    1.0956521739130436
+   ]
+  ]
+ },
+ "P_rounds": [
+  {
+   "round": "2026-07-28",
+   "anchor_date": "2026-07-25",
+   "cases+1": {
+    "obs": 602,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 809.0,
+    "ratio": 0.7441285537700866,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 579,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 840.0,
+    "ratio": 0.6892857142857143,
+    "in50": false,
+    "in90": false,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 640,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 899.0,
+    "ratio": 0.7119021134593994,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 563,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 935.0,
+    "ratio": 0.6021390374331551,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 302,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 407.0,
+    "ratio": 0.742014742014742,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 304,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 416.0,
+    "ratio": 0.7307692307692307,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 367,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 436.0,
+    "ratio": 0.841743119266055,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 302,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 444.0,
+    "ratio": 0.6801801801801802,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-08-04",
+   "anchor_date": "2026-08-02",
+   "cases+1": {
+    "obs": 579,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 560.0,
+    "ratio": 1.0339285714285715,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 640,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 563.0,
+    "ratio": 1.1367673179396092,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 563,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 556.0,
+    "ratio": 1.0125899280575539,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 516,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 542.0,
+    "ratio": 0.9520295202952029,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 304,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 278.0,
+    "ratio": 1.0935251798561152,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 367,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 278.0,
+    "ratio": 1.3201438848920863,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 302,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 273.0,
+    "ratio": 1.1062271062271063,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 270,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 265.0,
+    "ratio": 1.0188679245283019,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-08-11",
+   "anchor_date": "2026-08-08",
+   "cases+1": {
+    "obs": 727,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 475.0,
+    "ratio": 1.5305263157894737,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 563,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 379.0,
+    "ratio": 1.4854881266490765,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 516,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 337.0,
+    "ratio": 1.5311572700296736,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 586,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 299.0,
+    "ratio": 1.959866220735786,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 418,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 246.0,
+    "ratio": 1.6991869918699187,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 302,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 195.0,
+    "ratio": 1.5487179487179488,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 270,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 174.0,
+    "ratio": 1.5517241379310345,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 276,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 154.0,
+    "ratio": 1.7922077922077921,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-08-18",
+   "anchor_date": "2026-08-15",
+   "cases+1": {
+    "obs": 639,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 743.0,
+    "ratio": 0.8600269179004038,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 516,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 663.0,
+    "ratio": 0.7782805429864253,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 586,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 652.0,
+    "ratio": 0.8987730061349694,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 572,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 635.0,
+    "ratio": 0.9007874015748032,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 355,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 393.0,
+    "ratio": 0.9033078880407125,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 270,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 355.0,
+    "ratio": 0.7605633802816901,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 276,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 350.0,
+    "ratio": 0.7885714285714286,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 284,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 341.0,
+    "ratio": 0.8328445747800587,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-08-25",
+   "anchor_date": "2026-08-20",
+   "cases+1": {
+    "obs": 725,
+    "obs_days": 10,
+    "window_days": 10,
+    "median_prorated": 870.0,
+    "ratio": 0.8333333333333334,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 586,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 569.0,
+    "ratio": 1.0298769771528997,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 572,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 537.0,
+    "ratio": 1.0651769087523277,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 475,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 507.0,
+    "ratio": 0.9368836291913215,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 393,
+    "obs_days": 10,
+    "window_days": 10,
+    "median_prorated": 472.0,
+    "ratio": 0.8326271186440678,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 276,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 306.0,
+    "ratio": 0.9019607843137255,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 284,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 290.0,
+    "ratio": 0.9793103448275862,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 222,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 274.0,
+    "ratio": 0.8102189781021898,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-09-01",
+   "anchor_date": "2026-08-28",
+   "cases+1": {
+    "obs": 741,
+    "obs_days": 9,
+    "window_days": 9,
+    "median_prorated": 635.0,
+    "ratio": 1.1669291338582677,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 572,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 444.0,
+    "ratio": 1.2882882882882882,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 475,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 400.0,
+    "ratio": 1.1875,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 383,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 359.0,
+    "ratio": 1.0668523676880224,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 364,
+    "obs_days": 9,
+    "window_days": 9,
+    "median_prorated": 337.0,
+    "ratio": 1.0801186943620178,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 284,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 234.0,
+    "ratio": 1.2136752136752136,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 222,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 211.0,
+    "ratio": 1.052132701421801,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 192,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 190.0,
+    "ratio": 1.0105263157894737,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-09-08",
+   "anchor_date": "2026-09-05",
+   "cases+1": {
+    "obs": 654,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 636.0,
+    "ratio": 1.028301886792453,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 475,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 566.0,
+    "ratio": 0.8392226148409894,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 383,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 560.0,
+    "ratio": 0.6839285714285714,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 487,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 550.0,
+    "ratio": 0.8854545454545455,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 335,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 288.0,
+    "ratio": 1.1631944444444444,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 222,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 244.0,
+    "ratio": 0.9098360655737705,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 192,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 240.0,
+    "ratio": 0.8,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 224,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 233.0,
+    "ratio": 0.9613733905579399,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-09-15",
+   "anchor_date": "2026-09-12",
+   "cases+1": {
+    "obs": 533,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 686.0,
+    "ratio": 0.7769679300291545,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 383,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 626.0,
+    "ratio": 0.6118210862619808,
+    "in50": false,
+    "in90": false,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 487,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 635.0,
+    "ratio": 0.7669291338582677,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 463,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 637.0,
+    "ratio": 0.7268445839874411,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 257,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 328.0,
+    "ratio": 0.7835365853658537,
+    "in50": false,
+    "in90": false,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 192,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 296.0,
+    "ratio": 0.6486486486486487,
+    "in50": false,
+    "in90": false,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 224,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 301.0,
+    "ratio": 0.7441860465116279,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 233,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 302.0,
+    "ratio": 0.7715231788079471,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-09-22",
+   "anchor_date": "2026-09-18",
+   "cases+1": {
+    "obs": 502,
+    "obs_days": 9,
+    "window_days": 9,
+    "median_prorated": 639.0,
+    "ratio": 0.7856025039123631,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 487,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 497.0,
+    "ratio": 0.9798792756539235,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 463,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 490.0,
+    "ratio": 0.9448979591836735,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 486,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 478.0,
+    "ratio": 1.0167364016736402,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 248,
+    "obs_days": 9,
+    "window_days": 9,
+    "median_prorated": 301.0,
+    "ratio": 0.8239202657807309,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 224,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 234.0,
+    "ratio": 0.9572649572649573,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 233,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 231.0,
+    "ratio": 1.0086580086580086,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 221,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 225.0,
+    "ratio": 0.9822222222222222,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-09-29",
+   "anchor_date": "2026-09-26",
+   "cases+1": {
+    "obs": 536,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 395.0,
+    "ratio": 1.3569620253164556,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 463,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 303.0,
+    "ratio": 1.528052805280528,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 486,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 272.0,
+    "ratio": 1.786764705882353,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 508,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 249.0,
+    "ratio": 2.040160642570281,
+    "in50": false,
+    "in90": false,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 247,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 198.0,
+    "ratio": 1.2474747474747474,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 233,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 150.0,
+    "ratio": 1.5533333333333332,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 221,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 135.0,
+    "ratio": 1.637037037037037,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 285,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 123.0,
+    "ratio": 2.317073170731707,
+    "in50": false,
+    "in90": false,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-10-06",
+   "anchor_date": "2026-10-02",
+   "cases+1": {
+    "obs": 624,
+    "obs_days": 9,
+    "window_days": 9,
+    "median_prorated": 551.0,
+    "ratio": 1.132486388384755,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 486,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 423.0,
+    "ratio": 1.148936170212766,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 508,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 419.0,
+    "ratio": 1.2124105011933175,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 472,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 416.0,
+    "ratio": 1.1346153846153846,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 301,
+    "obs_days": 9,
+    "window_days": 9,
+    "median_prorated": 265.0,
+    "ratio": 1.1358490566037736,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 221,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 202.0,
+    "ratio": 1.0940594059405941,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 285,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 199.0,
+    "ratio": 1.4321608040201006,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 239,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 197.0,
+    "ratio": 1.2131979695431472,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-10-13",
+   "anchor_date": "2026-10-10",
+   "cases+1": {
+    "obs": 574,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 519.0,
+    "ratio": 1.1059730250481696,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 508,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 457.0,
+    "ratio": 1.1115973741794312,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 472,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 457.0,
+    "ratio": 1.0328227571115973,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 458,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 456.0,
+    "ratio": 1.0043859649122806,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+1": {
+    "obs": 266,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 249.0,
+    "ratio": 1.0682730923694779,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 285,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 219.0,
+    "ratio": 1.3013698630136987,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 239,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 218.0,
+    "ratio": 1.0963302752293578,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 228,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 218.0,
+    "ratio": 1.0458715596330275,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   }
+  },
+  {
+   "round": "2026-10-20",
+   "anchor_date": "2026-10-18",
+   "cases+1": {
+    "obs": 508,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 489.0,
+    "ratio": 1.0388548057259714,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 472,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 498.0,
+    "ratio": 0.9477911646586346,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 458,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 502.0,
+    "ratio": 0.9123505976095617,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+4": {
+    "obs": 386,
+    "obs_days": 6,
+    "window_days": 7,
+    "median_prorated": 434.57142857142856,
+    "ratio": 0.8882314266929652,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   },
+   "deaths+1": {
+    "obs": 285,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 230.0,
+    "ratio": 1.2391304347826086,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 239,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 234.0,
+    "ratio": 1.0213675213675213,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 228,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 235.0,
+    "ratio": 0.9702127659574468,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+4": {
+    "obs": 214,
+    "obs_days": 6,
+    "window_days": 7,
+    "median_prorated": 203.14285714285714,
+    "ratio": 1.0534458509142053,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   }
+  },
+  {
+   "round": "2026-10-27",
+   "anchor_date": "2026-10-24",
+   "cases+1": {
+    "obs": 568,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 561.0,
+    "ratio": 1.0124777183600713,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 458,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 496.0,
+    "ratio": 0.9233870967741935,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+3": {
+    "obs": 386,
+    "obs_days": 6,
+    "window_days": 7,
+    "median_prorated": 426.0,
+    "ratio": 0.9061032863849765,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   },
+   "deaths+1": {
+    "obs": 285,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 297.0,
+    "ratio": 0.9595959595959596,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 228,
+    "obs_days": 7,
+    "window_days": 7,
+    "median_prorated": 263.0,
+    "ratio": 0.8669201520912547,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+3": {
+    "obs": 214,
+    "obs_days": 6,
+    "window_days": 7,
+    "median_prorated": 226.28571428571428,
+    "ratio": 0.9457070707070707,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   }
+  },
+  {
+   "round": "2026-11-03",
+   "anchor_date": "2026-10-31",
+   "cases+1": {
+    "obs": 523,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 560.0,
+    "ratio": 0.9339285714285714,
+    "in50": true,
+    "in90": true,
+    "complete": true
+   },
+   "cases+2": {
+    "obs": 386,
+    "obs_days": 6,
+    "window_days": 7,
+    "median_prorated": 420.0,
+    "ratio": 0.919047619047619,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   },
+   "deaths+1": {
+    "obs": 251,
+    "obs_days": 8,
+    "window_days": 8,
+    "median_prorated": 291.0,
+    "ratio": 0.8625429553264605,
+    "in50": false,
+    "in90": true,
+    "complete": true
+   },
+   "deaths+2": {
+    "obs": 214,
+    "obs_days": 6,
+    "window_days": 7,
+    "median_prorated": 217.71428571428572,
+    "ratio": 0.9829396325459318,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   }
+  },
+  {
+   "round": "2026-11-10",
+   "anchor_date": "2026-11-07",
+   "cases+1": {
+    "obs": 456,
+    "obs_days": 7,
+    "window_days": 8,
+    "median_prorated": 454.125,
+    "ratio": 1.004128819157721,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   },
+   "deaths+1": {
+    "obs": 245,
+    "obs_days": 7,
+    "window_days": 8,
+    "median_prorated": 228.375,
+    "ratio": 1.0727969348659003,
+    "in50": true,
+    "in90": true,
+    "complete": false
+   }
+  }
+ ],
+ "P_pooled_cases": {
+  "n": 54,
+  "mean_log": 0.013583451971122706,
+  "sd_log": 0.26899902045619334,
+  "cov50": 0.5925925925925926,
+  "cov90": 0.9444444444444444
+ },
+ "P_pooled_deaths": {
+  "n": 54,
+  "mean_log": 0.03233080584877115,
+  "sd_log": 0.2678842212747367,
+  "cov50": 0.5555555555555556,
+  "cov90": 0.9444444444444444
+ }
+}
