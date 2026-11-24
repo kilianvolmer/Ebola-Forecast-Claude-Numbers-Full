@@ -299,14 +299,14 @@ MEAS_G = {k: (WKQ_B[k]/WKQ_A[k])**(1.0/SEP_WK) for k in PROV_A}
 S_ITURI_M, S_ITURI_SD = PROV_B["I"]/sum(PROV_B.values()), 0.040   # 0.5086 (was 0.4716)
 S_OTHER_M, S_OTHER_SD = PROV_B["O"]/sum(PROV_B.values()), 0.018   # 0.1010 (was 0.0671)
 # W_BLOC CUT AGAIN, 0.20 -> 0.12.  The provincially-implied NATIONAL weekly growth has now
-# read +0.5% (round 2026-11-10), -8.7% (round 2026-11-17) and +1.0% (this round), against a
+# read +0.5% (round 2026-11-10), -8.7% (round 2026-11-17) and +1.9% (this round), against a
 # national series that moved +0.7%, +1.8% and is flat-to-slowly-falling throughout.  A
 # mechanism whose one-week national signal swings by ten percentage points between rounds,
 # in both directions, is close to uninformative for the national total; what the provincial
 # data ARE good for is the COMPOSITION (used for the spillover corridor weights in section 6
 # and for the composition-implied death-to-case ratio), and that is where the weight goes.
-# The two main blocs have also stopped moving in lockstep: Ituri is now RISING (+5.4%/wk)
-# while Nord-Kivu FALLS hard (-16%/wk), the opposite of last round's 0.9268 vs 0.9264.  The
+# The two main blocs have also stopped moving in lockstep: Ituri is now RISING (+6.3%/wk)
+# while Nord-Kivu FALLS hard (-15.1%/wk), the opposite of last round's 0.9268 vs 0.9264.  The
 # per-bloc innovation sds are raised accordingly; the regime-shock mixture stays exactly
 # symmetric because divergence is not direction.
 SHRINK_MAIN  = 0.20

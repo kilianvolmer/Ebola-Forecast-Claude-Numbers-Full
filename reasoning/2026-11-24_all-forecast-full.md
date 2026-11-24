@@ -18,7 +18,7 @@ Five deliverables, one shared frame, one pass:
 **The anchor is a Friday this round, so the whole weekly frame re-aligns from Sat–Fri weeks
 to Sat–Fri weeks ending Friday — and on that alignment the plateau is finally bending.** The
 last six Friday-ending weeks of reported confirmed cases are 501 · 461 · 538 · 464 · 438 ·
-**446**; the three-week block 2026-11-01…11-20 is **−10.1%** on the three before it, and the
+**446**; the three-week block 2026-11-01…11-20 is **−10.1%** on the three before it (0.9650/week), and the
 seven growth estimators now average **ĝ = 0.9732/week (−2.7%)** against 0.9863 last round,
 with only one of seven above 1 (was four of seven). **Deaths are flat**: 244 · 230 · **243**,
 ĝ = 0.9966.
@@ -35,8 +35,8 @@ Four things are genuinely new this round, and each changed a parameter:
    data to 2026-11-16). Its **eight** provincial cumulative case figures sum to **11,504**
    and its eight death figures to **5,630** — *exactly* the repo's 2026-11-16 row. Ituri's
    share of new cases rose to **50.9%** while **Nord-Kivu's fell 46.1% → 39.0%** and is
-   falling at −16%/week. But the mechanism's implied *national* growth has now read +0.5%,
-   −8.7% and **+1.0%** across three rounds against a national series that barely moved, so
+   falling at −15%/week. But the mechanism's implied *national* growth has now read +0.5%,
+   −8.7% and **+1.9%** across three rounds against a national series that barely moved, so
    `W_BLOC` is cut **0.20 → 0.12**. The provincial data are kept for what they are good at:
    composition (spillover weights, §6) and the composition-implied death-to-case ratio (§3.3).
 2. **The death-to-case reversion call is revised.** Last round assumed 0.5373 was an
@@ -116,7 +116,7 @@ consistent with the repo's 11,432 / 5,593 at 2026-11-15; source 13's "about 10,1
 
 | script | what it does |
 |---|---|
-| `reasoning/code/all_forecast_evidence_2026-11-24.py` | evidence pass: data-quality screen, both weekly alignments, DOW profile, level estimators, **backtest of six candidate blend weights over every daily origin**, seven growth estimators per metric, D/C AR(1), isolation / yield / resolution accounting, phase-split (α) regression, post-peak blend bias, and the **full 16-round `+1` calibration record** (now including the nine pre-2026-09-28-schema rounds, filtered to their DRC rows). Writes `reasoning/code/_evidence_2026-11-24.json`. |
+| `reasoning/code/all_forecast_evidence_2026-11-24.py` | evidence pass: data-quality screen, both weekly alignments, DOW profile, level estimators, **backtest of six candidate blend weights over every daily origin**, seven growth estimators per metric, D/C AR(1), isolation / yield / resolution accounting, phase-split (α) regression, post-peak blend bias, and the **full 16-round `+1` calibration record** (now including the nine pre-2026-09-28-schema rounds, filtered to their DRC rows). Writes `reasoning/code/_all_forecast_evidence_2026-11-24.json`. |
 | `reasoning/code/all_forecast_backtest_2026-11-24.py` | scores the 2026-11-17 round's `+1` block with the generator's own EWMA DOW profile and classifies the realised block into that round's **own** turning-point regimes; re-prints the 16-round record and the spillover non-event. |
 | `reasoning/code/all_forecast_full_2026-11-24.py` | **produces all five CSVs.** Every judgment call is a named constant with a comment. Seed 20261124. |
 | `reasoning/code/all_forecast_validate_2026-11-24.py` | re-reads the five published CSVs and checks every structural requirement, including re-deriving all **32** turning-point boundary probabilities from the published Numbers quantiles by linear interpolation. |
@@ -306,10 +306,10 @@ Deaths: 356 · 334 · 256 · 272 · 303 · 239 · **176** · 228 · 235 · 221 �
 deaths … 221 · 285 · 239 · 228 · **239**.
 
 **Cases: the plateau is bending.** The three weeks 2026-11-01…11-20 total **1,348** against
-**1,500** for the three before (10-11…10-31): **−10.1%**, i.e. **0.9650/week**. On the Mon–Sun
-alignment the last five weeks are 508 · 472 · 458 · 442, a clean four-step decline. The
-anchor week is **−6.1%** on the nine-week mean (475.3), **+18.9%** on the 09-25 trough and
-**−29.7%** on the 08-14 peak. Only the one-week-on-one-week ratio (446/438 = **1.018**) is
+**1,500** for the three before (2026-10-10…10-30): **−10.1%**, i.e. **0.9650/week**. On the
+Mon–Sun alignment the last four complete weeks fall at every step: 508 → 472 → 458 → 442. The
+anchor week is **−5.4%** on the eight-week post-trough mean (471.6), **+18.9%** on the 09-25
+trough and **−29.7%** on the 08-14 peak. Only the one-week-on-one-week ratio (446/438 = **1.018**) is
 above 1.
 
 **Deaths: flat, and holding the elevated ratio.** 244 → 230 → **243**, with the reported D/C
@@ -407,13 +407,13 @@ and the fresh composition shares are **Ituri 0.5086 · Nord-Kivu 0.3904 · other
 0.4716 / 0.4613 / 0.0671). Two things follow.
 
 1. **The two main blocs have stopped moving in lockstep and now move in opposite
-   directions** — Ituri **+6.4%/week**, Nord-Kivu **−15.1%/week** — the opposite of last
+   directions** — Ituri **+6.3%/week**, Nord-Kivu **−15.1%/week** — the opposite of last
    round's 0.9268 vs 0.9264. The per-bloc innovation sds are raised (0.085 / 0.105 / 0.170)
    to price the divergence; the regime-shock mixture stays **exactly symmetric**, because
    divergence is not direction.
 2. **The mechanism has now flipped sign three rounds running.** Share-weighted, the
-   *unshrunk* ratios imply **0.5086×1.0635 + 0.3904×0.8490 + 0.1010×1.4522 = 1.0097**, i.e.
-   **+1.0%/week** — against the national series' −2.7%/week read and against the same
+   *unshrunk* ratios imply **0.50856×1.0635 + 0.39041×0.8490 + 0.10103×1.4522 = 1.01903**,
+   i.e. **+1.9%/week** — against the national series' −2.7%/week read and against the same
    mechanism's **−8.7%/week** last round and **+0.5%/week** the round before. A mechanism
    whose one-week national signal swings ten points between rounds, in both directions, is
    close to uninformative for the national total.
@@ -519,9 +519,9 @@ Friday-ending series:
 | log-linear regression, last 6 weekly levels | 0.97509 | 0.99951 |
 | **mean — adopted ĝ** | **0.97322** | **0.99660** |
 
-* **Cases: ĝ = 0.97322/week (−2.68%)**, against 0.98629 last round. Daily r = −0.003878.
+* **Cases: ĝ = 0.97322/week (−2.68%)**, against 0.98629 last round. Daily r = −0.00388.
   **Rt proxy** at a 15.4-day generation interval = 0.97322^(15.4/7) = **0.9420**. **Halving
-  time 25.2 weeks.** **Only one of seven estimators is above 1** (was four of seven), and the
+  time 25.5 weeks.** **Only one of seven estimators is above 1** (was four of seven), and the
   one that is — the single-week ratio 446/438 — is the noisiest.
 * **Deaths: ĝ = 0.99660/week (−0.34%) — flat.** **Rt proxy = 0.9925.** Two of seven
   estimators above 1.
@@ -630,7 +630,8 @@ times `L0_cases = 449.58`:
   inside the 90% band [197, 439]. **Last round's equivalent judgment was −6.0% and deaths came
   in +3.7% above the median; this round the haircut is deliberately smaller.**
 * **Cumulative robustness.** A flat 449.58/week with no drift at all gives cumulative
-  **13,673** at `+4` against the published **13,665** — a 0.06% difference. **The cumulative
+  11,762 + 449.58 × (1.28468 + 3) = **13,688** at `+4` against the published **13,665** — a
+  0.17% difference. **The cumulative
   case forecast is essentially insensitive to the within-window shape.**
 * **Reported death-to-case ratio of the published medians** (weekly-equivalent): `+1` 0.5228,
   `+2` 0.5184, `+3` 0.5138, `+4` 0.5116, against the anchor week's 0.5448, the blended
@@ -774,9 +775,9 @@ horizons).
   levels 634 (peak, w/e 08-14) → 615 → 487 → 577 → 591 → 501 → **375 (trough, 09-25)** → 453 →
   472 → 501 → 461 → 538 → 464 → 438 → **446**. The three weeks 11-01…11-20 are **−10.1%** on
   the three before them. Seven growth estimators average **ĝ = 0.97322/week (−2.68%)**, with
-  only one above 1; daily r = −0.003878; **Rt proxy 0.9420** at a 15.4-day generation interval;
-  halving time 25.2 weeks. On the Mon–Sun alignment ĝ = 0.97536, and that series falls
-  monotonically 508 · 472 · 458 · 442 over four weeks. **Read: a slow but now reasonably
+  only one above 1; daily r = −0.00388 (−0.388%/day); **Rt proxy 0.9420** at a 15.4-day generation
+  interval; halving time **25.5 weeks**. On the Mon–Sun alignment ĝ = 0.97536, and that series
+  falls at each of its last three steps: 508 → 472 → 458 → 442. **Read: a slow but now reasonably
   clear decline.**
 * **New confirmed deaths — flat.** Weekly levels 356 (peak) → 334 → 256 → 272 → 303 → 239 →
   **176 (trough)** → 228 → 235 → 221 → 267 → 255 → 244 → 230 → **243**. The seven-on-seven
@@ -849,14 +850,15 @@ peak_decline + reacceleration exactly.)*
 **Worked trace for cases at `+1`, readable straight off the Numbers CSV.** L₀ = 449.58,
 exposure factor 1.28468, ĝ = 0.97322 so `m₁ = −0.027147`; branch A.
 * `peak_decline` needs `c₁ ≤ m₁ − b = −0.117147`, i.e. W₁ ≤ 449.58 × 0.889453 = 399.88,
-  i.e. **new₁ ≤ 513.7**. The CSV has lo40 = 501 (30th pct) and lo30 = 515 (35th), so
-  F(513.7) ≈ 0.300 + 0.05 × (513.7 − 501)/(515 − 501) = **0.295** → published **0.29** ✓.
+  i.e. **new₁ ≤ 513.7**. The CSV has lo50 = 501 (25th pct) and lo40 = 515 (30th), so
+  F(513.7) ≈ 0.250 + 0.05 × (513.7 − 501)/(515 − 501) = **0.295** → published **0.29** ✓.
 * `continued_trend`'s upper bar is `c₁ = min(m₁ + u, P) = +0.012853`, W₁ = 455.40,
-  **new₁ = 585.0**. The CSV has hi20 = 580 (60th) and hi30 = 593 (65th), so F ≈ 0.619, and
-  continued ≈ 0.619 − 0.295 = **0.274** → published **0.28** ✓ (the ensemble's own path
-  fraction is 0.278).
+  **new₁ = 585.0**. The CSV has hi10 = 580 (55th) and hi20 = 593 (60th), so
+  F ≈ 0.550 + 0.05 × (585.0 − 580)/(593 − 580) = **0.569**, and continued ≈ 0.569 − 0.295 =
+  **0.274** → published **0.28** ✓ (the ensemble's own path fraction is 0.278).
 * `plateau`'s upper bar is `c₁ = P = 0.072321`, W₁ = 483.30, **new₁ = 620.9**. The CSV has
-  hi30 = 593 (65th) and hi40 = 624 (70th), so F ≈ 0.690, and plateau ≈ 0.690 − 0.619 =
+  hi30 = 608 (65th) and hi40 = 624 (70th), so
+  F ≈ 0.650 + 0.05 × (620.9 − 608)/(624 − 608) = **0.690**, and plateau ≈ 0.690 − 0.569 =
   **0.121** → published **0.12** ✓.
 * `reacceleration` = 1 − 0.690 = **0.310** → published **0.31** ✓.
 
@@ -1153,7 +1155,7 @@ The cohort is cases **by symptom onset** and deaths **by date of death** in
 **2026-11-16 … 11-22**, restricted to those that **will eventually be reported as confirmed**
 (so the delay CDF integrates to 1; never-reported events live in §7). `current_week_ending` =
 **2026-11-22**, two days *after* `anchor_date` = 2026-11-20, because the anchor is a Friday.
-Cohort days carry ages 6 … 0 at 2026-11-22, weighted by each metric's own trend (**−0.391%/day**
+Cohort days carry ages 6 … 0 at 2026-11-22, weighted by each metric's own trend (**−0.388%/day**
 for cases from ĝ = 0.97322, **−0.049%/day** for deaths from ĝ = 0.99660), giving mean cohort
 ages of **3.02 days** (cases) and **3.00 days** (deaths).
 
@@ -1326,8 +1328,8 @@ assumed in §8 matches the backlog implicit in §4, and it does, in the followin
 epidemic with a stable delay distribution, the reports arriving in any week equal the
 eventual-report size of the cohorts feeding it; the model's `+1` reported level of 441.4
 weekly-equivalent and §7's `r_C = 0.615` imply a true cohort size of **718/week**, against §7's
-directly-estimated **731/week** at the anchor — a **−1.8%** gap, which is the 1.3%/week decline
-of the central path plus rounding. The two deliverables are describing the same pipeline.
+directly-estimated **731/week** at the anchor — a **−1.8%** gap, which is exactly the central
+path's −1.83% at `+1` (§4.2), because ascertainment is held flat. The two deliverables are describing the same pipeline.
 
 **Reading the recent data in light of §8.** The anchor week's 446 is *not* a count of cases with
 onset that week — §8 says only **7.2%** of that cohort has been confirmed. It is the arrivals

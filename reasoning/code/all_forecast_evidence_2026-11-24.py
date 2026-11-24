@@ -6,14 +6,14 @@ Reads ONLY in-repo current-outbreak data:
   data/processed/DRC_numerical_data_daily.csv   (national confirmed cases/deaths)
   data/processed/uganda/*.csv                   (Uganda May-Jul 2026 cases)
 
-Writes reasoning/code/_evidence_2026-11-24.json and prints a human-readable report.
+Writes reasoning/code/_all_forecast_evidence_2026-11-24.json and prints a human-readable report.
 Pure stdlib.  Run:  python3 -I reasoning/code/all_forecast_evidence_2026-11-24.py
 """
 import csv, json, math, os, datetime as dt
 
 ROOT = "/home/user/Ebola-Forecast-Claude-Numbers-Full"
 SERIES = os.path.join(ROOT, "data/processed/DRC_numerical_data_daily.csv")
-OUT = os.path.join(ROOT, "reasoning/code/_evidence_2026-11-24.json")
+OUT = os.path.join(ROOT, "reasoning/code/_all_forecast_evidence_2026-11-24.json")
 
 FORECAST_DATE = dt.date(2026, 11, 24)
 CUTOFF = dt.date(2026, 11, 24)          # 2026-11-24T01:00Z

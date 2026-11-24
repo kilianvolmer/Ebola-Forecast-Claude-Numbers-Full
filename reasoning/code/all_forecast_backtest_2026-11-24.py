@@ -85,7 +85,7 @@ for m, dmap, mult in (("cases", DC, MC), ("deaths", DD, MD)):
           f"m1={mk:+.5f}; realised regime = {reg}")
 
 # ---- the full 16-round record -----------------------------------------------------------
-ev = json.load(open(ROOT/"reasoning/code/_evidence_2026-11-24.json"))
+ev = json.load(open(ROOT/"reasoning/code/_all_forecast_evidence_2026-11-24.json"))
 print("\n=== +1 calibration record over every round whose +1 block is fully observed ===")
 for m, s in ev["backtest_summary"].items():
     print(f"  {m}: n={s['n']}  mean log err {s['mean_log_err']:+.4f}  RMS log err {s['rms_log_err']:.3f}  "
