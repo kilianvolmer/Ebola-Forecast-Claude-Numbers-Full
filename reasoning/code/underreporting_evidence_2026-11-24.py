@@ -1,0 +1,809 @@
+"""
+EVIDENCE / DIAGNOSTICS for the present-state UNDERREPORTING (ascertainment) nowcast.
+2026 Bundibugyo EVD outbreak, DR Congo.  forecast_date 2026-11-24.
+
+Computes, from `data/processed/` ONLY, every current-outbreak quantity the nowcast uses.
+Writes no forecast; it is imported by `underreporting_nowcast_2026-11-24.py`, which turns
+these into distributions.
+
+TARGET (restated, because it drives every choice below)
+    Of all TRUE BDBV cases / deaths in DRC that occurred up to anchor_date -- by symptom
+    onset for cases, by date of death for deaths -- the fraction EVER reported as a
+    confirmed case / confirmed death, INCLUDING reports that arrive after the anchor.
+    Reports still in transit are NOT underreporting here; they belong to the separate
+    late-reporting (backfill) task.  There are no +1..+4 horizons.
+
+ANCHOR RULE (from the task, applied literally)
+    anchor_date = the latest date on or before the 2026-11-24T01:00Z cutoff on which the
+    DRC series reports either cumulative confirmed cases or deaths.  Re-derived from the
+    file below, not asserted.
+
+THE HEADLINE OF THIS RUN -- TWO DEATH-LOCATION SPLITS ARRIVE AT ONCE, ONE OF THEM MISSED
+    Every run since 2026-10-27 recorded "no new WHO DON" and widened the confirmed/known
+    leg for it.  That was WRONG.  WHO DON 2026-DON625 was published on 2026-11-06 -- ten
+    days BEFORE the 2026-11-17 run's cutoff -- and carries a death-location split; and
+    DON630 (published 2026-11-20, data as of 2026-11-17) carries another.  Section (9)
+    therefore rebuilds `s` on FIVE measured segments instead of three, cross-walks both
+    new denominators against the repository's own confirmed-death column, and
+    DECONVOLVES DON630's window against DON625's overlapping one.  The share of
+    cumulative confirmed deaths sitting in UNMEASURED segments falls 37.9% -> 22.9% and
+    the newest measured share is 3 days stale instead of 25.
+
+    Section (9b) scores what the previous run GUESSED for the then-unmeasured tail
+    (2026-10-21 .. 2026-11-14, carried at DON622's 0.6369) against what the two new
+    reports now measure over that same ground.
+
+SECTION (12) THIS RUN -- A TENTH ECDC CONTACT-FOLLOW-UP READING, AND A SECURITY EVENT
+    ECDC's 2026-11-19 update reads 81.6%, the tenth reading of the same indicator; the
+    post-dip level is now a mean of FIVE readings.  Separately the WHO Director-General's
+    opening remarks to the THIRD IHR Emergency Committee (2026-11-17) disclose that more
+    than 1000 contacts were lost to follow-up in a single security incident; section (13)
+    turns that into a damped, published-share-based adjustment to D5 leg A.
+
+METHODS (external; each cited with a URL and a fetch date in
+         reasoning/2026-11-24_underreporting-full.md)
+  M1  Nishiura H. et al. (2009) PLoS ONE 4(8):e6852 delay-adjusted CFR (Epiverse-TRACE
+      `cfr` form):  u_t = sum_i sum_j c_{i-j} f_j / sum_i c_i ;  cCFR = (D_t / C_t) / u_t.
+  M2  Russell T.W. et al. (2020) BMC Medicine 18:332 -- baseline-CFR / delay-adjusted-CFR
+      ratio as an estimator of the unreported fraction, generalised to imperfect death
+      ascertainment:  rho_c = rho_d * p_bench / p_obs.
+  M4  The M2 identity per 4-week window, recombined as a true-case-weighted harmonic mean.
+  M5  Gibbons C.L. et al. (2014) BMC Public Health 14:147 -- the surveillance pyramid and
+      MF = 100/(percentage reported).
+  M6  Lipsitch M. et al. (2015) PLOS NTD 9(7):e0003846 -- detected-case CFR exceeds the
+      population CFR.
+  M7  Nyenswah T.G. et al., MMWR 2014;63(46):1072-6 -- the multi-stream test of whether an
+      observed change is REAL or an artefact of changing ascertainment.
+  B1  Delay pmfs: WHO Ebola Response Team, NEJM 2014;371:1481-95 Table 2.
+
+The delay-adjusted-CFR estimator is NOT re-implemented here: this module imports
+`scripts/underreporting_cfr_deconv_2026-09-15.py` UNMODIFIED (read only) and overrides its
+three date constants.  Same vetted estimator, this week's dates.
+
+No outbreak case or death figure in this file comes from anywhere but the repository.
+"""
+
+import datetime as dt
+import importlib.util
+import json
+import os
+
+import numpy as np
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DRC_META = os.path.join(REPO, "data", "processed", "DRC_numerical_data_daily_metadata.json")
+DRC_CSV = os.path.join(REPO, "data", "processed", "DRC_numerical_data_daily.csv")
+DECONV_SRC = os.path.join(REPO, "scripts", "underreporting_cfr_deconv_2026-09-15.py")
+
+FORECAST_DATE = dt.date(2026, 11, 24)
+CUTOFF_DATE = dt.date(2026, 11, 24)       # information cutoff 2026-11-24T01:00Z
+PRIOR_ANCHOR = dt.date(2026, 11, 14)      # the 2026-11-17 run's anchor
+
+# What the 2026-11-17 run published, so this run can be scored against the ledger as it
+# now stands.  Used ONLY for validation; never as an input value.
+PRIOR_RUN = {
+    "anchor": "2026-11-14", "C": 11376, "D": 5568, "I": 1681, "R": 3083,
+    "p_obs": 0.5003, "kappa": 0.5797, "resolved_share": 0.7605,
+    "rho_c": 0.560, "rho_d": 0.716, "funnel": 25.80,
+    "p_bench": 0.370, "d4": 0.608, "conf_known": 0.844, "known_true": 0.840,
+    "crude_cfr": 0.4895, "d_over_resolved": 0.6436,
+    "d6_mult": 1.9770, "case_rate7": 65.1, "death_rate7": 35.0,
+    "s_out_etu": 0.6400, "theta_range": (0.499, 0.519),
+    "s_unmeasured_frac": 0.379, "legA": 0.746,
+    # the tail share the 2026-11-17 run CARRIED over 2026-10-21 .. 2026-11-14 because no
+    # measurement existed then.  Section (9b) scores it against the two new reports.
+    "carried_tail_share": 307 / 482,
+}
+
+# --------------------------------------------------------------------------------------
+# EXTERNAL COMPOSITION SHARES (web; see section 9).  These are SHARES, never counts.
+# Each is cited with a URL and a fetch date in the reasoning document.
+#   S1  = Kabasele D. et al., MMWR 2026;75:554-556, indicators as of 2026-08-21:  "59% of
+#         confirmed Ebola deaths are occurring outside an ETU (target = 0%)".
+#   X4  = WHO DON 2026-DON619, report date 2026-10-08:  "264 of the 372 reported deaths
+#         occurred in communities and 108 in treatment centres".
+#   X7  = WHO DON 2026-DON622, published 2026-10-23, data as of 2026-10-20:  "Of the 482
+#         deaths reported since the 8 October update, 307 occurred in communities and 175
+#         in treatment centres".
+#   X10 = WHO DON 2026-DON625, published 2026-11-06, data as of 2026-11-03 -- *** MISSED
+#         BY THE 2026-11-17 AND 2026-11-10 RUNS ***:  "Of the 512 deaths reported since
+#         21 October, 335 occurred in communities and 177 in treatment centres".
+#   X11 = WHO DON 2026-DON630, published 2026-11-20, data as of 2026-11-17:  "Of 720
+#         deaths reported since 28 October, 452 occurred in communities and 268 in
+#         treatment centres".  Its window OVERLAPS DON625's; section (9) deconvolves it.
+# --------------------------------------------------------------------------------------
+S1_SHARE, S1_ASOF = 0.59, dt.date(2026, 8, 21)
+DON619_COMMUNITY, DON619_TOTAL = 264, 372     # share only
+DON622_COMMUNITY, DON622_TOTAL = 307, 482     # share only
+DON625_COMMUNITY, DON625_TOTAL = 335, 512     # share only -- NEW (and previously missed)
+DON630_COMMUNITY, DON630_TOTAL = 452, 720     # share only -- NEW
+DON619_ASOF = dt.date(2026, 10, 6)            # claimed window END, to be TESTED
+DON622_ASOF = dt.date(2026, 10, 20)           # claimed window END, to be TESTED
+DON625_ASOF = dt.date(2026, 11, 3)            # claimed window END, to be TESTED
+DON630_ASOF = dt.date(2026, 11, 17)           # claimed window END, to be TESTED
+# The stated window STARTS, used only to locate the cross-walk boundary in the ledger.
+DON625_WINDOW_START_PREV = dt.date(2026, 10, 20)   # "since 21 October"
+DON630_WINDOW_START_PREV = dt.date(2026, 10, 27)   # "since 28 October"
+
+# X1 (epiforecasts) vintage read this run: data cut-off 2026-11-20, pages updated
+# 2026-11-23.  Only the DATE is used here, to pull the repository's own confirmed total at
+# that date for the vintage-lag diagnostic and the corroboration check.
+X1_CUTOFF = dt.date(2026, 11, 20)
+X1_CLAIMED_CONFIRMED = 11762                  # X1's own stated denominator, for cross-check
+# ECDC event-page update of 2026-11-19 states DRC figures "as of 17 November 2026", with
+# case and death data "up until 16 November": 11 504 confirmed cases, 5 630 related
+# deaths, 1 743 hospitalised in isolation, 3 142 recovered.  Used only as external
+# CORROBORATION (section 11); no ECDC count enters any arithmetic.
+ECDC_ASOF = dt.date(2026, 11, 16)
+ECDC_CLAIMS = {"C": 11504, "D": 5630, "I": 1743, "R": 3142}
+# WHO DON630 (published 2026-11-20) states DRC 11 613 confirmed cases, 5 678 deaths and
+# 3 148 recoveries as of 2026-11-17.  Corroboration only (section 11).
+DON630_ROW_ASOF = dt.date(2026, 11, 17)
+DON630_ROW_CLAIMS = {"C": 11613, "D": 5678, "R": 3148}
+# ECDC's "% of identified case contacts under follow-up in the affected provinces" --
+# the SAME indicator, same source, now TEN consecutive readings.  A SURVEILLANCE
+# INDICATOR, not a count.  Section (12); it drives the D5 leg-A adjustment.
+ECDC_CONTACT_FU = [("2026-10-30", 0.872), ("2026-11-03", 0.840), ("2026-11-05", 0.839),
+                   ("2026-11-06", 0.827), ("2026-11-09", 0.698), ("2026-11-11", 0.797),
+                   ("2026-11-12", 0.855), ("2026-11-13", 0.809), ("2026-11-16", 0.831),
+                   ("2026-11-19", 0.816)]
+ECDC_FU_POST_DIP = ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-19"]
+ECDC_FU_DIP_DATE = "2026-11-09"
+# WHO's SEPARATELY DEFINED indicator ("average daily proportion of contacts seen over the
+# previous 14 days", threshold 95%), read from the DON series.  Reported for context and
+# as an independent corroboration of the ECDC level; it drives nothing.
+WHO_CONTACT_SEEN = [("DON619 2026-10-08", 0.804), ("DON622 2026-10-23", 0.797),
+                    ("DON625 2026-11-06", 0.86), ("DON630 2026-11-20", 0.81)]
+# DON630's PROVINCIAL contact-follow-up rates: the heterogeneity matters because the
+# fastest-growing provinces are the worst-followed ones.
+WHO_FU_BY_PROVINCE = {"Bas-Uele": 1.00, "Nord-Ubangi": 0.99, "Haut-Uele": 0.86,
+                      "Ituri": 0.86, "Nord-Kivu": 0.77, "Tshopo": 0.68,
+                      "Sud-Ubangi": 0.63}
+# SECURITY (section 13).  WHO Director-General's opening remarks to the THIRD IHR
+# Emergency Committee, 2026-11-17:  "more than 1000 contacts were lost to follow-up" in
+# the Cantine-Aloya attack.  The denominator is WHO DON622's last published national
+# contact pool, "30 130 contacts ... under follow-up across six provinces".  Both are
+# published COUNTS OF CONTACTS, not case or death counts; only their RATIO is used.
+CONTACTS_LOST_SECURITY = 1000
+CONTACTS_UNDER_FU_DON622 = 30130
+
+
+def _deconv(anchor, series_end, provisional):
+    spec = importlib.util.spec_from_file_location("deconv_vetted", DECONV_SRC)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.ANCHOR = anchor
+    mod.SERIES_END = series_end
+    mod.PROVISIONAL = tuple(provisional)
+    return mod
+
+
+def derive_anchor():
+    """anchor_date = last date <= cutoff reporting cumulative confirmed CASES or DEATHS.
+
+    Derived from the CSV text directly, with no model and no import, so the anchor is a
+    fact about the file rather than a constant asserted by this script.
+    """
+    import csv
+    best = None
+    with open(DRC_CSV) as fh:
+        for r in csv.DictReader(fh):
+            d = dt.date.fromisoformat(r["date"])
+            if d > CUTOFF_DATE:
+                continue
+            c = r["national_cumulative_confirmed_cases"].strip()
+            x = r["national_cumulative_confirmed_deaths"].strip()
+            if c or x:
+                if best is None or d > best[0]:
+                    best = (d, float(c) if c else None, float(x) if x else None)
+    return best
+
+
+def missing_rows():
+    """Dates between the first and last row that carry NO row at all in the CSV."""
+    import csv
+    have = []
+    with open(DRC_CSV) as fh:
+        for r in csv.DictReader(fh):
+            if r.get("date"):
+                have.append(dt.date.fromisoformat(r["date"]))
+    s, e = min(have), max(have)
+    hs = set(have)
+    return [(s + dt.timedelta(days=i)).isoformat()
+            for i in range((e - s).days + 1) if (s + dt.timedelta(days=i)) not in hs]
+
+
+def build(verbose=True):
+    anchor, anchor_C, anchor_D = derive_anchor()
+    SERIES_END = anchor
+
+    meta = json.load(open(DRC_META))
+    gh = {v["column"]: (v["latest_date"], v["latest_value"])
+          for v in meta["github"]["files"].values()}
+    frontier = max(dt.date.fromisoformat(gh[c][0]) for c in
+                   ("national_cumulative_confirmed_cases",
+                    "national_cumulative_confirmed_deaths"))
+    scrape_all = sorted({e["date"] for e in meta["insp_gap_fallbacks"]
+                         if e.get("needed") and e.get("values")}
+                        | ({meta["insp_fallback"]["date"]}
+                           if (meta.get("insp_fallback") or {}).get("values") else set()))
+    provisional = [dt.date.fromisoformat(s) for s in scrape_all
+                   if dt.date.fromisoformat(s) >= frontier]
+
+    dv = _deconv(anchor, SERIES_END, provisional)
+    d = dv.load_drc(verbose=False)
+    dates = d["dates"]
+    C, D, R = d["C"], d["D"], d["R"]
+    iso = d["I_obs"]
+    ci, di, ri = dv.incidence(C), dv.incidence(D), dv.incidence(R)
+    f_death = dv.disc_gamma(4.2, 6.4)        # B1 hosp->death
+    f_rec = dv.disc_gamma(11.8, 6.1)         # B1 hosp->discharge
+    ix = {x: i for i, x in enumerate(dates)}
+    ia = ix[anchor]
+    cia, dia = ci[: ia + 1], di[: ia + 1]
+
+    out = {"dv": dv, "dates": dates, "C": C, "D": D, "R": R, "iso": iso,
+           "ci": ci, "di": di, "ri": ri, "f_death": f_death, "ix": ix, "ia": ia,
+           "mirror_frontier": frontier}
+
+    P = print if verbose else (lambda *a, **k: None)
+
+    # ---------------------------------------------------------------- (1) provenance
+    P("(1) PROVENANCE")
+    for k, (dd, vv) in sorted(gh.items()):
+        dark = (FORECAST_DATE - dt.date.fromisoformat(dd)).days
+        P(f"    mirror {k:48s} -> {dd} = {vv}   ({dark} d dark)")
+    P(f"    SitRep-grid scrape rows recorded in the metadata: {len(scrape_all)}, "
+      f"latest {scrape_all[-1] if scrape_all else 'none'}")
+    fb = meta.get("insp_fallback", {})
+    P(f"    standing insp_fallback entry: date {fb.get('date')} values {fb.get('values')}"
+      f"  (EMPTY => it supplied nothing)")
+    P(f"    DERIVED mirror frontier {frontier}   DERIVED anchor {anchor}  "
+      f"(C {anchor_C:.0f} / D {anchor_D:.0f})")
+    P(f"    scrape rows at or beyond the frontier: "
+      f"{[x.isoformat() for x in provisional] or 'NONE'}")
+    P(f"    the anchor row is SCRAPE-supplied: {anchor.isoformat() in d['fb_dates']}  "
+      f"({(anchor - frontier).days} d past the frontier)")
+    out["anchor_is_scrape"] = anchor.isoformat() in d["fb_dates"]
+    out["provisional"] = [x.isoformat() for x in provisional]
+    out["frontier_gap_days"] = (anchor - frontier).days
+    miss = missing_rows()
+    out["missing_rows"] = miss
+    P(f"    dates with NO row at all in the CSV (interpolated onto the daily grid by the "
+      f"vetted loader): {miss}")
+
+    out["claimed"] = dv.scraped_values()
+
+    P("\n    RETROSPECTIVE VALIDATION of the rows added since the previous run:")
+    promoted = []
+    for ds in ("2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18",
+               "2026-11-19", "2026-11-20"):
+        day = dt.date.fromisoformat(ds)
+        still_scrape = ds in d["fb_dates"]
+        promoted.append((ds, still_scrape, d["C_obs"].get(day), d["D_obs"].get(day)))
+        P(f"      {ds}  scrape-supplied? {still_scrape}   "
+          f"C={d['C_obs'].get(day)}  D={d['D_obs'].get(day)}")
+    out["promoted"] = promoted
+    confl = [e for e in meta.get("github_parser_conflicts", [])
+             if e["date"] >= "2026-10-07"]
+    P("    mirror-vs-scrape conflicts recorded on dates the scrape layer also covered:")
+    for e in confl:
+        for df in e["differences"]:
+            P(f"      {e['date']}  {df['column']}: mirror {df['github_value']} vs "
+              f"scrape {df['parser_value']}  -> {df['resolution']}")
+    out["conflicts_post_1007"] = [(e["date"], df["column"], df["github_value"],
+                                   df["parser_value"], df["resolution"])
+                                  for e in confl for df in e["differences"]]
+    out["new_conflicts"] = [c for c in out["conflicts_post_1007"] if c[0] > "2026-11-06"]
+    P(f"    conflicts NEWER than 2026-11-06: {out['new_conflicts'] or 'NONE'}")
+
+    mono = all(bool(np.all(np.diff(x) >= -1e-9)) for x in (C, D, R))
+    P(f"    all three cumulative series monotone non-decreasing: {mono}")
+    out["monotone"] = mono
+
+    led = os.path.join(REPO, "data", "processed", "outdated_INSP_reports.csv")
+    rows = [l for l in open(led).read().strip().splitlines()[1:] if l]
+    P(f"    superseded-SitRep ledger: {len(rows)} entries")
+    out["outdated_n"] = len(rows)
+
+    # ------------------------------------------- (2) validate the PREVIOUS run's anchor
+    P("\n(2) VALIDATION of the 2026-11-17 run's anchor row against the ledger as it now "
+      "stands")
+    prior_obs = {"C": d["C_obs"].get(PRIOR_ANCHOR), "D": d["D_obs"].get(PRIOR_ANCHOR),
+                 "R": d["R_obs"].get(PRIOR_ANCHOR), "I": iso.get(PRIOR_ANCHOR)}
+    revised = []
+    for k in ("C", "D", "R", "I"):
+        got, exp = prior_obs[k], PRIOR_RUN[k]
+        ok = (got is not None) and abs(got - exp) < 0.5
+        if not ok:
+            revised.append(k)
+        P(f"    {PRIOR_ANCHOR} {k}: repository now carries "
+          f"{'(no value)' if got is None else f'{got:.0f}'}   "
+          f"prior run published {exp}   -> {'unchanged' if ok else 'CHANGED/WITHDRAWN'}")
+    out["prior_anchor_revised"] = revised
+    out["prior_anchor_still_scrape"] = PRIOR_ANCHOR.isoformat() in d["fb_dates"]
+    P("    all previous anchors, as the ledger now carries them:")
+    prev_anchors = {"2026-10-31": (10467, 5103), "2026-11-07": (10920, 5323),
+                    "2026-11-14": (11376, 5568)}
+    stable = True
+    for ds, exp in prev_anchors.items():
+        day = dt.date.fromisoformat(ds)
+        got = (d["C_obs"].get(day), d["D_obs"].get(day))
+        ok = got[0] == exp[0] and got[1] == exp[1]
+        stable = stable and ok
+        P(f"      {ds}  C={got[0]}  D={got[1]}  -> "
+          f"{'unchanged' if ok else 'CHANGED'}")
+    out["prior_anchors_stable"] = bool(stable)
+
+    # ------------------------------------------------------------------- (3) the anchor
+    aC, aD = float(C[ia]), float(D[ia])
+    jR = max(k for k in d["R_obs"])
+    aR = float(d["R_obs"][jR])
+    out.update(anchor=anchor, aC=aC, aD=aD, aR=aR, aR_date=jR)
+    P(f"\n(3) ANCHOR {anchor}   confirmed cases {aC:.0f}   confirmed deaths {aD:.0f}")
+    P(f"    crude CFR = {aD:.0f}/{aC:.0f} = {aD / aC:.4f}"
+      f"   [prior anchor {PRIOR_RUN['crude_cfr']:.4f}]")
+    jr = ix[jR]
+    rs = (D[jr] + aR) / C[jr]
+    P(f"    last recovered {jR}: R={aR:.0f}; outcome-resolved share "
+      f"(D+R)/C = ({D[jr]:.0f}+{aR:.0f})/{C[jr]:.0f} = {rs:.4f}"
+      f"   [prior run {PRIOR_RUN['resolved_share']:.4f}]")
+    P(f"    deaths as a share of resolved outcomes D/(D+R) = "
+      f"{D[jr] / (D[jr] + aR):.4f}   [prior run {PRIOR_RUN['d_over_resolved']:.4f}]")
+    out["crude_cfr"] = float(aD / aC)
+    out["resolved_share"] = float(rs)
+    out["d_over_resolved"] = float(D[jr] / (D[jr] + aR))
+
+    # -------------------------------------------- (4) p_obs: delay-adjusted CFR (M1/B1)
+    P("\n(4) SIGNAL D1 INPUT -- p_obs, the delay-adjusted CFR among ASCERTAINED cases")
+    p_obs = float(dv.nishiura_cfr(aC, aD, cia, f_death))
+    uT = float(dv.u_factor(cia, f_death))
+    out["p_obs"] = p_obs
+    out["u_T"] = uT
+    P(f"    Nishiura (M1), u_T = {uT:.4f}                        -> {p_obs:.4f}")
+    jp = ix[PRIOR_ANCHOR]
+    p_prior = float(dv.nishiura_cfr(C[jp], D[jp], ci[: jp + 1], f_death))
+    P(f"    same at last run's anchor  {PRIOR_ANCHOR}              -> {p_prior:.4f}"
+      f"   [prior run published {PRIOR_RUN['p_obs']:.4f}]")
+    out["p_obs_at_prior_anchor"] = p_prior
+    th, ka = dv.joint_poisson_mle(ci[: jr + 1], di[: jr + 1], ri[: jr + 1],
+                                  f_death, f_rec)
+    out["kappa"] = ka
+    out["theta_joint"] = th
+    P(f"    joint deaths+recoveries Poisson MLE (kappa_hat={ka:.4f}) -> {th:.4f}"
+      f"   [prior kappa_hat {PRIOR_RUN['kappa']:.4f}]")
+    P("    expanding-window cCFR (is it a plateau or a drift?):")
+    exp_win = []
+    for s in ("2026-10-18", "2026-10-21", "2026-10-24", "2026-10-27", "2026-10-31",
+              "2026-11-03", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13",
+              "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18",
+              "2026-11-19", "2026-11-20"):
+        j = ix[dt.date.fromisoformat(s)]
+        v = float(dv.nishiura_cfr(C[j], D[j], ci[: j + 1], f_death))
+        exp_win.append((s, v))
+        P(f"       {s}  {v:.4f}")
+    out["expanding"] = exp_win
+    recent = [v for s, v in exp_win if s >= "2026-11-14"]
+    out["expanding_recent_range"] = (min(recent), max(recent))
+    P(f"    range over the last seven readings (2026-11-14 ..): "
+      f"{min(recent):.4f} - {max(recent):.4f}  (span {max(recent) - min(recent):.4f})")
+    P("    delay-pmf sensitivity:")
+    dsens = {}
+    for lbl, (mn, sd) in (("fast 2.5/4.0", (2.5, 4.0)), ("central 4.2/6.4", (4.2, 6.4)),
+                          ("onset-basis 7.5/6.8", (7.5, 6.8)), ("slow 9.0/5.0", (9.0, 5.0))):
+        v = float(dv.nishiura_cfr(aC, aD, cia, dv.disc_gamma(mn, sd)))
+        dsens[lbl] = v
+        P(f"       {lbl:22s} {v:.4f}")
+    for phi in (0.2, 0.35, 0.5):
+        fm = (1 - phi) * f_death + phi * dv.disc_gamma(0.8, 1.0)
+        v = float(dv.nishiura_cfr(aC, aD, cia, fm))
+        dsens[f"post-mortem phi={phi}"] = v
+        P(f"       post-mortem mixture phi={phi:<4}  {v:.4f}")
+    out["delay_sens"] = dsens
+    P("    free-delay Poisson back-calculation (theta, and whether the delay is "
+      "IDENTIFIED):")
+    bc = {}
+    for lbl, s in (("full series", None), ("mature (06-13)", "2026-06-13"),
+                   ("12 wk (08-15)", "2026-08-15"), ("9 wk (09-05)", "2026-09-05"),
+                   ("7 wk (09-26)", "2026-09-26"), ("5 wk (10-10)", "2026-10-10"),
+                   ("4 wk (10-17)", "2026-10-17"), ("3 wk (10-24)", "2026-10-24")):
+        st = 0 if s is None else ix[dt.date.fromisoformat(s)]
+        t, sd_ = dv.backcalc_free_delay(cia, dia, st, lbl, quiet=not verbose)
+        bc[lbl] = (t, sd_)
+    out["backcalc"] = bc
+    thetas = [t for t, _ in bc.values()]
+    P(f"    theta range across the eight windows: {min(thetas):.3f} - {max(thetas):.3f}"
+      f"   (prior run {PRIOR_RUN['theta_range'][0]:.3f} - "
+      f"{PRIOR_RUN['theta_range'][1]:.3f})")
+    out["theta_range"] = (min(thetas), max(thetas))
+
+    # -------------------------------------------------- (5) 4-week windows (M4 -> D1b)
+    conv_a = np.convolve(cia, f_death)[: ia + 1]
+    WIN = dv.windows(cia, dia, conv_a, dates, ia)
+    out["W_wt"] = np.array([w[2] for w in WIN])
+    out["W_pobs"] = np.array([w[4] for w in WIN])
+    out["WIN"] = WIN
+    P("\n(5) SIGNAL D1b INPUT -- the same identity per 4-week window (M4)")
+    for (a, b, dC, dD, pw) in WIN:
+        P(f"    {a} .. {b}   dC={dC:6.0f}  dD={dD:6.0f}  raw {dD / dC:.3f}   "
+          f"p_obs,w = {pw:.4f}")
+
+    # --------------------------------- (6) is the observed movement REAL? (M7 Nyenswah)
+    P("\n(6) SIGNAL D3/D5 INPUT -- multi-stream test of the observed trend (M7)")
+
+    def rate(X, j, w=7):
+        return float((X[j] - X[j - w]) / w)
+
+    rates = {}
+    for w in (7, 14, 21, 28):
+        rates[w] = (rate(C, ia, w), rate(D, ia, w),
+                    float((D[ia] - D[ia - w]) / (C[ia] - C[ia - w])))
+        P(f"    last {w:2d} d: cases {rates[w][0]:5.1f}/d   deaths {rates[w][1]:5.1f}/d   "
+          f"incremental CFR {rates[w][2]:.4f}")
+    out["rates"] = rates
+    P("    week-on-week:")
+    wow = []
+    for k in range(6, -1, -1):
+        a, b = ia - 7 * (k + 1), ia - 7 * k
+        wow.append((str(dates[b]), (C[b] - C[a]) / 7, (D[b] - D[a]) / 7,
+                    (D[b] - D[a]) / (C[b] - C[a])))
+        P(f"       week to {dates[b]}  cases {(C[b] - C[a]) / 7:5.1f}/d  "
+          f"deaths {(D[b] - D[a]) / 7:5.1f}/d  iCFR {(D[b] - D[a]) / (C[b] - C[a]):.3f}")
+    out["wow"] = wow
+    P("    INDEPENDENT STREAMS (M7).  Two weeks before the anchor -> at the anchor:")
+    j2 = ia - 14
+    streams = {
+        "confirmed cases /d": (rate(C, j2), rate(C, ia)),
+        "confirmed deaths /d": (rate(D, j2), rate(D, ia)),
+        "recoveries /d (lagging)": (rate(R, j2), rate(R, ia)),
+        "isolation census": (float(iso[dates[j2]]) if dates[j2] in iso else float("nan"),
+                             float(iso[anchor]) if anchor in iso else float("nan")),
+    }
+    for k, (a, b) in streams.items():
+        P(f"       {k:26s} {a:6.1f}  ->  {b:6.1f}   {100 * (b / a - 1):+6.1f}%")
+    out["streams"] = {k: (float(a), float(b)) for k, (a, b) in streams.items()}
+    P("    suspect-isolation census funnel ratio (census / 7-day confirmation rate):")
+    fun = []
+    for s in ("2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11",
+              "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16",
+              "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"):
+        day = dt.date.fromisoformat(s)
+        if day not in iso:
+            continue
+        j = ix[day]
+        fun.append((s, float(iso[day]), rate(C, j), float(iso[day]) / rate(C, j)))
+        P(f"       {s}  iso {iso[day]:5.0f}   7-d confirmations {rate(C, j):5.1f}/d   "
+          f"census = {iso[day] / rate(C, j):5.2f} days of confirmations")
+    out["funnel"] = fun
+    iso_recent = [v for s, v, _, _ in fun if s >= "2026-11-14"]
+    out["iso_recent"] = iso_recent
+    P(f"    isolation census over the last week: {[f'{v:.0f}' for v in iso_recent]}  "
+      f"min {min(iso_recent):.0f}  max {max(iso_recent):.0f}  "
+      f"ratio {max(iso_recent) / min(iso_recent):.2f}x")
+    P("    -> last run the census was VOLATILE (2.58x inside one week) and its direction "
+      "was called unidentifiable.  It has now PERSISTED and grown: every reading since "
+      "2026-11-14 is above 1600 while confirmations are flat or falling.  Section (14) "
+      "assigns it a direction, as last run's uncertainty #4 required.")
+    out["funnel_anchor"] = fun[-1][3] if fun else float("nan")
+
+    # ----------------------------- (7) in-transit (backfill) pool, for the D6 adjustment
+    P("\n(7) IN-TRANSIT POOL (used only to translate an external confirmed-by-cutoff "
+      "ratio into an EVER-confirmed ratio)")
+    transit = {}
+    for lag in (7, 10, 14):
+        pool = rate(C, ia) * lag
+        transit[lag] = float(pool / aC)
+        P(f"    at the anchor case rate {rate(C, ia):.1f}/d, a {lag:2d}-day "
+          f"onset->confirmation lag implies ~{pool:5.0f} cases in transit "
+          f"= {100 * pool / aC:4.1f}% of the confirmed total")
+    out["transit_frac"] = transit
+    out["case_rate7"] = rate(C, ia)
+    out["death_rate7"] = rate(D, ia)
+
+    out["C_at_x1_cutoff"] = float(C[ix[X1_CUTOFF]])
+    out["x1_cutoff"] = X1_CUTOFF
+    out["x1_denominator_matches"] = bool(abs(out["C_at_x1_cutoff"]
+                                             - X1_CLAIMED_CONFIRMED) < 0.5)
+    out["x1_vintage_lag_days"] = (anchor - X1_CUTOFF).days
+    P(f"    confirmed total at the external model's cut-off {X1_CUTOFF}: "
+      f"{out['C_at_x1_cutoff']:.0f}   (it states {X1_CLAIMED_CONFIRMED}; match="
+      f"{out['x1_denominator_matches']})")
+    P(f"    X1 vintage lag behind the anchor: {out['x1_vintage_lag_days']} d "
+      f"(5 d last run) -- the external model's cut-off IS this anchor")
+
+    # ------------------------------------------------- (8) dark indicators / left funnel
+    P("\n(8) WHAT THE LEDGER NO LONGER PUBLISHES (the whole left-hand side of the funnel)")
+    for col in ("national_cumulative_suspected_cases", "national_cumulative_suspected_deaths",
+                "national_suspected_cases_under_investigation"):
+        ld, lv = gh[col]
+        P(f"    {col:48s} last {ld} = {lv}   dark "
+          f"{(FORECAST_DATE - dt.date.fromisoformat(ld)).days} d")
+    ju = ix[dt.date(2026, 8, 4)]
+    P(f"    pending investigations per confirmed case at 2026-08-04: "
+      f"13393/{C[ju]:.0f} = {13393 / C[ju]:.2f}")
+    out["dark"] = {c: gh[c] for c in
+                   ("national_cumulative_suspected_cases",
+                    "national_cumulative_suspected_deaths",
+                    "national_suspected_cases_under_investigation")}
+
+    # ============ (9) the DON death-location cross-walk -- FIVE measured segments ======
+    P("\n(9) DON DEATH-LOCATION CROSS-WALK against the repository's confirmed-death column")
+
+    def d_at(day):
+        return float(D[ix[day]])
+
+    walk = {}
+    for tag, total, start_day, asof in (
+            ("DON619", DON619_TOTAL, None, DON619_ASOF),
+            ("DON622", DON622_TOTAL, None, DON622_ASOF),
+            ("DON625", DON625_TOTAL, DON625_WINDOW_START_PREV, DON625_ASOF),
+            ("DON630", DON630_TOTAL, DON630_WINDOW_START_PREV, DON630_ASOF)):
+        end = d_at(asof)
+        implied_start = end - total
+        repo_start = d_at(start_day) if start_day is not None else None
+        hits = [str(x) for x in dates if abs(float(D[ix[x]]) - implied_start) < 0.5
+                and x in d["D_obs"]]
+        walk[tag] = {"asof": asof.isoformat(), "D_end": end,
+                     "implied_start": implied_start, "matching_dates": hits,
+                     "repo_start": repo_start,
+                     "repo_increment": (end - repo_start) if repo_start is not None
+                     else None,
+                     "claimed_total": total}
+        P(f"    {tag}: D({asof}) = {end:.0f};  {end:.0f} - {total} = {implied_start:.0f}")
+        P(f"           repository dates whose CONFIRMED-death total is exactly "
+          f"{implied_start:.0f}: {hits or 'NONE'}")
+        if repo_start is not None:
+            P(f"           the report's stated window start is the day after "
+              f"{start_day}, where the ledger reads {repo_start:.0f}; the ledger's own "
+              f"increment is {end - repo_start:.0f} against the stated {total} "
+              f"(difference {end - repo_start - total:+.0f})")
+    out["don_walk"] = walk
+    exact = all(walk[t]["matching_dates"] for t in ("DON619", "DON622"))
+    near = all(abs(walk[t]["repo_increment"] - walk[t]["claimed_total"]) <= 3
+               for t in ("DON625", "DON630"))
+    P(f"    DON619/DON622 denominators are EXACT confirmed-death increments: {exact}")
+    P(f"    DON625/DON630 denominators agree with the ledger's own increments to within "
+      f"3 deaths: {near}")
+    out["don_walk_exact"] = bool(exact)
+    out["don_walk_near"] = bool(near)
+
+    # ---- shares -------------------------------------------------------------------
+    s_619 = DON619_COMMUNITY / DON619_TOTAL
+    s_622 = DON622_COMMUNITY / DON622_TOTAL
+    # DON625's share is re-based on the LEDGER's own increment so the weights and the
+    # shares use the same denominator.
+    inc_625 = walk["DON625"]["repo_increment"]        # 2026-10-21 .. 2026-11-03
+    s_625 = DON625_COMMUNITY / inc_625
+    # DON630's window OVERLAPS DON625's on 2026-10-28 .. 2026-11-03.  Deconvolve:
+    #   overlap deaths  = D(DON625_ASOF) - D(DON630_WINDOW_START_PREV)
+    #   overlap community = overlap deaths * s_625   (the only measured share covering it)
+    #   residual window = 2026-11-04 .. DON630_ASOF
+    overlap_deaths = d_at(DON625_ASOF) - d_at(DON630_WINDOW_START_PREV)
+    overlap_comm = overlap_deaths * s_625
+    resid_deaths = d_at(DON630_ASOF) - d_at(DON625_ASOF)
+    resid_comm = DON630_COMMUNITY - overlap_comm
+    s_630_resid = resid_comm / resid_deaths
+    P(f"\n    DECONVOLUTION of DON630 against the overlapping DON625 window:")
+    P(f"       DON625 window {DON625_WINDOW_START_PREV}+1 .. {DON625_ASOF}: ledger "
+      f"{inc_625:.0f} deaths, {DON625_COMMUNITY} in communities -> share {s_625:.5f}")
+    P(f"       overlap {DON630_WINDOW_START_PREV}+1 .. {DON625_ASOF}: "
+      f"{overlap_deaths:.0f} deaths; community at DON625's share = {overlap_comm:.1f}")
+    P(f"       DON630 window total {walk['DON630']['repo_increment']:.0f} ledger deaths, "
+      f"{DON630_COMMUNITY} in communities")
+    P(f"       residual {DON625_ASOF}+1 .. {DON630_ASOF}: {resid_deaths:.0f} deaths, "
+      f"{resid_comm:.1f} in communities -> DERIVED share {s_630_resid:.5f}")
+    out["s_619"], out["s_622"] = s_619, s_622
+    out["s_625"], out["s_630_resid"] = float(s_625), float(s_630_resid)
+    out["s_s1"] = S1_SHARE
+    out["overlap_deaths"] = float(overlap_deaths)
+    out["resid_deaths"] = float(resid_deaths)
+
+    d_s1 = d_at(S1_ASOF)
+    d_619_start = walk["DON619"]["implied_start"]
+    d_619_end = walk["DON619"]["D_end"]
+    d_622_end = walk["DON622"]["D_end"]
+    d_625_end = walk["DON625"]["D_end"]
+    d_630_end = walk["DON630"]["D_end"]
+    segs = [
+        ("start .. 2026-08-21 (S1)", d_s1, S1_SHARE, "measured, MMWR"),
+        ("2026-08-22 .. 2026-09-24 (gap)", d_619_start - d_s1, None,
+         "UNMEASURED - interpolated"),
+        (f"2026-09-25 .. {DON619_ASOF} (DON619)", d_619_end - d_619_start, s_619,
+         "measured, WHO DON619"),
+        (f"2026-10-07 .. {DON622_ASOF} (DON622)", d_622_end - d_619_end, s_622,
+         "measured, WHO DON622"),
+        (f"2026-10-21 .. {DON625_ASOF} (DON625)", d_625_end - d_622_end, s_625,
+         "measured, WHO DON625 (NEW)"),
+        (f"2026-11-04 .. {DON630_ASOF} (DON630 resid.)", d_630_end - d_625_end,
+         s_630_resid, "DERIVED from WHO DON630 (NEW)"),
+        (f"{DON630_ASOF + dt.timedelta(days=1)} .. {anchor} (tail)", aD - d_630_end,
+         None, "UNMEASURED - carries the DON630 residual"),
+    ]
+    P("\n    death-weighted CUMULATIVE out-of-centre share of CONFIRMED deaths:")
+    for lbl, w, sh, note in segs:
+        P(f"      {lbl:46s} deaths {w:7.0f}   share "
+          f"{'--   ' if sh is None else f'{sh:.4f}'}   ({note})")
+    out["s_segments"] = [(lbl, float(w), sh, note) for lbl, w, sh, note in segs]
+    out["s_weights"] = {
+        "pre_s1": float(d_s1),                        # start .. 2026-08-21
+        "gap": float(d_619_start - d_s1),             # 2026-08-22 .. 2026-09-24
+        "don619": float(d_619_end - d_619_start),     # 2026-09-25 .. 2026-10-06
+        "don622": float(d_622_end - d_619_end),       # 2026-10-07 .. 2026-10-20
+        "don625": float(d_625_end - d_622_end),       # 2026-10-21 .. 2026-11-03
+        "don630": float(d_630_end - d_625_end),       # 2026-11-04 .. 2026-11-17
+        "tail": float(aD - d_630_end),                # 2026-11-18 .. anchor
+    }
+    out["aD_check"] = float(sum(w for _, w, _, _ in segs))
+    unmeas = out["s_weights"]["gap"] + out["s_weights"]["tail"]
+    out["s_unmeasured_frac"] = float(unmeas / aD)
+    out["s_derived_frac"] = float(out["s_weights"]["don630"] / aD)
+    P(f"      segment weights sum to {out['aD_check']:.0f} against the anchor's "
+      f"{aD:.0f}  (difference {out['aD_check'] - aD:+.0f})")
+    P(f"      deaths in UNMEASURED segments: {unmeas:.0f} / {aD:.0f} = "
+      f"{100 * unmeas / aD:.1f}%   (prior run "
+      f"{100 * PRIOR_RUN['s_unmeasured_frac']:.1f}%)")
+    P(f"      deaths in the DERIVED (deconvolved) segment: "
+      f"{out['s_weights']['don630']:.0f} = {100 * out['s_derived_frac']:.1f}%")
+    out["don_staleness_days"] = (anchor - DON630_ASOF).days
+    P(f"      staleness of the newest MEASURED share (DON630, {DON630_ASOF}): "
+      f"{out['don_staleness_days']} d at the anchor   (prior run 25 d)")
+
+    # ===== (9b) SCORE the share the PREVIOUS run had to guess =======================
+    P("\n(9b) SCORING the 2026-11-17 run's CARRIED tail share against what the two new "
+      "reports now measure over the same ground")
+    carried = PRIOR_RUN["carried_tail_share"]          # DON622's 0.63693, carried forward
+    # the previous run's unmeasured tail was 2026-10-21 .. 2026-11-14.  The two new
+    # reports jointly measure 2026-10-21 .. 2026-11-17; restrict to the ledger ground the
+    # previous run actually carried.
+    prior_tail_deaths = d_at(PRIOR_ANCHOR) - d_622_end
+    # community deaths over 2026-10-21 .. PRIOR_ANCHOR under the new measurements
+    part_625 = (d_625_end - d_622_end) * s_625
+    part_630 = (d_at(PRIOR_ANCHOR) - d_625_end) * s_630_resid
+    measured_tail_share = (part_625 + part_630) / prior_tail_deaths
+    out["prior_carried_share"] = float(carried)
+    out["prior_tail_measured_share"] = float(measured_tail_share)
+    out["prior_tail_deaths"] = float(prior_tail_deaths)
+    P(f"    the 2026-11-17 run carried DON622's {carried:.5f} across "
+      f"{prior_tail_deaths:.0f} deaths (2026-10-21 .. {PRIOR_ANCHOR})")
+    P(f"    the two new reports now put that same ground at "
+      f"{measured_tail_share:.5f}  (error {measured_tail_share - carried:+.5f})")
+    P(f"    -> the carried-forward rule was right to within "
+      f"{abs(measured_tail_share - carried):.5f}, i.e. "
+      f"{100 * abs(measured_tail_share - carried) / carried:.2f}% relative")
+
+    # ===== (10) the 2026-10-30 harmonisation event -- does it recur? =================
+    P("\n(10) THE 2026-10-30 HARMONISATION EVENT -- STILL RESOLVED, AND NOT REPEATED")
+    day30 = dt.date(2026, 10, 30)
+    carried_d30 = d["D_obs"].get(day30)
+    confl30 = [df for e in meta.get("github_parser_conflicts", [])
+               if e["date"] == "2026-10-30" for df in e["differences"]]
+    claimed_d30 = None
+    for df in confl30:
+        if df["column"] == "national_cumulative_confirmed_deaths":
+            claimed_d30 = df["parser_value"]
+    gap314 = (float(claimed_d30) - float(carried_d30)
+              if (claimed_d30 is not None and carried_d30 is not None) else None)
+    P(f"    repository carries D(2026-10-30) = "
+      f"{'(blank)' if carried_d30 is None else f'{carried_d30:.0f}'}; metadata records "
+      f"the rejected scrape claim {claimed_d30}")
+    if gap314 is not None:
+        P(f"    rejected minus carried = {gap314:.0f}  (ECDC's stated 314 harmonisation "
+          f"deaths: {abs(gap314 - 314) < 0.5})")
+    P(f"    conflicts after 2026-11-06 = {out['new_conflicts'] or 'NONE'}  -> a SECOND "
+      f"consecutive silent fortnight")
+    out["anomaly_1030"] = {"carried_D": carried_d30, "harmonisation_gap": gap314,
+                           "equals_ecdc_314": bool(gap314 is not None
+                                                   and abs(gap314 - 314) < 0.5),
+                           "repeated": bool(out["new_conflicts"])}
+
+    # ========= (11) external corroboration of the repository (counts NOT imported) =====
+    P("\n(11) EXTERNAL CORROBORATION of the repository's own rows (no count is imported)")
+    j_ecdc = ix[ECDC_ASOF]
+    got = {"C": float(C[j_ecdc]), "D": float(D[j_ecdc]),
+           "R": float(d["R_obs"].get(ECDC_ASOF, float("nan"))),
+           "I": float(iso.get(ECDC_ASOF, float("nan")))}
+    agree = {}
+    for k, v in ECDC_CLAIMS.items():
+        agree[k] = bool(abs(got[k] - v) < 0.5)
+        P(f"    ECDC {ECDC_ASOF} {k}: repository {got[k]:.0f}  vs stated {v}  -> "
+          f"{'MATCH' if agree[k] else 'DIFFERS'}")
+    out["ecdc_agree"] = agree
+    out["ecdc_matches_anchor_row"] = bool(ECDC_ASOF == anchor and all(agree.values()))
+    j_don = ix[DON630_ROW_ASOF]
+    gotd = {"C": float(C[j_don]), "D": float(D[j_don]),
+            "R": float(d["R_obs"].get(DON630_ROW_ASOF, float("nan")))}
+    agreed = {}
+    for k, v in DON630_ROW_CLAIMS.items():
+        agreed[k] = bool(abs(gotd[k] - v) < 0.5)
+        P(f"    WHO DON630 {DON630_ROW_ASOF} {k}: repository {gotd[k]:.0f}  vs stated "
+          f"{v}  -> {'MATCH' if agreed[k] else 'DIFFERS'}")
+    out["don630_agree"] = agreed
+    P(f"    X1's stated confirmed denominator at {X1_CUTOFF}: {X1_CLAIMED_CONFIRMED} vs "
+      f"repository {out['C_at_x1_cutoff']:.0f} -> "
+      f"{'MATCH' if out['x1_denominator_matches'] else 'DIFFERS'}  "
+      f"(and {X1_CUTOFF} IS the anchor date)")
+    P("    (recorded as corroboration that the external sources are reading the SAME "
+      "ledger; no external count enters any arithmetic)")
+
+    # ========= (12) the ECDC contact-follow-up indicator series: a TENTH reading =======
+    P("\n(12) ECDC CONTACT-FOLLOW-UP SERIES -- TEN READINGS")
+    prev = None
+    for ds, v in ECDC_CONTACT_FU:
+        chg = "" if prev is None else f"   {100 * (v - prev):+5.1f} pp"
+        tag = "   <-- the 2026-11-09 outlier" if ds == ECDC_FU_DIP_DATE else ""
+        tag = tag or ("   <-- NEW this run" if ds == "2026-11-19" else "")
+        P(f"       ECDC update {ds}:  {100 * v:5.1f}%{chg}{tag}")
+        prev = v
+    fu = dict(ECDC_CONTACT_FU)
+    fu0 = ECDC_CONTACT_FU[0][1]
+    post = [fu[k] for k in ECDC_FU_POST_DIP]
+    fu_now = float(np.mean(post))
+    out["contact_fu"] = [(ds, float(v)) for ds, v in ECDC_CONTACT_FU]
+    out["contact_fu_prev"] = float(fu0)
+    out["contact_fu_post_dip"] = [float(v) for v in post]
+    out["contact_fu_now"] = fu_now
+    out["contact_fu_ratio"] = float(fu_now / fu0)
+    others = [v for ds, v in ECDC_CONTACT_FU if ds != ECDC_FU_DIP_DATE]
+    mu, sd = float(np.mean(others)), float(np.std(others, ddof=1))
+    out["dip_z"] = (fu[ECDC_FU_DIP_DATE] - mu) / sd
+    P(f"    the nine readings OTHER than {ECDC_FU_DIP_DATE}: mean {100 * mu:.1f}%, "
+      f"sd {100 * sd:.1f} pp; the dip sits {out['dip_z']:+.2f} sd from that mean")
+    P(f"    robust current level = mean of the FIVE readings after the dip "
+      f"({[f'{100 * v:.1f}%' for v in post]}) = {100 * fu_now:.2f}%  "
+      f"(four-reading mean last run 82.30%)")
+    P(f"    ratio applied by the nowcast = {fu_now:.4f} / {fu0:.4f} = "
+      f"{out['contact_fu_ratio']:.5f}   [last run 0.94381]")
+    P("    WHO's SEPARATELY DEFINED indicator (average daily proportion of contacts seen "
+      "over the previous 14 days, threshold 95%), for independent corroboration only:")
+    for lbl, v in WHO_CONTACT_SEEN:
+        P(f"       {lbl:22s} {100 * v:5.1f}%")
+    out["who_contact_seen"] = [(lbl, float(v)) for lbl, v in WHO_CONTACT_SEEN]
+    P("    DON630's PROVINCIAL follow-up rates (the heterogeneity the national figure "
+      "hides):")
+    for k, v in sorted(WHO_FU_BY_PROVINCE.items(), key=lambda t: t[1]):
+        P(f"       {k:14s} {100 * v:5.0f}%")
+    out["who_fu_by_province"] = dict(WHO_FU_BY_PROVINCE)
+
+    # ========= (13) the security shock, as a published SHARE ==========================
+    P("\n(13) SECURITY -- the Cantine-Aloya contact loss, expressed as a share")
+    frac_lost = CONTACTS_LOST_SECURITY / CONTACTS_UNDER_FU_DON622
+    out["security_contacts_lost_frac"] = float(frac_lost)
+    P(f"    WHO DG, third IHR Emergency Committee, 2026-11-17: 'more than 1000 contacts "
+      f"were lost to follow-up' in the Cantine-Aloya attack")
+    P(f"    WHO DON622's last published national contact pool: "
+      f"{CONTACTS_UNDER_FU_DON622} under follow-up")
+    P(f"    => share of the national contact pool lost in one incident = "
+      f"{CONTACTS_LOST_SECURITY}/{CONTACTS_UNDER_FU_DON622} = {frac_lost:.5f}")
+    P("    Both are CONTACT counts, not case or death counts; only the ratio is used, "
+      "and only to damp D5 leg A (section 4.7 of the write-up).")
+
+    # ========= (14) ASSIGNING A DIRECTION TO THE ISOLATION CENSUS =====================
+    P("\n(14) THE ISOLATION CENSUS -- assigning a direction, as last run's uncertainty "
+      "#4 required")
+    P(f"    census at the anchor {iso.get(anchor, float('nan')):.0f}; funnel ratio "
+      f"{out['funnel_anchor']:.2f} d   (prior run 25.80 d, and 15.61 d a fortnight ago)")
+    P(f"    confirmations 7-day: {PRIOR_RUN['case_rate7']:.1f}/d -> "
+      f"{out['case_rate7']:.1f}/d, i.e. FLAT-to-FALLING while the census grew")
+    P("    Three independent readings now bear on the direction:")
+    P("      (a) WHO DG 2026-11-17: 'At the start of the outbreak, two laboratories "
+      "could test for the virus. Today there are more than two dozen.'  A pure testing-"
+      "THROUGHPUT bottleneck is therefore less likely than it was.")
+    P(f"      (b) the measured OUT-OF-CENTRE share of confirmed deaths FELL across the "
+      f"two newest windows, {s_625:.4f} -> {s_630_resid:.4f}, i.e. the IN-CENTRE share "
+      f"rose {1 - s_625:.4f} -> {1 - s_630_resid:.4f}: more of the people who die are "
+      f"now dying inside the formal system.")
+    P("      (c) the whole left-hand funnel (suspected cases, cases under investigation) "
+      "is still dark, so the inflow cannot be observed directly.")
+    P("    (a) and (b) move together under M7 and both read as MORE people entering the "
+      "formal system rather than alerts failing to be confirmed.  The direction assigned "
+      "is therefore: the census step is predominantly a DELAY signal (the late-reporting "
+      "task's object), NOT a never-confirmed signal.  D5 leg B's MEAN is held and its sd "
+      "is held wide; no leg-A credit is taken, because (b) is one step in a noisy "
+      "four-point series.")
+    out["in_centre_share_trend"] = (float(1 - s_625), float(1 - s_630_resid))
+
+    return out
+
+
+if __name__ == "__main__":
+    build(verbose=True)
