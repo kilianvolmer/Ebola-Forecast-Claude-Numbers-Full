@@ -1,0 +1,71 @@
+{
+ "R1_isolation": {
+  "n_overlapping_rows": 150,
+  "beta_log_iso": 0.1049,
+  "naive_ols_se": 0.0392,
+  "naive_t": 2.675,
+  "moving_block_se_L14": 0.216,
+  "block_t": 0.486,
+  "verdict": "NULL once the 7-day window overlap is paid for",
+  "column_break": {
+   "mean_11_18_to_11_22": 2033.8,
+   "mean_11_23_to_11_29": 1180.0,
+   "mean_11_01_to_11_10": 965.2
+  },
+  "implied_effect_if_used": -0.056
+ },
+ "R2_bias_by_h": {
+  "cases": {
+   "1": 0.0225,
+   "2": 0.0078,
+   "3": -0.0341,
+   "4": -0.0596
+  },
+  "deaths": {
+   "1": 0.0208,
+   "2": 0.0122,
+   "3": -0.0335,
+   "4": -0.0536
+  }
+ },
+ "R2_plateau_bias_by_h": {
+  "cases": {
+   "1": -0.0037,
+   "2": -0.0308,
+   "3": -0.055,
+   "4": -0.0699
+  },
+  "deaths": {
+   "1": -0.0177,
+   "2": -0.0295,
+   "3": -0.0479,
+   "4": -0.0501
+  }
+ },
+ "R2_note": "Measured on origins whose +4 windows overlap almost completely; effective sample at h=4 is 1-2 independent 4-week blocks, not 17.",
+ "R3_calendar": {
+  "record_start": "2026-05-14",
+  "record_end": "2026-11-29",
+  "covers_a_december": false,
+  "note": "The series begins 2026-05-14, so it contains NO December and no Christmas/New Year period.  There is therefore no in-series evidence about end-of-year reporting in this outbreak, and none is invented.  The +3 (2026-12-20) and +4 (2026-12-27) windows sit in that unobserved calendar region; that is carried as EXTRA uncertainty via the per-window reporting shock and the missed-sitrep hazard, not as a shift in the central path.",
+  "public_holiday_in_window": "2026-12-25 (Christmas) falls inside the +4 window (2026-12-21..2026-12-27); no other holiday claim is made",
+  "missed_sitrep_days_in_record": 11,
+  "missed_sitrep_rate": 0.055
+ },
+ "R4_deaths_level": {
+  "naive_last7": 250.0,
+  "trailing14": 244.5,
+  "trailing21": 242.7,
+  "trailing28": 239.0,
+  "mean_last3_weeks": 242.7,
+  "mean_last5_weeks": 239.0,
+  "model_rho_times_L0x7": 241.2
+ },
+ "R5_seven_day_spans": {
+  "n": 158,
+  "mean_ratio_to_prev_week": 1.1137,
+  "median": 1.0294,
+  "log_sd": 0.2801,
+  "note": "the +1 window is exactly 7 days this round (anchor is a Sunday), so no bridging adjustment of any kind is applied"
+ }
+}
