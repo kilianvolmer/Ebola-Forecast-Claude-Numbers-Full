@@ -1,0 +1,1504 @@
+{
+ "origins": [
+  "2026-07-14",
+  "2026-07-21",
+  "2026-07-28",
+  "2026-08-04",
+  "2026-08-11",
+  "2026-08-18",
+  "2026-08-25",
+  "2026-09-01",
+  "2026-09-08",
+  "2026-09-15",
+  "2026-09-22",
+  "2026-09-29",
+  "2026-10-06",
+  "2026-10-13",
+  "2026-10-20",
+  "2026-10-27",
+  "2026-11-03",
+  "2026-11-10",
+  "2026-11-17",
+  "2026-11-24"
+ ],
+ "n_paths": 24000,
+ "lag_days": 2,
+ "A_shipped": {
+  "all_cases": {
+   "n": 74,
+   "bias": -0.0149,
+   "relMAE": 0.1672,
+   "relWIS": 0.1404,
+   "cov50": 0.743,
+   "cov90": 0.946
+  },
+  "all_deaths": {
+   "n": 74,
+   "bias": -0.0126,
+   "relMAE": 0.2021,
+   "relWIS": 0.1652,
+   "cov50": 0.581,
+   "cov90": 0.932
+  },
+  "by_h_cases": {
+   "1": {
+    "n": 20,
+    "bias": 0.0221,
+    "relMAE": 0.1506,
+    "relWIS": 0.1239,
+    "cov50": 0.7,
+    "cov90": 0.85
+   },
+   "2": {
+    "n": 19,
+    "bias": 0.0068,
+    "relMAE": 0.1878,
+    "relWIS": 0.163,
+    "cov50": 0.737,
+    "cov90": 0.947
+   },
+   "3": {
+    "n": 18,
+    "bias": -0.0348,
+    "relMAE": 0.1442,
+    "relWIS": 0.1245,
+    "cov50": 0.778,
+    "cov90": 1.0
+   },
+   "4": {
+    "n": 17,
+    "bias": -0.0618,
+    "relMAE": 0.1878,
+    "relWIS": 0.1513,
+    "cov50": 0.765,
+    "cov90": 1.0
+   }
+  },
+  "by_h_deaths": {
+   "1": {
+    "n": 20,
+    "bias": 0.0203,
+    "relMAE": 0.1861,
+    "relWIS": 0.1527,
+    "cov50": 0.55,
+    "cov90": 0.85
+   },
+   "2": {
+    "n": 19,
+    "bias": 0.0108,
+    "relMAE": 0.2306,
+    "relWIS": 0.1946,
+    "cov50": 0.579,
+    "cov90": 0.895
+   },
+   "3": {
+    "n": 18,
+    "bias": -0.0339,
+    "relMAE": 0.1656,
+    "relWIS": 0.1333,
+    "cov50": 0.667,
+    "cov90": 1.0
+   },
+   "4": {
+    "n": 17,
+    "bias": -0.0548,
+    "relMAE": 0.2277,
+    "relWIS": 0.1808,
+    "cov50": 0.529,
+    "cov90": 1.0
+   }
+  },
+  "plateau_cases": {
+   "n": 46,
+   "bias": -0.0387,
+   "relMAE": 0.1051,
+   "relWIS": 0.0933,
+   "cov50": 0.804,
+   "cov90": 1.0
+  },
+  "decline_cases": {
+   "n": 28,
+   "bias": 0.0241,
+   "relMAE": 0.2691,
+   "relWIS": 0.2176,
+   "cov50": 0.643,
+   "cov90": 0.857
+  },
+  "plateau_deaths": {
+   "n": 46,
+   "bias": -0.0365,
+   "relMAE": 0.1209,
+   "relWIS": 0.1038,
+   "cov50": 0.717,
+   "cov90": 1.0
+  }
+ },
+ "A_rows": [
+  {
+   "origin": "2026-07-14",
+   "h": 1,
+   "metric": "cases",
+   "obs": 460,
+   "med": 322.0,
+   "logerr": 0.3567,
+   "wis": 0.3294,
+   "mae": 0.4286,
+   "in50": false,
+   "in90": false,
+   "plateau": false
+  },
+  {
+   "origin": "2026-07-14",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 248,
+   "med": 157.0,
+   "logerr": 0.4572,
+   "wis": 0.4731,
+   "mae": 0.5796,
+   "in50": false,
+   "in90": false,
+   "plateau": false
+  },
+  {
+   "origin": "2026-07-21",
+   "h": 1,
+   "metric": "cases",
+   "obs": 839,
+   "med": 441.5,
+   "logerr": 0.642,
+   "wis": 0.8022,
+   "mae": 0.9003,
+   "in50": false,
+   "in90": false,
+   "plateau": false
+  },
+  {
+   "origin": "2026-07-21",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 470,
+   "med": 223.0,
+   "logerr": 0.7456,
+   "wis": 1.0041,
+   "mae": 1.1076,
+   "in50": false,
+   "in90": false,
+   "plateau": false
+  },
+  {
+   "origin": "2026-07-28",
+   "h": 1,
+   "metric": "cases",
+   "obs": 540,
+   "med": 767.0,
+   "logerr": -0.3509,
+   "wis": 0.2249,
+   "mae": 0.296,
+   "in50": false,
+   "in90": false,
+   "plateau": false
+  },
+  {
+   "origin": "2026-07-28",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 270,
+   "med": 408.0,
+   "logerr": -0.4128,
+   "wis": 0.2673,
+   "mae": 0.3382,
+   "in50": false,
+   "in90": false,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-04",
+   "h": 1,
+   "metric": "cases",
+   "obs": 579,
+   "med": 589.0,
+   "logerr": -0.0171,
+   "wis": 0.0429,
+   "mae": 0.017,
+   "in50": true,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-04",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 304,
+   "med": 309.0,
+   "logerr": -0.0163,
+   "wis": 0.0435,
+   "mae": 0.0162,
+   "in50": true,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-11",
+   "h": 1,
+   "metric": "cases",
+   "obs": 640,
+   "med": 592.0,
+   "logerr": 0.078,
+   "wis": 0.0581,
+   "mae": 0.0811,
+   "in50": true,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-11",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 367,
+   "med": 310.0,
+   "logerr": 0.1688,
+   "wis": 0.1134,
+   "mae": 0.1839,
+   "in50": false,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-18",
+   "h": 1,
+   "metric": "cases",
+   "obs": 563,
+   "med": 634.0,
+   "logerr": -0.1188,
+   "wis": 0.0719,
+   "mae": 0.112,
+   "in50": true,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-18",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 302,
+   "med": 351.0,
+   "logerr": -0.1504,
+   "wis": 0.0885,
+   "mae": 0.1396,
+   "in50": false,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-25",
+   "h": 1,
+   "metric": "cases",
+   "obs": 516,
+   "med": 568.0,
+   "logerr": -0.096,
+   "wis": 0.0625,
+   "mae": 0.0915,
+   "in50": true,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-08-25",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 270,
+   "med": 311.0,
+   "logerr": -0.1414,
+   "wis": 0.0847,
+   "mae": 0.1318,
+   "in50": false,
+   "in90": true,
+   "plateau": false
+  },
+  {
+   "origin": "2026-09-01",
+   "h": 1,
+   "metric": "cases",
+   "obs": 586,
+   "med": 524.0,
+   "logerr": 0.1118,
+   "wis": 0.0742,
+   "mae": 0.1183,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-01",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 276,
+   "med": 284.0,
+   "logerr": -0.0286,
+   "wis": 0.0451,
+   "mae": 0.0282,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-08",
+   "h": 1,
+   "metric": "cases",
+   "obs": 572,
+   "med": 571.0,
+   "logerr": 0.0017,
+   "wis": 0.0421,
+   "mae": 0.0018,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-08",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 284,
+   "med": 292.0,
+   "logerr": -0.0278,
+   "wis": 0.0445,
+   "mae": 0.0274,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-15",
+   "h": 1,
+   "metric": "cases",
+   "obs": 475,
+   "med": 564.0,
+   "logerr": -0.1717,
+   "wis": 0.1014,
+   "mae": 0.1578,
+   "in50": false,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-15",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 222,
+   "med": 287.0,
+   "logerr": -0.2568,
+   "wis": 0.1571,
+   "mae": 0.2265,
+   "in50": false,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-22",
+   "h": 1,
+   "metric": "cases",
+   "obs": 383,
+   "med": 486.0,
+   "logerr": -0.2382,
+   "wis": 0.1446,
+   "mae": 0.2119,
+   "in50": false,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-22",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 192,
+   "med": 241.0,
+   "logerr": -0.2273,
+   "wis": 0.1343,
+   "mae": 0.2033,
+   "in50": false,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-29",
+   "h": 1,
+   "metric": "cases",
+   "obs": 487,
+   "med": 407.0,
+   "logerr": 0.1795,
+   "wis": 0.1226,
+   "mae": 0.1966,
+   "in50": false,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-09-29",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 224,
+   "med": 204.0,
+   "logerr": 0.0935,
+   "wis": 0.0652,
+   "mae": 0.098,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-06",
+   "h": 1,
+   "metric": "cases",
+   "obs": 463,
+   "med": 473.0,
+   "logerr": -0.0214,
+   "wis": 0.0431,
+   "mae": 0.0211,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-06",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 233,
+   "med": 229.0,
+   "logerr": 0.0173,
+   "wis": 0.0443,
+   "mae": 0.0175,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-13",
+   "h": 1,
+   "metric": "cases",
+   "obs": 486,
+   "med": 467.0,
+   "logerr": 0.0399,
+   "wis": 0.0469,
+   "mae": 0.0407,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-13",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 221,
+   "med": 230.0,
+   "logerr": -0.0399,
+   "wis": 0.048,
+   "mae": 0.0391,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-20",
+   "h": 1,
+   "metric": "cases",
+   "obs": 508,
+   "med": 478.0,
+   "logerr": 0.0609,
+   "wis": 0.0525,
+   "mae": 0.0628,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-20",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 285,
+   "med": 228.0,
+   "logerr": 0.2231,
+   "wis": 0.1645,
+   "mae": 0.25,
+   "in50": false,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-27",
+   "h": 1,
+   "metric": "cases",
+   "obs": 472,
+   "med": 507.0,
+   "logerr": -0.0715,
+   "wis": 0.055,
+   "mae": 0.069,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-10-27",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 239,
+   "med": 262.0,
+   "logerr": -0.0919,
+   "wis": 0.0616,
+   "mae": 0.0878,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-03",
+   "h": 1,
+   "metric": "cases",
+   "obs": 458,
+   "med": 478.0,
+   "logerr": -0.0427,
+   "wis": 0.047,
+   "mae": 0.0418,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-03",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 228,
+   "med": 246.0,
+   "logerr": -0.076,
+   "wis": 0.0561,
+   "mae": 0.0732,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-10",
+   "h": 1,
+   "metric": "cases",
+   "obs": 442,
+   "med": 455.0,
+   "logerr": -0.029,
+   "wis": 0.0453,
+   "mae": 0.0286,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-10",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 239,
+   "med": 229.0,
+   "logerr": 0.0427,
+   "wis": 0.0483,
+   "mae": 0.0437,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-17",
+   "h": 1,
+   "metric": "cases",
+   "obs": 454,
+   "med": 439.0,
+   "logerr": 0.0336,
+   "wis": 0.046,
+   "mae": 0.0342,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-17",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 239,
+   "med": 231.0,
+   "logerr": 0.034,
+   "wis": 0.0472,
+   "mae": 0.0346,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-24",
+   "h": 1,
+   "metric": "cases",
+   "obs": 480,
+   "med": 436.0,
+   "logerr": 0.0961,
+   "wis": 0.0658,
+   "mae": 0.1009,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  },
+  {
+   "origin": "2026-11-24",
+   "h": 1,
+   "metric": "deaths",
+   "obs": 250,
+   "med": 228.0,
+   "logerr": 0.0921,
+   "wis": 0.0637,
+   "mae": 0.0965,
+   "in50": true,
+   "in90": true,
+   "plateau": true
+  }
+ ],
+ "B_persistence": {
+  "0.35": {
+   "cases": {
+    "n": 74,
+    "bias": -0.032,
+    "relMAE": 0.179,
+    "relWIS": 0.1481,
+    "cov50": 0.689,
+    "cov90": 0.905
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0256,
+    "relMAE": 0.129,
+    "relWIS": 0.1045,
+    "cov50": 0.739,
+    "cov90": 1.0
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0288,
+    "relMAE": 0.2055,
+    "relWIS": 0.1686,
+    "cov50": 0.581,
+    "cov90": 0.905
+   }
+  },
+  "0.5": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0234,
+    "relMAE": 0.1722,
+    "relWIS": 0.1434,
+    "cov50": 0.703,
+    "cov90": 0.905
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0319,
+    "relMAE": 0.1162,
+    "relWIS": 0.0981,
+    "cov50": 0.761,
+    "cov90": 1.0
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.021,
+    "relMAE": 0.2027,
+    "relWIS": 0.1659,
+    "cov50": 0.568,
+    "cov90": 0.919
+   }
+  },
+  "0.65": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0384,
+    "relMAE": 0.1052,
+    "relWIS": 0.0932,
+    "cov50": 0.804,
+    "cov90": 1.0
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2012,
+    "relWIS": 0.1647,
+    "cov50": 0.595,
+    "cov90": 0.919
+   }
+  },
+  "0.8": {
+   "cases": {
+    "n": 74,
+    "bias": -0.006,
+    "relMAE": 0.1651,
+    "relWIS": 0.1402,
+    "cov50": 0.73,
+    "cov90": 0.959
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0448,
+    "relMAE": 0.0977,
+    "relWIS": 0.09,
+    "cov50": 0.848,
+    "cov90": 1.0
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0043,
+    "relMAE": 0.2028,
+    "relWIS": 0.1664,
+    "cov50": 0.581,
+    "cov90": 0.946
+   }
+  },
+  "1.0": {
+   "cases": {
+    "n": 74,
+    "bias": 0.0051,
+    "relMAE": 0.1657,
+    "relWIS": 0.1441,
+    "cov50": 0.77,
+    "cov90": 0.932
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0539,
+    "relMAE": 0.0936,
+    "relWIS": 0.0878,
+    "cov50": 0.87,
+    "cov90": 0.957
+   },
+   "deaths": {
+    "n": 74,
+    "bias": 0.0067,
+    "relMAE": 0.2072,
+    "relWIS": 0.1729,
+    "cov50": 0.608,
+    "cov90": 0.919
+   }
+  }
+ },
+ "C_width": {
+  "0.016_0.072": {
+   "cases": {
+    "n": 74,
+    "bias": -0.014,
+    "relMAE": 0.1674,
+    "relWIS": 0.1385,
+    "cov50": 0.716,
+    "cov90": 0.905
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0118,
+    "relMAE": 0.2016,
+    "relWIS": 0.1639,
+    "cov50": 0.541,
+    "cov90": 0.892
+   }
+  },
+  "0.016_0.08": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0144,
+    "relMAE": 0.1678,
+    "relWIS": 0.1387,
+    "cov50": 0.716,
+    "cov90": 0.905
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0123,
+    "relMAE": 0.2014,
+    "relWIS": 0.1638,
+    "cov50": 0.541,
+    "cov90": 0.892
+   }
+  },
+  "0.016_0.088": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0144,
+    "relMAE": 0.1674,
+    "relWIS": 0.1389,
+    "cov50": 0.716,
+    "cov90": 0.905
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0122,
+    "relMAE": 0.2014,
+    "relWIS": 0.164,
+    "cov50": 0.541,
+    "cov90": 0.892
+   }
+  },
+  "0.016_0.098": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0146,
+    "relMAE": 0.1677,
+    "relWIS": 0.1392,
+    "cov50": 0.716,
+    "cov90": 0.905
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0122,
+    "relMAE": 0.2015,
+    "relWIS": 0.164,
+    "cov50": 0.541,
+    "cov90": 0.905
+   }
+  },
+  "0.0182_0.072": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1677,
+    "relWIS": 0.14,
+    "cov50": 0.716,
+    "cov90": 0.932
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0127,
+    "relMAE": 0.2015,
+    "relWIS": 0.1646,
+    "cov50": 0.581,
+    "cov90": 0.919
+   }
+  },
+  "0.0182_0.08": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0146,
+    "relMAE": 0.1674,
+    "relWIS": 0.1402,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0123,
+    "relMAE": 0.2015,
+    "relWIS": 0.1648,
+    "cov50": 0.568,
+    "cov90": 0.932
+   }
+  },
+  "0.0182_0.088": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2012,
+    "relWIS": 0.1647,
+    "cov50": 0.595,
+    "cov90": 0.919
+   }
+  },
+  "0.0182_0.098": {
+   "cases": {
+    "n": 74,
+    "bias": -0.015,
+    "relMAE": 0.1675,
+    "relWIS": 0.1409,
+    "cov50": 0.743,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0127,
+    "relMAE": 0.2017,
+    "relWIS": 0.1652,
+    "cov50": 0.595,
+    "cov90": 0.946
+   }
+  },
+  "0.021_0.072": {
+   "cases": {
+    "n": 74,
+    "bias": -0.015,
+    "relMAE": 0.1677,
+    "relWIS": 0.1426,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0126,
+    "relMAE": 0.2015,
+    "relWIS": 0.1664,
+    "cov50": 0.608,
+    "cov90": 0.946
+   }
+  },
+  "0.021_0.08": {
+   "cases": {
+    "n": 74,
+    "bias": -0.015,
+    "relMAE": 0.1672,
+    "relWIS": 0.1427,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0127,
+    "relMAE": 0.2015,
+    "relWIS": 0.1664,
+    "cov50": 0.608,
+    "cov90": 0.946
+   }
+  },
+  "0.021_0.088": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0148,
+    "relMAE": 0.1672,
+    "relWIS": 0.1429,
+    "cov50": 0.743,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0128,
+    "relMAE": 0.201,
+    "relWIS": 0.1663,
+    "cov50": 0.608,
+    "cov90": 0.946
+   }
+  },
+  "0.021_0.098": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0149,
+    "relMAE": 0.1674,
+    "relWIS": 0.1432,
+    "cov50": 0.743,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0129,
+    "relMAE": 0.2017,
+    "relWIS": 0.1668,
+    "cov50": 0.622,
+    "cov90": 0.946
+   }
+  }
+ },
+ "D_level_weights": {
+  "equal5_shipped": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0384,
+    "relMAE": 0.1052,
+    "relWIS": 0.0932,
+    "cov50": 0.804,
+    "cov90": 1.0
+   },
+   "cases_decline": {
+    "n": 28,
+    "bias": 0.0241,
+    "relMAE": 0.2701,
+    "relWIS": 0.2181,
+    "cov50": 0.607,
+    "cov90": 0.857
+   }
+  },
+  "long_lean": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0115,
+    "relMAE": 0.1662,
+    "relWIS": 0.1402,
+    "cov50": 0.703,
+    "cov90": 0.959
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0455,
+    "relMAE": 0.0968,
+    "relWIS": 0.0893,
+    "cov50": 0.826,
+    "cov90": 1.0
+   },
+   "cases_decline": {
+    "n": 28,
+    "bias": 0.0444,
+    "relMAE": 0.2802,
+    "relWIS": 0.2239,
+    "cov50": 0.5,
+    "cov90": 0.893
+   }
+  },
+  "pure28": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0031,
+    "relMAE": 0.1709,
+    "relWIS": 0.1449,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0528,
+    "relMAE": 0.0938,
+    "relWIS": 0.0883,
+    "cov50": 0.87,
+    "cov90": 1.0
+   },
+   "cases_decline": {
+    "n": 28,
+    "bias": 0.0786,
+    "relMAE": 0.2977,
+    "relWIS": 0.2379,
+    "cov50": 0.5,
+    "cov90": 0.857
+   }
+  },
+  "pure7": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0201,
+    "relMAE": 0.1748,
+    "relWIS": 0.1446,
+    "cov50": 0.689,
+    "cov90": 0.905
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0265,
+    "relMAE": 0.1253,
+    "relWIS": 0.1041,
+    "cov50": 0.761,
+    "cov90": 0.978
+   },
+   "cases_decline": {
+    "n": 28,
+    "bias": -0.0096,
+    "relMAE": 0.2563,
+    "relWIS": 0.2111,
+    "cov50": 0.571,
+    "cov90": 0.786
+   }
+  },
+  "equal6_plus42": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0101,
+    "relMAE": 0.1668,
+    "relWIS": 0.141,
+    "cov50": 0.743,
+    "cov90": 0.932
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0441,
+    "relMAE": 0.1037,
+    "relWIS": 0.0922,
+    "cov50": 0.804,
+    "cov90": 0.978
+   },
+   "cases_decline": {
+    "n": 28,
+    "bias": 0.0458,
+    "relMAE": 0.2705,
+    "relWIS": 0.2211,
+    "cov50": 0.643,
+    "cov90": 0.857
+   }
+  }
+ },
+ "E_rho_adj": {
+  "0.985": {
+   "deaths": {
+    "n": 74,
+    "bias": 0.0024,
+    "relMAE": 0.2022,
+    "relWIS": 0.1662,
+    "cov50": 0.581,
+    "cov90": 0.946
+   },
+   "cases": {
+    "n": 74,
+    "bias": -0.0146,
+    "relMAE": 0.1678,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   }
+  },
+  "1.0": {
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2012,
+    "relWIS": 0.1647,
+    "cov50": 0.595,
+    "cov90": 0.919
+   },
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   }
+  },
+  "1.015": {
+   "deaths": {
+    "n": 74,
+    "bias": -0.0271,
+    "relMAE": 0.2016,
+    "relWIS": 0.1641,
+    "cov50": 0.595,
+    "cov90": 0.919
+   },
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1677,
+    "relWIS": 0.1405,
+    "cov50": 0.743,
+    "cov90": 0.946
+   }
+  },
+  "1.03": {
+   "deaths": {
+    "n": 74,
+    "bias": -0.0422,
+    "relMAE": 0.2027,
+    "relWIS": 0.1638,
+    "cov50": 0.581,
+    "cov90": 0.919
+   },
+   "cases": {
+    "n": 74,
+    "bias": -0.0146,
+    "relMAE": 0.1675,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   }
+  }
+ },
+ "J_drop_influential": {
+  "False": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0384,
+    "relMAE": 0.1052,
+    "relWIS": 0.0932,
+    "cov50": 0.804,
+    "cov90": 1.0
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2012,
+    "relWIS": 0.1647,
+    "cov50": 0.595,
+    "cov90": 0.919
+   }
+  },
+  "True": {
+   "cases": {
+    "n": 74,
+    "bias": -0.021,
+    "relMAE": 0.1694,
+    "relWIS": 0.1427,
+    "cov50": 0.716,
+    "cov90": 0.905
+   },
+   "cases_plateau": {
+    "n": 46,
+    "bias": -0.0354,
+    "relMAE": 0.1037,
+    "relWIS": 0.0939,
+    "cov50": 0.783,
+    "cov90": 0.978
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0188,
+    "relMAE": 0.2083,
+    "relWIS": 0.1684,
+    "cov50": 0.554,
+    "cov90": 0.905
+   }
+  }
+ },
+ "K_dispersion": {
+  "35.0_80.0": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0152,
+    "relMAE": 0.1678,
+    "relWIS": 0.1403,
+    "cov50": 0.73,
+    "cov90": 0.932
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0127,
+    "relMAE": 0.2016,
+    "relWIS": 0.1648,
+    "cov50": 0.581,
+    "cov90": 0.932
+   }
+  },
+  "27.0_70.0": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2012,
+    "relWIS": 0.1647,
+    "cov50": 0.595,
+    "cov90": 0.919
+   }
+  },
+  "22.0_60.0": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0139,
+    "relMAE": 0.1678,
+    "relWIS": 0.1408,
+    "cov50": 0.743,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0117,
+    "relMAE": 0.2017,
+    "relWIS": 0.1651,
+    "cov50": 0.595,
+    "cov90": 0.946
+   }
+  },
+  "16.0_45.0": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0134,
+    "relMAE": 0.1678,
+    "relWIS": 0.1412,
+    "cov50": 0.743,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0107,
+    "relMAE": 0.2014,
+    "relWIS": 0.1654,
+    "cov50": 0.595,
+    "cov90": 0.946
+   }
+  }
+ },
+ "L_level_logsd": {
+  "0.06": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0146,
+    "relMAE": 0.1676,
+    "relWIS": 0.1403,
+    "cov50": 0.73,
+    "cov90": 0.932
+   },
+   "cases_h1": {
+    "n": 20,
+    "bias": 0.0231,
+    "relMAE": 0.1501,
+    "relWIS": 0.1238,
+    "cov50": 0.65,
+    "cov90": 0.85
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2017,
+    "relWIS": 0.1648,
+    "cov50": 0.568,
+    "cov90": 0.919
+   }
+  },
+  "0.07": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "cases_h1": {
+    "n": 20,
+    "bias": 0.0225,
+    "relMAE": 0.1504,
+    "relWIS": 0.124,
+    "cov50": 0.65,
+    "cov90": 0.85
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2012,
+    "relWIS": 0.1647,
+    "cov50": 0.595,
+    "cov90": 0.919
+   }
+  },
+  "0.075": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0149,
+    "relMAE": 0.1676,
+    "relWIS": 0.1408,
+    "cov50": 0.743,
+    "cov90": 0.946
+   },
+   "cases_h1": {
+    "n": 20,
+    "bias": 0.0225,
+    "relMAE": 0.1505,
+    "relWIS": 0.1244,
+    "cov50": 0.7,
+    "cov90": 0.85
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0123,
+    "relMAE": 0.2017,
+    "relWIS": 0.1651,
+    "cov50": 0.595,
+    "cov90": 0.932
+   }
+  },
+  "0.085": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0146,
+    "relMAE": 0.1675,
+    "relWIS": 0.141,
+    "cov50": 0.743,
+    "cov90": 0.946
+   },
+   "cases_h1": {
+    "n": 20,
+    "bias": 0.0221,
+    "relMAE": 0.1498,
+    "relWIS": 0.1243,
+    "cov50": 0.7,
+    "cov90": 0.85
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0126,
+    "relMAE": 0.2016,
+    "relWIS": 0.1652,
+    "cov50": 0.595,
+    "cov90": 0.946
+   }
+  }
+ },
+ "M_lag": {
+  "2": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0147,
+    "relMAE": 0.1676,
+    "relWIS": 0.1405,
+    "cov50": 0.73,
+    "cov90": 0.946
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0125,
+    "relMAE": 0.2012,
+    "relWIS": 0.1647,
+    "cov50": 0.595,
+    "cov90": 0.919
+   }
+  },
+  "3": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0325,
+    "relMAE": 0.1716,
+    "relWIS": 0.1426,
+    "cov50": 0.635,
+    "cov90": 0.919
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0283,
+    "relMAE": 0.2106,
+    "relWIS": 0.169,
+    "cov50": 0.554,
+    "cov90": 0.892
+   }
+  },
+  "4": {
+   "cases": {
+    "n": 74,
+    "bias": -0.0262,
+    "relMAE": 0.191,
+    "relWIS": 0.1522,
+    "cov50": 0.608,
+    "cov90": 0.919
+   },
+   "deaths": {
+    "n": 74,
+    "bias": -0.0203,
+    "relMAE": 0.2229,
+    "relWIS": 0.1797,
+    "cov50": 0.554,
+    "cov90": 0.892
+   }
+  }
+ }
+}
