@@ -596,7 +596,7 @@ series:
 
 * **Cases: ĝ = 0.97838/week (−2.16%)**, against 1.00491 last round. Daily r = −0.00312.
   **Rt proxy** at a 15.4-day generation interval = 0.97838^(15.4/7) = **0.9530**. Halving time
-  **31.4 weeks** — a slow decline, not a collapse. **Two of seven estimators above 1.**
+  **31.7 weeks** — a slow decline, not a collapse. **Two of seven estimators above 1.**
 * **Deaths: ĝ = 1.03101/week (+3.10%). Rt proxy = 1.0695.** Doubling time 22.7 weeks. **Six of
   seven estimators above 1**, and the pattern is systematic: every estimator except the
   post-peak average is above 1.
@@ -712,10 +712,10 @@ typed in.
   hi90 6,332 + 398 = 6,730 ✓) — enforced in the script and re-verified by the validator.
 * Median cumulative at `+4` = **14,635** against 12,758 + (514 + 448 + 446 + 444) = 14,610: the
   median of the sum exceeds the sum of medians by 25 cases = **1.3% of the increment**, as it
-  must for a right-skewed, positively-correlated path distribution. Deaths: 7,326 against
-  6,332 + 1,194 = 7,526 — **no**: 6,332 + (276+237+232+229) = 6,332 + 974 = **7,306**, against
-  the published 7,326, i.e. **+20 deaths = +2.1%** of the increment. Same effect, slightly
-  larger because the deaths distribution is the more skewed of the two.
+  must for a right-skewed, positively-correlated path distribution. Deaths: 6,332 + (276 + 237 + 232 + 229) =
+  6,332 + 974 = **7,306** against the published **7,326**, i.e. **+20 deaths = +2.1%** of the
+  increment — the same effect, slightly larger because the deaths distribution is the more
+  skewed of the two.
 * **Sanity check on the `+1` block with no model at all.** "Repeat the trailing week, scaled by
   exposure" gives 440 × 1.14053 = **501.8** cases; the published median is **514**, **+2.4%
   above** it — because the blended L0 (453.575) sits above m7 (440). For deaths "repeat" gives
@@ -725,8 +725,8 @@ typed in.
   throughput-inflated high one. Both are comfortably inside the published 90% bands
   ([389, 680] and [188, 398]).
 * **Cumulative robustness.** A flat 453.575/week with no drift and no bloc term gives cumulative
-  12,758 + 453.575 × (1.14053 + 3) = **14,626** at `+4`, against the published **14,635** — a
-  **0.06%** difference. **The cumulative case forecast is essentially insensitive to the
+  12,758 + 453.575 × (1.14053 + 3) = **14,636** at `+4`, against the published **14,635** — a
+  **0.007%** difference. **The cumulative case forecast is essentially insensitive to the
   within-window shape.**
 * **Reported death-to-case ratio of the published medians:** `+1` **0.5370** (which is
   ρ₁ = 0.54448 scaled by the two metrics' different exposures, 0.54448 × 1.12365 / 1.14053 =
@@ -907,11 +907,11 @@ horizons).
 * **New confirmed cases — a flat-to-declining curve that gave back last week's rise.** Weekly
   levels on the model grid: 651 (peak, w/e 08-15) → … → 434 → 477 → 509 → 503 → 453 → 456 → 445
   → **497** → **440**. The last week is **−11.5%** on the week before, **−32.4%** on the peak and
-  **−2.9%** on `L0`. Seven growth estimators average **ĝ = 0.97838/week (−2.16%)**, with **two
+  **−3.0%** on `L0`. Seven growth estimators average **ĝ = 0.97838/week (−2.16%)**, with **two
   above 1** — and the split is systematic: the 7-on-7 ratio is 0.885 while the 2-week ratio is
   1.020, i.e. the two-week block is *up* and the one-week read is sharply *down*, which is the
   signature of a single swing week rather than a trend. Daily r = −0.00312; **Rt proxy 0.9530**
-  at a 15.4-day generation interval; halving time 31 weeks. **Read: a slow decline, with the
+  at a 15.4-day generation interval; halving time 31.7 weeks. **Read: a slow decline, with the
   one-week read far steeper than anything the longer windows support, and a 15.9% weekly-grid
   spread that says the size of the fall is not robust — though its sign-of-branch is.**
 * **New confirmed deaths — rising on every grid.** Weekly levels 365 (peak) → … → 222 → 225 →
@@ -1136,8 +1136,8 @@ which is the Numbers CSV's median cumulative minus the anchor (13,272 − 12,758
 13,726 − 12,758 = 968; 14,181 − 12,758 = 1,423; 14,635 − 12,758 = 1,877) **to the unit**. The
 `+4` exposure is **+0.5%** on last round's 1,868, because the flat case path and the eight-day
 `+1` block almost exactly offset each other. Conversely, the `reacceleration` mass in §5 is what
-populates the upper tail: on the 41% of paths that end `+4` above 487.6 cases/week, four-week
-cumulative exposure exceeds 2,100 and Uganda's conditional importation probability exceeds 0.24.
+populates the upper tail: on the 40.2% of paths that end `+4` above 487.6 cases/week the median four-week
+cumulative exposure is 2,213 and Uganda's conditional importation probability is 0.26.
 
 ### 6.3 Local transmission
 
@@ -1235,9 +1235,9 @@ up to 2026-12-05 that is **never** reported as confirmed. Reports that are merel
 
 The case reporting rate is a logit-normal, `r_C = expit(logit(0.618) + 0.650·z)` with z ~ N(0,1);
 the death reporting rate is the **comonotone** transform `r_D = expit(logit(0.618) + 0.650·z + δ)`
-with `δ ~ N(0.54259, 0.295)` — the *same* z, so the two are coupled, and δ carries the evidence
+with `δ ~ N(0.57532, 0.295)` — the *same* z, so the two are coupled, and δ carries the evidence
 that deaths are better ascertained than cases (δ_median = logit(0.742) − logit(0.618) =
-1.054022 − 0.481436 = **0.572586**; the script computes it from the two medians rather than taking
+1.056390 − 0.481068 = **0.575322**; the script computes it from the two medians rather than taking
 it as a free parameter). Draws are **antithetic in both variates**, so the empirical medians are
 *exactly* 0.618 and 0.742 with no Monte-Carlo error, and the two derived quantities are computed
 from the **rounded, published** reporting rate so the file is self-consistent as written.
@@ -1516,10 +1516,10 @@ are not a correction to be applied afterwards. The two are kept consistent in bo
   hazard sees, and it moved only +0.5% (1,868 → 1,877) because the flat case path and the extra
   `+1` day offset each other almost exactly.
 * **How §5 enters.** The turning-point `reacceleration` mass is exactly the upper tail of the
-  exposure distribution: on the 41% of paths that end `+4` above 487.6 cases/week, four-week
-  cumulative exposure exceeds 2,100 and Uganda's conditional importation probability exceeds 0.24,
-  against 0.212 unconditionally. The `peak_decline` paths (13%) carry four-week exposure below
-  ~1,400 and Uganda below 0.17. **ANY_NEIGHBOUR's 0.339 at `+4` is an average over that whole
+  exposure distribution: on the 40.2% of paths that end `+4` above 487.6 cases/week the **median
+  four-week exposure is 2,213** reported cases and Uganda's conditional importation probability is
+  **0.26**, against 0.212 unconditionally and a 1,877 median over all paths. The `peak_decline`
+  paths (13.3%) carry a median four-week exposure of **1,435** and Uganda **0.18**. **ANY_NEIGHBOUR's 0.339 at `+4` is an average over that whole
   regime distribution, not a point forecast conditioned on the central path.**
 * **Deaths do not enter spillover, and that is deliberate.** The export hazard is per reported
   *case*. This round's death-side divergence therefore has no direct effect on §6, which is correct:
