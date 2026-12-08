@@ -221,14 +221,23 @@ beta, *_ = np.linalg.lstsq(A, np.log(rr), rcond=None)
 flat = np.exp(np.log(rr) - beta[1] * x + beta[1] * x.mean())
 B, L = 20000, 3
 hits = 0
-for _ in range(B):
+boot = np.empty(B)
+for b_i in range(B):
     smp = []
     while len(smp) < len(rr):
         j = rng.integers(0, len(flat) - L + 1)
         smp.extend(flat[j:j + L])
-    if float(np.mean(smp[:4])) >= obs4: hits += 1
+    m4 = float(np.mean(smp[:4]))
+    boot[b_i] = m4
+    if m4 >= obs4: hits += 1
 O["Q7_rho_bootstrap"] = {"obs_last4_mean_sat": round(obs4, 4),
                          "no_trend_mean": round(float(flat.mean()), 4),
+                         "detrended_series": [round(float(x), 4) for x in flat],
+                         "boot_mean": round(float(boot.mean()), 4),
+                         "boot_sd": round(float(boot.std(ddof=1)), 4),
+                         "boot_max": round(float(boot.max()), 4),
+                         "z_of_obs": round(float((obs4 - boot.mean()) / boot.std(ddof=1)), 3),
+                         "n_resamples": B, "block_length": L,
                          "p_no_trend_reaches_obs": round(hits / B, 4),
                          "fitted_slope_per_week": round(float(beta[1]), 5)}
 
