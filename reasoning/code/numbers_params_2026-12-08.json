@@ -1,0 +1,316 @@
+{
+ "forecast_date": "2026-12-08",
+ "cutoff": "2026-12-08",
+ "anchor_date": "2026-12-05",
+ "anchor_cases": 12758,
+ "anchor_deaths": 6332,
+ "horizons": [
+  "2026-12-13",
+  "2026-12-20",
+  "2026-12-27",
+  "2027-01-03"
+ ],
+ "days_from_anchor": [
+  8,
+  15,
+  22,
+  29
+ ],
+ "window_days": [
+  8,
+  7,
+  7,
+  7
+ ],
+ "n_paths": 200000,
+ "seed": 20261208,
+ "csv": "/home/user/Ebola-Forecast-Claude-Numbers-Full/forecasts/numbers/2026-12-08_full.csv",
+ "estimate": {
+  "L0_cases_per_day": 65.26978,
+  "L0_x7": 456.888,
+  "L0_x8": 522.158,
+  "r_fit": -0.001948,
+  "r0": -0.000682,
+  "weekly_growth_factor": 0.99524,
+  "rho_beta_fit_raw": 0.021157,
+  "rho_beta_fit_capped": 0.021157,
+  "rho_beta": 0.007405,
+  "rho_slopes": {
+   "4": 0.03705,
+   "6": 0.02853,
+   "8": 0.02021,
+   "10": 0.0206,
+   "12": 0.0155,
+   "14": 0.01274
+  },
+  "rho0": 0.57022,
+  "rho_window_midpoints_days": [
+   4.0,
+   11.5,
+   18.5,
+   25.5
+  ],
+  "rho_central_path_by_horizon": [
+   0.57241,
+   0.5755,
+   0.57749,
+   0.5789
+  ],
+  "rho0_x_L0_x7": 260.528,
+  "level_windows": {
+   "7": {
+    "raw": 62.85714,
+    "recentred": 62.70732,
+    "weight": 0.2
+   },
+   "10": {
+    "raw": 66.9,
+    "recentred": 66.67232,
+    "weight": 0.2
+   },
+   "14": {
+    "raw": 66.92857,
+    "recentred": 66.6099,
+    "weight": 0.2
+   },
+   "21": {
+    "raw": 65.80952,
+    "recentred": 65.34008,
+    "weight": 0.2
+   },
+   "28": {
+    "raw": 65.64286,
+    "recentred": 65.01926,
+    "weight": 0.2
+   }
+  },
+  "rho_windows": {
+   "7": {
+    "raw": 0.62727,
+    "recentred": 0.6296,
+    "weight": 0.2
+   },
+   "14": {
+    "raw": 0.5571,
+    "recentred": 0.56124,
+    "weight": 0.3
+   },
+   "28": {
+    "raw": 0.54897,
+    "recentred": 0.55716,
+    "weight": 0.3
+   },
+   "56": {
+    "raw": 0.52804,
+    "recentred": 0.54392,
+    "weight": 0.2
+   }
+  },
+  "growth_fits": {
+   "10": -0.008607,
+   "14": -0.003054,
+   "21": -9.9e-05,
+   "28": 0.000158,
+   "42": -0.002132,
+   "56": -0.002195
+  },
+  "weekday_cases": {
+   "0": 1.0126,
+   "1": 1.01,
+   "2": 1.0107,
+   "3": 0.9881,
+   "4": 0.9788,
+   "5": 0.9793,
+   "6": 1.0205
+  },
+  "weekday_deaths": {
+   "0": 1.009,
+   "1": 1.025,
+   "2": 1.0142,
+   "3": 1.002,
+   "4": 0.9836,
+   "5": 0.9897,
+   "6": 0.9766
+  }
+ },
+ "medians": {
+  "new_cases": [
+   520,
+   455,
+   450,
+   452
+  ],
+  "new_deaths": [
+   298,
+   262,
+   262,
+   262
+  ],
+  "cum_cases": [
+   13278,
+   13738,
+   14196,
+   14658
+  ],
+  "cum_deaths": [
+   6630,
+   6895,
+   7162,
+   7429
+  ]
+ },
+ "means": {
+  "new_cases": [
+   529.5,
+   468.6,
+   471.0,
+   480.9
+  ],
+  "new_deaths": [
+   303.7,
+   270.1,
+   274.6,
+   279.5
+  ]
+ },
+ "weekly_equivalent_medians": {
+  "new_cases_per_7d": [
+   455.0,
+   455.0,
+   450.0,
+   452.0
+  ],
+  "new_deaths_per_7d": [
+   260.8,
+   262.0,
+   262.0,
+   262.0
+  ]
+ },
+ "widths_pct_of_median": {
+  "cases_50": [
+   21.0,
+   27.7,
+   34.9,
+   40.7
+  ],
+  "cases_90": [
+   54.2,
+   74.3,
+   96.0,
+   113.1
+  ],
+  "deaths_50": [
+   22.5,
+   29.4,
+   36.3,
+   41.6
+  ],
+  "deaths_90": [
+   57.7,
+   77.1,
+   98.5,
+   115.6
+  ]
+ },
+ "spearman_new_cases": {
+  "1_1": 1.0,
+  "1_2": 0.3766,
+  "1_3": 0.4013,
+  "1_4": 0.4008,
+  "2_1": 0.3766,
+  "2_2": 1.0,
+  "2_3": 0.5537,
+  "2_4": 0.5984,
+  "3_1": 0.4013,
+  "3_2": 0.5537,
+  "3_3": 1.0,
+  "3_4": 0.6272,
+  "4_1": 0.4008,
+  "4_2": 0.5984,
+  "4_3": 0.6272,
+  "4_4": 1.0
+ },
+ "spearman_cases_deaths_within_window": {
+  "1": 0.8415,
+  "2": 0.8568,
+  "3": 0.884,
+  "4": 0.8993
+ },
+ "probabilities": {
+  "P_plus1_8d_cases_below_8x65.33(=523)": 0.5111,
+  "P_plus4_week_cases_below_440": 0.4608,
+  "P_plus4_week_cases_above_520": 0.3188,
+  "P_plus1_deaths_below_7d_rate_x8(=315)": 0.63,
+  "P_plus4_week_deaths_below_241(last_round_median)": 0.3863,
+  "P_plus4_week_deaths_above_300": 0.3287,
+  "P_cum_cases_plus4_above_14000": 0.9818,
+  "P_cum_deaths_plus4_above_7000": 0.9885
+ },
+ "PARAMS": {
+  "LEVEL_WEIGHTS": {
+   "7": 0.2,
+   "10": 0.2,
+   "14": 0.2,
+   "21": 0.2,
+   "28": 0.2
+  },
+  "GROWTH_WEIGHTS": {
+   "10": 0.1,
+   "14": 0.15,
+   "21": 0.2,
+   "28": 0.25,
+   "42": 0.15,
+   "56": 0.15
+  },
+  "GROWTH_DROP_MAX_INFLUENCE": false,
+  "GROWTH_PERSISTENCE_WEIGHT": 0.65,
+  "DAMP": 0.85,
+  "RHO_WEIGHTS": {
+   "7": 0.2,
+   "14": 0.3,
+   "28": 0.3,
+   "56": 0.2
+  },
+  "RHO_RECENTRE": true,
+  "RHO_SLOPE_WEIGHTS": {
+   "4": 0.1,
+   "6": 0.15,
+   "8": 0.2,
+   "10": 0.2,
+   "12": 0.2,
+   "14": 0.15
+  },
+  "RHO_PERSISTENCE_WEIGHT": 0.65,
+  "RHO_DAMP": 0.7,
+  "RHO_BETA": null,
+  "RHO_BETA_CAP": 0.03,
+  "RHO_SLOPE_SD": 0.034,
+  "RHO_EPS_SD": 0.02,
+  "RHO_CLIP": [
+   0.25,
+   0.75
+  ],
+  "DEATH_LAG_DAYS": 0,
+  "DEATH_CASE_NOISE_SHARE": 0.85,
+  "WEEKDAY_SHRINK": 0.25,
+  "LEVEL_LOGSD": 0.064,
+  "GROWTH_SD": 0.0146,
+  "GROWTH_DF": 4,
+  "RW_SD": 0.0123,
+  "REGIME_SHIFT_SD": 0.042,
+  "WIN_SHOCK_SD": 0.075,
+  "K_DAY_CASES": 28.0,
+  "K_DAY_DEATHS": 59.0,
+  "MISS_PROB": 0.05,
+  "MISS_TWO_DAY_SHARE": 0.25,
+  "MISS_PROB_HOLIDAY": 0.09,
+  "WIN_SHOCK_SD_HOLIDAY": 0.095,
+  "DEATH_ONLY_MISS_PROB": 0.01,
+  "DUMP_HAZARD": 0.003,
+  "DUMP_MEDIAN": 250.0,
+  "DUMP_LOGSD": 0.55,
+  "DUMP_DEATH_SHARE": 0.6,
+  "DIP_REBOUND_ADJ": 1.0
+ }
+}
