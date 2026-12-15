@@ -1,0 +1,558 @@
+{
+ "Q1": {
+  "prev_commit": "1972d86d",
+  "prev_commit_time": "2026-12-08T12:56:31+00:00",
+  "new_rows": [
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12"
+  ],
+  "revisions": [],
+  "n_revisions": 0
+ },
+ "Q2_cases_2d_fwd8": {
+  "n": 194,
+  "cur_dip": 0.8696,
+  "mean_fwd_all": 1.1447,
+  "mean_fwd_lowest_quintile": 1.1017,
+  "median_fwd_lowest_quintile": 0.9451,
+  "mean_fwd_mid": 1.0881,
+  "ols_log_slope": 0.2871,
+  "ols_log_int": 0.0747,
+  "fitted_fwd_at_cur": 1.0352,
+  "corr": 0.308
+ },
+ "Q2_cases_3d_fwd8": {
+  "n": 193,
+  "cur_dip": 0.9986,
+  "mean_fwd_all": 1.1528,
+  "mean_fwd_lowest_quintile": 1.146,
+  "median_fwd_lowest_quintile": 0.9673,
+  "mean_fwd_mid": 1.0541,
+  "ols_log_slope": 0.4345,
+  "ols_log_int": 0.0693,
+  "fitted_fwd_at_cur": 1.0711,
+  "corr": 0.4169
+ },
+ "Q2_deaths_2d_fwd8": {
+  "n": 192,
+  "cur_dip": 0.979,
+  "mean_fwd_all": 1.3039,
+  "mean_fwd_lowest_quintile": 1.13,
+  "median_fwd_lowest_quintile": 0.9803,
+  "mean_fwd_mid": 1.105,
+  "ols_log_slope": 0.505,
+  "ols_log_int": 0.1124,
+  "fitted_fwd_at_cur": 1.107,
+  "corr": 0.5047
+ },
+ "Q2_deaths_3d_fwd8": {
+  "n": 193,
+  "cur_dip": 1.0718,
+  "mean_fwd_all": 1.3972,
+  "mean_fwd_lowest_quintile": 1.1363,
+  "median_fwd_lowest_quintile": 0.9578,
+  "mean_fwd_mid": 1.1878,
+  "ols_log_slope": 0.6761,
+  "ols_log_int": 0.1161,
+  "fitted_fwd_at_cur": 1.177,
+  "corr": 0.5327
+ },
+ "Q2_cases_2d_fwd29": {
+  "n": 194,
+  "cur_dip": 0.8696,
+  "mean_fwd_all": 1.2004,
+  "mean_fwd_lowest_quintile": 1.2366,
+  "median_fwd_lowest_quintile": 0.9872,
+  "mean_fwd_mid": 1.1098,
+  "ols_log_slope": 0.2751,
+  "ols_log_int": 0.1139,
+  "fitted_fwd_at_cur": 1.0784,
+  "corr": 0.271
+ },
+ "Q2_deaths_2d_fwd29": {
+  "n": 192,
+  "cur_dip": 0.979,
+  "mean_fwd_all": 1.5656,
+  "mean_fwd_lowest_quintile": 1.4509,
+  "median_fwd_lowest_quintile": 1.0308,
+  "mean_fwd_mid": 1.1555,
+  "ols_log_slope": 0.6052,
+  "ols_log_int": 0.1984,
+  "fitted_fwd_at_cur": 1.2039,
+  "corr": 0.4712
+ },
+ "Q3_cases_1d_fwd8": {
+  "n": 195,
+  "cur_dip": 0.7602,
+  "mean_fwd_all": 1.1334,
+  "mean_fwd_lowest_quintile": 1.2064,
+  "median_fwd_lowest_quintile": 1.0331,
+  "mean_fwd_mid": 1.0327,
+  "ols_log_slope": 0.093,
+  "ols_log_int": 0.0747,
+  "fitted_fwd_at_cur": 1.0504,
+  "corr": 0.1293
+ },
+ "Q3_deaths_1d_fwd8": {
+  "n": 190,
+  "cur_dip": 0.7317,
+  "mean_fwd_all": 1.2124,
+  "mean_fwd_lowest_quintile": 0.9999,
+  "median_fwd_lowest_quintile": 0.9845,
+  "mean_fwd_mid": 1.0935,
+  "ols_log_slope": 0.3291,
+  "ols_log_int": 0.1042,
+  "fitted_fwd_at_cur": 1.0014,
+  "corr": 0.4453
+ },
+ "Q4_realisation_H8": {
+  "n": 10,
+  "ols_slope": -1.2324,
+  "mean_est": -0.00715,
+  "mean_realised": 0.00748,
+  "ratio_of_means": -1.0456
+ },
+ "Q4_realisation_H29": {
+  "n": 10,
+  "ols_slope": 0.0592,
+  "mean_est": -0.00715,
+  "mean_realised": 0.00617,
+  "ratio_of_means": -0.8627
+ },
+ "Q4_rows": [
+  {
+   "origin": "2026-09-05",
+   "H": 8,
+   "slope_est": -0.00463,
+   "realised_per_week": 0.07731
+  },
+  {
+   "origin": "2026-09-05",
+   "H": 29,
+   "slope_est": -0.00463,
+   "realised_per_week": 0.00901
+  },
+  {
+   "origin": "2026-09-12",
+   "H": 8,
+   "slope_est": -0.00892,
+   "realised_per_week": -0.03761
+  },
+  {
+   "origin": "2026-09-12",
+   "H": 29,
+   "slope_est": -0.00892,
+   "realised_per_week": -0.0087
+  },
+  {
+   "origin": "2026-09-19",
+   "H": 8,
+   "slope_est": -0.0127,
+   "realised_per_week": 0.05741
+  },
+  {
+   "origin": "2026-09-19",
+   "H": 29,
+   "slope_est": -0.0127,
+   "realised_per_week": 0.0029
+  },
+  {
+   "origin": "2026-09-26",
+   "H": 8,
+   "slope_est": -0.00985,
+   "realised_per_week": -0.09111
+  },
+  {
+   "origin": "2026-09-26",
+   "H": 29,
+   "slope_est": -0.00985,
+   "realised_per_week": -0.00799
+  },
+  {
+   "origin": "2026-10-03",
+   "H": 8,
+   "slope_est": -0.01248,
+   "realised_per_week": 0.11883
+  },
+  {
+   "origin": "2026-10-03",
+   "H": 29,
+   "slope_est": -0.01248,
+   "realised_per_week": 0.03163
+  },
+  {
+   "origin": "2026-10-10",
+   "H": 8,
+   "slope_est": -0.01759,
+   "realised_per_week": -0.08642
+  },
+  {
+   "origin": "2026-10-10",
+   "H": 29,
+   "slope_est": -0.01759,
+   "realised_per_week": -0.00264
+  },
+  {
+   "origin": "2026-10-17",
+   "H": 8,
+   "slope_est": -0.01588,
+   "realised_per_week": 0.11645
+  },
+  {
+   "origin": "2026-10-17",
+   "H": 29,
+   "slope_est": -0.01588,
+   "realised_per_week": 0.02446
+  },
+  {
+   "origin": "2026-10-24",
+   "H": 8,
+   "slope_est": -0.00313,
+   "realised_per_week": -0.08048
+  },
+  {
+   "origin": "2026-10-24",
+   "H": 29,
+   "slope_est": -0.00313,
+   "realised_per_week": -0.01563
+  },
+  {
+   "origin": "2026-10-31",
+   "H": 8,
+   "slope_est": 0.00645,
+   "realised_per_week": -0.07165
+  },
+  {
+   "origin": "2026-10-31",
+   "H": 29,
+   "slope_est": 0.00645,
+   "realised_per_week": -0.00249
+  },
+  {
+   "origin": "2026-11-07",
+   "H": 8,
+   "slope_est": 0.00719,
+   "realised_per_week": 0.07207
+  },
+  {
+   "origin": "2026-11-07",
+   "H": 29,
+   "slope_est": 0.00719,
+   "realised_per_week": 0.03117
+  }
+ ],
+ "Q5_all": {
+  "cases+1": {
+   "n": 19,
+   "mean": 0.0053,
+   "sd": 0.183
+  },
+  "cases+2": {
+   "n": 18,
+   "mean": 0.0054,
+   "sd": 0.2368
+  },
+  "cases+3": {
+   "n": 17,
+   "mean": 0.0115,
+   "sd": 0.2464
+  },
+  "cases+4": {
+   "n": 16,
+   "mean": 0.0157,
+   "sd": 0.3059
+  },
+  "cases": {
+   "n": 70,
+   "mean": 0.0092,
+   "sd": 0.2387,
+   "cov50": 0.6857
+  },
+  "deaths+1": {
+   "n": 19,
+   "mean": 0.0283,
+   "sd": 0.2007
+  },
+  "deaths+2": {
+   "n": 18,
+   "mean": 0.037,
+   "sd": 0.2479
+  },
+  "deaths+3": {
+   "n": 17,
+   "mean": 0.0465,
+   "sd": 0.2331
+  },
+  "deaths+4": {
+   "n": 16,
+   "mean": 0.0509,
+   "sd": 0.3116
+  },
+  "deaths": {
+   "n": 70,
+   "mean": 0.0401,
+   "sd": 0.2438,
+   "cov50": 0.6
+  }
+ },
+ "Q6_from_2026-10-01": {
+  "cases+1": {
+   "n": 9,
+   "mean": 0.0307,
+   "sd": 0.0605
+  },
+  "cases+2": {
+   "n": 8,
+   "mean": 0.022,
+   "sd": 0.0914
+  },
+  "cases+3": {
+   "n": 7,
+   "mean": 0.0128,
+   "sd": 0.112
+  },
+  "cases+4": {
+   "n": 6,
+   "mean": -0.0082,
+   "sd": 0.0998
+  },
+  "cases": {
+   "n": 30,
+   "mean": 0.0164,
+   "sd": 0.0868,
+   "cov50": 1.0
+  },
+  "deaths+1": {
+   "n": 9,
+   "mean": 0.0544,
+   "sd": 0.1208
+  },
+  "deaths+2": {
+   "n": 8,
+   "mean": 0.0723,
+   "sd": 0.1441
+  },
+  "deaths+3": {
+   "n": 7,
+   "mean": 0.0925,
+   "sd": 0.1704
+  },
+  "deaths+4": {
+   "n": 6,
+   "mean": 0.0762,
+   "sd": 0.1556
+  },
+  "deaths": {
+   "n": 30,
+   "mean": 0.0724,
+   "sd": 0.1394,
+   "cov50": 0.7333
+  }
+ },
+ "Q6_from_2026-11-01": {
+  "cases+1": {
+   "n": 5,
+   "mean": 0.0002,
+   "sd": 0.0513
+  },
+  "cases+2": {
+   "n": 4,
+   "mean": 0.0163,
+   "sd": 0.0849
+  },
+  "cases+3": {
+   "n": 3,
+   "mean": 0.0245,
+   "sd": 0.0846
+  },
+  "cases": {
+   "n": 14,
+   "mean": 0.0137,
+   "sd": 0.064,
+   "cov50": 1.0
+  },
+  "deaths+1": {
+   "n": 5,
+   "mean": 0.0245,
+   "sd": 0.1343
+  },
+  "deaths+2": {
+   "n": 4,
+   "mean": 0.0867,
+   "sd": 0.14
+  },
+  "deaths+3": {
+   "n": 3,
+   "mean": 0.1086,
+   "sd": 0.1587
+  },
+  "deaths": {
+   "n": 14,
+   "mean": 0.0789,
+   "sd": 0.1438,
+   "cov50": 0.6429
+  }
+ },
+ "Q7_cases_7d": {
+  "ratio": 0.9837,
+  "n": 170,
+  "pct_below": 0.3706
+ },
+ "Q7_deaths_7d": {
+  "ratio": 1.0545,
+  "n": 170,
+  "pct_below": 0.5412
+ },
+ "Q7_cases_14d": {
+  "ratio": 0.9638,
+  "n": 163,
+  "pct_below": 0.3558
+ },
+ "Q7_deaths_14d": {
+  "ratio": 1.1375,
+  "n": 163,
+  "pct_below": 0.6503
+ },
+ "Q8_case_trend_sat": {
+  "4": [
+   -0.0075,
+   -0.25
+  ],
+  "5": [
+   -0.00289,
+   -0.165
+  ],
+  "6": [
+   -0.00022,
+   -0.019
+  ],
+  "8": [
+   -0.01484,
+   -1.869
+  ],
+  "10": [
+   -0.00412,
+   -0.615
+  ],
+  "12": [
+   0.00323,
+   0.517
+  ]
+ },
+ "Q8_case_trend_sun": {
+  "4": [
+   0.02654,
+   2.862
+  ],
+  "5": [
+   0.01512,
+   1.78
+  ],
+  "6": [
+   0.00539,
+   0.682
+  ],
+  "8": [
+   -0.00727,
+   -1.098
+  ],
+  "10": [
+   -0.00472,
+   -1.073
+  ],
+  "12": [
+   0.00361,
+   0.593
+  ]
+ },
+ "Q9_ac1_cases": {
+  "ac1": -0.213,
+  "ci": [
+   -0.6682,
+   0.2752
+  ]
+ },
+ "Q9_ac1_deaths": {
+  "ac1": -0.0454,
+  "ci": [
+   -0.4311,
+   0.3979
+  ]
+ },
+ "Q9_ac1_rho": {
+  "ac1": -0.5975,
+  "ci": [
+   -0.7865,
+   -0.3766
+  ]
+ },
+ "Q10_horizons": [
+  "2026-12-20",
+  "2026-12-27",
+  "2027-01-03",
+  "2027-01-10"
+ ],
+ "Q10_days_from_anchor": [
+  8,
+  15,
+  22,
+  29
+ ],
+ "Q10_plus1_days": [
+  "2026-12-13 Sun",
+  "2026-12-14 Mon",
+  "2026-12-15 Tue",
+  "2026-12-16 Wed",
+  "2026-12-17 Thu",
+  "2026-12-18 Fri",
+  "2026-12-19 Sat",
+  "2026-12-20 Sun"
+ ],
+ "Q11_holiday": [
+  {
+   "horizon": "+1",
+   "start": "2026-12-13",
+   "end": "2026-12-20",
+   "contains_xmas": false,
+   "contains_newyear": false
+  },
+  {
+   "horizon": "+2",
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "contains_xmas": true,
+   "contains_newyear": false
+  },
+  {
+   "horizon": "+3",
+   "start": "2026-12-28",
+   "end": "2027-01-03",
+   "contains_xmas": false,
+   "contains_newyear": true
+  },
+  {
+   "horizon": "+4",
+   "start": "2027-01-04",
+   "end": "2027-01-10",
+   "contains_xmas": false,
+   "contains_newyear": false
+  }
+ ],
+ "Q12_level": {
+  "equal_5win_7_10_14_21_28": 65.1857,
+  "short_7_10_14": 64.7619,
+  "long_14_21_28": 65.119,
+  "wide_7_14_28_56": 65.2098
+ },
+ "Q12_death_level": {
+  "equal_5win_7_10_14_21_28": 37.9848,
+  "short_7_10_14": 38.5381,
+  "long_14_21_28": 37.6746,
+  "wide_7_14_28_56": 37.4688
+ }
+}
