@@ -1,0 +1,401 @@
+{
+ "forecast_date": "2026-12-15",
+ "cutoff": "2026-12-15",
+ "anchor_date": "2026-12-12",
+ "anchor_cases": 13210,
+ "anchor_deaths": 6598,
+ "horizons": [
+  "2026-12-20",
+  "2026-12-27",
+  "2027-01-03",
+  "2027-01-10"
+ ],
+ "days_from_anchor": [
+  8,
+  15,
+  22,
+  29
+ ],
+ "window_days": [
+  8,
+  7,
+  7,
+  7
+ ],
+ "n_paths": 200000,
+ "seed": 20261215,
+ "csv": "/home/user/Ebola-Forecast-Claude-Numbers-Full/forecasts/numbers/2026-12-15_full.csv",
+ "estimate": {
+  "L0_cases_per_day": 64.65912,
+  "L0_x7": 452.614,
+  "L0_x8": 517.273,
+  "r_fit": -0.002893,
+  "r0": -0.001012,
+  "weekly_growth_factor": 0.99294,
+  "rho_beta_fit_raw": 0.023118,
+  "rho_beta_fit_capped": 0.023118,
+  "rho_beta": 0.008091,
+  "rho_slopes": {
+   "4": 0.04737,
+   "6": 0.03802,
+   "8": 0.01751,
+   "10": 0.01794,
+   "12": 0.01729,
+   "14": 0.01421
+  },
+  "rho0": 0.57571,
+  "rho_window_blend": 0.57901,
+  "rho_fitted_blend": 0.57075,
+  "rho_fitted_levels": {
+   "8": 0.57608,
+   "10": 0.57597,
+   "12": 0.57407,
+   "14": 0.56715,
+   "16": 0.5605
+  },
+  "rho_window_midpoints_days": [
+   4.0,
+   11.5,
+   18.5,
+   25.5
+  ],
+  "rho_central_path_by_horizon": [
+   0.57812,
+   0.58153,
+   0.58374,
+   0.58529
+  ],
+  "rho0_x_L0_x7": 260.573,
+  "level_windows": {
+   "7": {
+    "raw": 64.57143,
+    "recentred": 64.34301,
+    "weight": 0.2
+   },
+   "10": {
+    "raw": 66.0,
+    "recentred": 65.66673,
+    "weight": 0.2
+   },
+   "14": {
+    "raw": 63.71429,
+    "recentred": 63.26432,
+    "weight": 0.2
+   },
+   "21": {
+    "raw": 66.14286,
+    "recentred": 65.44341,
+    "weight": 0.2
+   },
+   "28": {
+    "raw": 65.5,
+    "recentred": 64.57811,
+    "weight": 0.2
+   }
+  },
+  "rho_windows": {
+   "7": {
+    "raw": 0.5885,
+    "recentred": 0.59088,
+    "weight": 0.15
+   },
+   "14": {
+    "raw": 0.60762,
+    "recentred": 0.61256,
+    "weight": 0.2
+   },
+   "28": {
+    "raw": 0.56161,
+    "recentred": 0.57078,
+    "weight": 0.35
+   },
+   "56": {
+    "raw": 0.54248,
+    "recentred": 0.56032,
+    "weight": 0.3
+   }
+  },
+  "growth_fits": {
+   "10": -0.019664,
+   "14": 0.005451,
+   "21": -0.004752,
+   "28": -0.001471,
+   "42": -0.000346,
+   "56": -0.002493
+  },
+  "weekday_cases": {
+   "0": 0.9987,
+   "1": 1.012,
+   "2": 1.0202,
+   "3": 0.9886,
+   "4": 0.9741,
+   "5": 0.9867,
+   "6": 1.0198
+  },
+  "weekday_deaths": {
+   "0": 1.0067,
+   "1": 1.0175,
+   "2": 1.02,
+   "3": 1.0123,
+   "4": 0.9823,
+   "5": 0.9832,
+   "6": 0.978
+  }
+ },
+ "medians": {
+  "new_cases": [
+   514,
+   436,
+   446,
+   458
+  ],
+  "new_deaths": [
+   297,
+   255,
+   261,
+   266
+  ],
+  "cum_cases": [
+   13724,
+   14166,
+   14621,
+   15087
+  ],
+  "cum_deaths": [
+   6895,
+   7154,
+   7420,
+   7691
+  ]
+ },
+ "means": {
+  "new_cases": [
+   523.5,
+   450.3,
+   467.1,
+   485.0
+  ],
+  "new_deaths": [
+   303.5,
+   264.2,
+   273.3,
+   283.1
+  ]
+ },
+ "weekly_equivalent_medians": {
+  "new_cases_per_7d": [
+   449.8,
+   436.0,
+   446.0,
+   458.0
+  ],
+  "new_deaths_per_7d": [
+   259.9,
+   255.0,
+   261.0,
+   266.0
+  ]
+ },
+ "widths_pct_of_median": {
+  "cases_50": [
+   20.4,
+   30.3,
+   36.5,
+   39.5
+  ],
+  "cases_90": [
+   53.1,
+   80.0,
+   98.7,
+   110.3
+  ],
+  "deaths_50": [
+   22.9,
+   31.8,
+   37.5,
+   41.4
+  ],
+  "deaths_90": [
+   58.9,
+   83.5,
+   101.5,
+   114.7
+  ]
+ },
+ "holiday_windows": {
+  "+1": false,
+  "+2": true,
+  "+3": true,
+  "+4": false
+ },
+ "spearman_new_cases": {
+  "1_1": 1.0,
+  "1_2": 0.3502,
+  "1_3": 0.3886,
+  "1_4": 0.41,
+  "2_1": 0.3502,
+  "2_2": 1.0,
+  "2_3": 0.4316,
+  "2_4": 0.5624,
+  "3_1": 0.3886,
+  "3_2": 0.4316,
+  "3_3": 1.0,
+  "3_4": 0.5813,
+  "4_1": 0.41,
+  "4_2": 0.5624,
+  "4_3": 0.5813,
+  "4_4": 1.0
+ },
+ "spearman_cases_deaths_within_window": {
+  "1": 0.8046,
+  "2": 0.8445,
+  "3": 0.8765,
+  "4": 0.9007
+ },
+ "probabilities": {
+  "P_plus1_8d_cases_below_naive_517": 0.5113,
+  "P_plus1_8d_deaths_below_naive_304": 0.5499,
+  "P_plus2_xmas_week_cases_below_400": 0.3464,
+  "P_plus4_week_cases_below_400": 0.318,
+  "P_plus4_week_cases_above_520": 0.328,
+  "P_plus4_week_deaths_below_241(2026-12-01_median)": 0.3672,
+  "P_plus4_week_deaths_above_300": 0.3444,
+  "P_cum_cases_plus4_above_14500": 0.9717,
+  "P_cum_cases_plus4_above_15000": 0.6038,
+  "P_cum_deaths_plus4_above_7500": 0.8385,
+  "P_cum_deaths_plus4_above_8000": 0.1112,
+  "P_4wk_total_cases_below_1700": 0.2902
+ },
+ "PARAMS": {
+  "LEVEL_WEIGHTS": {
+   "7": 0.2,
+   "10": 0.2,
+   "14": 0.2,
+   "21": 0.2,
+   "28": 0.2
+  },
+  "GROWTH_WEIGHTS": {
+   "10": 0.1,
+   "14": 0.15,
+   "21": 0.2,
+   "28": 0.25,
+   "42": 0.15,
+   "56": 0.15
+  },
+  "GROWTH_DROP_MAX_INFLUENCE": false,
+  "GROWTH_PERSISTENCE_WEIGHT": 0.65,
+  "DAMP": 0.85,
+  "RHO_WEIGHTS": {
+   "7": 0.15,
+   "14": 0.2,
+   "28": 0.35,
+   "56": 0.3
+  },
+  "RHO_RECENTRE": true,
+  "RHO_FIT_BLEND": 0.4,
+  "RHO_FIT_MIN_WEEKS": 18,
+  "RHO_FIT_WEIGHTS": {
+   "8": 0.2,
+   "10": 0.2,
+   "12": 0.2,
+   "14": 0.2,
+   "16": 0.2
+  },
+  "RHO_SLOPE_WEIGHTS": {
+   "4": 0.1,
+   "6": 0.15,
+   "8": 0.2,
+   "10": 0.2,
+   "12": 0.2,
+   "14": 0.15
+  },
+  "RHO_PERSISTENCE_WEIGHT": 0.65,
+  "RHO_DAMP": 0.7,
+  "RHO_BETA": null,
+  "RHO_BETA_CAP": 0.03,
+  "RHO_LEVEL_LOGSD": 0.03,
+  "RHO_SLOPE_SD": 0.03,
+  "RHO_EPS_SD": 0.02,
+  "RHO_CLIP": [
+   0.25,
+   0.75
+  ],
+  "DEATH_LAG_DAYS": 0,
+  "DEATH_CASE_NOISE_SHARE": 0.85,
+  "WEEKDAY_SHRINK": 0.25,
+  "LEVEL_LOGSD": 0.062,
+  "GROWTH_SD": 0.0146,
+  "GROWTH_DF": 4,
+  "RW_SD": 0.0123,
+  "REGIME_SHIFT_SD": 0.042,
+  "WIN_SHOCK_SD": 0.075,
+  "K_DAY_CASES": 34.0,
+  "K_DAY_DEATHS": 37.0,
+  "MISS_PROB": 0.05,
+  "MISS_TWO_DAY_SHARE": 0.25,
+  "MISS_PROB_HOLIDAY": 0.09,
+  "WIN_SHOCK_SD_HOLIDAY": 0.095,
+  "HOLIDAY_DEFER_MEAN": 0.02,
+  "HOLIDAY_DEFER_SD": 0.055,
+  "HOLIDAY_DEFER_CLIP": [
+   -0.08,
+   0.22
+  ],
+  "DEATH_ONLY_MISS_PROB": 0.01,
+  "DUMP_HAZARD": 0.003,
+  "DUMP_MEDIAN": 250.0,
+  "DUMP_LOGSD": 0.55,
+  "DUMP_DEATH_SHARE": 0.6,
+  "DIP_REBOUND_ADJ": 1.0
+ },
+ "holiday_free_counterfactual": {
+  "new_cases_median": [
+   514,
+   449,
+   447,
+   446
+  ],
+  "new_deaths_median": [
+   297,
+   261,
+   261,
+   261
+  ],
+  "new_cases_weekly_equiv": [
+   449.8,
+   449.0,
+   447.0,
+   446.0
+  ],
+  "new_deaths_weekly_equiv": [
+   259.9,
+   261.0,
+   261.0,
+   261.0
+  ],
+  "cum_cases_median": [
+   13724,
+   14179,
+   14632,
+   15085
+  ],
+  "cum_deaths_median": [
+   6895,
+   7160,
+   7425,
+   7691
+  ],
+  "cases_50pct_width_pct": [
+   20.6,
+   27.4,
+   33.3,
+   38.8
+  ],
+  "deaths_50pct_width_pct": [
+   22.9,
+   29.9,
+   35.2,
+   41.0
+  ]
+ }
+}
