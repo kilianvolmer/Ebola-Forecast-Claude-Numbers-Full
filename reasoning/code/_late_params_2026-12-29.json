@@ -1,0 +1,840 @@
+{
+ "generated_by": "reasoning/code/late_reporting_nowcast_2026-12-29.py",
+ "forecast_date": "2026-12-29",
+ "info_cutoff": "2026-12-29T01:14Z",
+ "seed": 20261229,
+ "n_draws": 400000,
+ "denominator": "eventually-reported cohort (NO w_never factor)",
+ "frame": {
+  "anchor_date": "2026-12-25",
+  "anchor_cases": 14001,
+  "anchor_deaths": 7066,
+  "current_week_ending": "2026-12-27",
+  "cohort_start": "2026-12-21",
+  "n_flow_obs": 5,
+  "horizons": {
+   "0": "2026-12-27",
+   "1": "2027-01-03",
+   "2": "2027-01-10",
+   "3": "2027-01-17",
+   "4": "2027-01-24"
+  }
+ },
+ "horizons": {
+  "+1": "2027-01-03",
+  "+2": "2027-01-10",
+  "+3": "2027-01-17",
+  "+4": "2027-01-24"
+ },
+ "params": {
+  "cases": {
+   "mu1_med": 8.2,
+   "mu1_lo90": 6.1,
+   "mu1_hi90": 12.8,
+   "c1": 0.65,
+   "mu2_med": 24.0,
+   "mu2_lo90": 15.0,
+   "mu2_hi90": 36.0,
+   "c2": 0.5,
+   "w_slow_mean": 0.209,
+   "w_slow_sd": 0.115
+  },
+  "deaths": {
+   "mu1_med": 5.9,
+   "mu1_lo90": 4.4,
+   "mu1_hi90": 9.2,
+   "c1": 0.7,
+   "mu2_med": 20.5,
+   "mu2_lo90": 13.0,
+   "mu2_hi90": 31.5,
+   "c2": 0.55,
+   "w_slow_mean": 0.484,
+   "w_slow_sd": 0.162
+  }
+ },
+ "wslow_decomposition": {
+  "structural": {
+   "cases": 0.172,
+   "deaths": 0.448
+  },
+  "access": {
+   "share": 0.1,
+   "overlap": 0.5,
+   "credibility": 0.5,
+   "delta": 0.025
+  },
+  "cfu": {
+   "base": 0.816,
+   "now": 0.786,
+   "drop": 0.03,
+   "passthrough": 0.25,
+   "credibility": 0.6,
+   "delta": 0.004,
+   "source": "ECDC dated updates 10 Dec / 23 Dec 2026"
+  },
+  "dc": {
+   "anomaly_share": 0.0747,
+   "passthrough": 0.2,
+   "split_cases": 0.55,
+   "split_deaths": 0.45,
+   "delta_cases": 0.008,
+   "delta_deaths": 0.007
+  },
+  "total": {
+   "cases": 0.209,
+   "deaths": 0.484
+  }
+ },
+ "mu1": {
+  "base": {
+   "cases": 8.2,
+   "deaths": 5.9
+  },
+  "readings": [
+   0.842,
+   0.767,
+   0.748
+  ],
+  "ratio": 0.7857,
+  "weight": 0.4,
+  "floor": 1.0,
+  "multiplier": 1.0,
+  "unfloored": 0.9143,
+  "floor_binds": true,
+  "clean_baseline_mean": 1.058,
+  "most_adverse_window": 0.748
+ },
+ "r": {
+  "med": 0.95,
+  "lo90": 0.85,
+  "hi90": 1.05,
+  "shared": true,
+  "case_led": true
+ },
+ "availability": {
+  "p_cut": {
+   "6": 1.0
+  },
+  "observed": true,
+  "closing_sitrep": "N227 dated 2026-12-27",
+  "lag_lo": 0.5,
+  "lag_hi": 2.0
+ },
+ "holiday": {
+  "cohort_week_max": 0.5,
+  "catchup_max": 0.75,
+  "catchup_weeks": [
+   1
+  ]
+ },
+ "weekend_rule": {
+  "shrink": 0.9,
+  "sat": {
+   "cases": 0.948,
+   "deaths": 1.01
+  },
+  "sun": {
+   "cases": 1.04,
+   "deaths": 1.029
+  },
+  "used": false,
+  "note": "cohort week is 7/7 observed; factors enter nothing"
+ },
+ "second_route": {
+  "sat": {
+   "cases": 47,
+   "deaths": 34
+  },
+  "sun": {
+   "cases": 59,
+   "deaths": 26
+  }
+ },
+ "cohort_flow": {
+  "cases": {
+   "observed_csv": 292,
+   "observed_days_csv": 5,
+   "obs_end": "2026-12-25",
+   "left_bound": "2026-12-20",
+   "second_route_sat": 47,
+   "second_route_sun": 59,
+   "completed": 398,
+   "completion_method": "dual route, 7/7 observed"
+  },
+  "deaths": {
+   "observed_csv": 187,
+   "observed_days_csv": 5,
+   "obs_end": "2026-12-25",
+   "left_bound": "2026-12-20",
+   "second_route_sat": 34,
+   "second_route_sun": 26,
+   "completed": 247,
+   "completion_method": "dual route, 7/7 observed"
+  }
+ },
+ "implied_counts": {
+  "cases": {
+   "observed_csv": 292,
+   "second_route_sat": 47,
+   "second_route_sun": 59,
+   "completed_week": 398,
+   "M": 1.0962,
+   "N": 363.1,
+   "on_time": 24.6,
+   "late": {
+    "+1": 147.8,
+    "+2": 107.1,
+    "+3": 41.6,
+    "+4": 20.2
+   },
+   "very_late": 21.8
+  },
+  "deaths": {
+   "observed_csv": 187,
+   "second_route_sat": 34,
+   "second_route_sun": 26,
+   "completed_week": 247,
+   "M": 1.1056,
+   "N": 223.4,
+   "on_time": 18.7,
+   "late": {
+    "+1": 81.0,
+    "+2": 54.2,
+    "+3": 30.5,
+    "+4": 18.8
+   },
+   "very_late": 20.2
+  }
+ },
+ "legacy_basis": {
+  "cases": {
+   "w_never": 0.45,
+   "unreported": 0.963,
+   "still4": 0.48,
+   "late": {
+    "+1": 0.223,
+    "+2": 0.161,
+    "+3": 0.062,
+    "+4": 0.029
+   },
+   "true_cohort": 660.0
+  },
+  "deaths": {
+   "w_never": 0.28,
+   "unreported": 0.942,
+   "still4": 0.34,
+   "late": {
+    "+1": 0.261,
+    "+2": 0.173,
+    "+3": 0.093,
+    "+4": 0.055
+   },
+   "true_cohort": 310.0
+  }
+ },
+ "wnever_source": {
+  "file": "2026-12-29_full.csv",
+  "md5": "63536833437f29946483f5694a311868",
+  "values": {
+   "cases": {
+    "mean": 0.45,
+    "sd": 0.0911854103343465,
+    "raw_sd": 0.0911854103343465,
+    "anchor": "2026-12-25",
+    "stale_days": 0,
+    "inflation": 1.0
+   },
+   "deaths": {
+    "mean": 0.28,
+    "sd": 0.09756838905775077,
+    "raw_sd": 0.09756838905775077,
+    "anchor": "2026-12-25",
+    "stale_days": 0,
+    "inflation": 1.0
+   }
+  }
+ },
+ "sensitivity": {
+  "headline": {
+   "r=0.85": {
+    "cases": {
+     "unrep": 0.9313,
+     "late1": 0.4058,
+     "still4": 0.0539
+    },
+    "deaths": {
+     "unrep": 0.9164,
+     "late1": 0.3631,
+     "still4": 0.0836
+    }
+   },
+   "r=0.95 (published)": {
+    "cases": {
+     "unrep": 0.9336,
+     "late1": 0.4044,
+     "still4": 0.0542
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.3628,
+     "still4": 0.0842
+    }
+   },
+   "r=1.05": {
+    "cases": {
+     "unrep": 0.9356,
+     "late1": 0.4031,
+     "still4": 0.0545
+    },
+    "deaths": {
+     "unrep": 0.9214,
+     "late1": 0.3626,
+     "still4": 0.0846
+    }
+   },
+   "cut day 6 (published, OBSERVED)": {
+    "cases": {
+     "unrep": 0.9335,
+     "late1": 0.4045,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.3629,
+     "still4": 0.0842
+    }
+   },
+   "cut day 5 (counterfactual: no Sunday report)": {
+    "cases": {
+     "unrep": 0.9644,
+     "late1": 0.4357,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.9533,
+     "late1": 0.3977,
+     "still4": 0.0842
+    }
+   },
+   "2026-12-22's 0.98/0.02 bet": {
+    "cases": {
+     "unrep": 0.9342,
+     "late1": 0.405,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.9198,
+     "late1": 0.3635,
+     "still4": 0.0843
+    }
+   },
+   "cohort-week holiday term OFF": {
+    "cases": {
+     "unrep": 0.9241,
+     "late1": 0.3951,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.9089,
+     "late1": 0.3528,
+     "still4": 0.0842
+    }
+   },
+   "cohort-week holiday U(0,1.0)": {
+    "cases": {
+     "unrep": 0.9423,
+     "late1": 0.4127,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.9287,
+     "late1": 0.372,
+     "still4": 0.0843
+    }
+   },
+   "New Year term OFF": {
+    "cases": {
+     "unrep": 0.9335,
+     "late1": 0.4263,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.3802,
+     "still4": 0.0842
+    }
+   },
+   "New Year term U(0,1.5)": {
+    "cases": {
+     "unrep": 0.9335,
+     "late1": 0.3812,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.3443,
+     "still4": 0.0843
+    }
+   },
+   "2026-12-22 holiday scoping (+1 and +2, 1.0 d)": {
+    "cases": {
+     "unrep": 0.9335,
+     "late1": 0.3969,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.3569,
+     "still4": 0.0843
+    }
+   }
+  },
+  "mu1": {
+   "w=0 (no gauge move)": {
+    "multiplier": 1.0,
+    "cases": {
+     "unrep": 0.9336,
+     "late1": 0.4047,
+     "still4": 0.0541
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.363,
+     "still4": 0.084
+    }
+   },
+   "published: floor 1.00": {
+    "multiplier": 1.0,
+    "cases": {
+     "unrep": 0.9336,
+     "late1": 0.4047,
+     "still4": 0.0541
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.363,
+     "still4": 0.084
+    }
+   },
+   "floor OFF (gauge at weight 0.40)": {
+    "multiplier": 0.9143,
+    "cases": {
+     "unrep": 0.923,
+     "late1": 0.4321,
+     "still4": 0.0511
+    },
+    "deaths": {
+     "unrep": 0.9095,
+     "late1": 0.3734,
+     "still4": 0.0836
+    }
+   },
+   "gauge at FULL weight": {
+    "multiplier": 0.7857,
+    "cases": {
+     "unrep": 0.9022,
+     "late1": 0.4734,
+     "still4": 0.0483
+    },
+    "deaths": {
+     "unrep": 0.892,
+     "late1": 0.3854,
+     "still4": 0.0832
+    }
+   },
+   "most adverse single window, full weight": {
+    "multiplier": 0.748,
+    "cases": {
+     "unrep": 0.8946,
+     "late1": 0.4849,
+     "still4": 0.0478
+    },
+    "deaths": {
+     "unrep": 0.8857,
+     "late1": 0.3878,
+     "still4": 0.0832
+    }
+   },
+   "clean baselines at 0.40 weight": {
+    "multiplier": 1.0232,
+    "cases": {
+     "unrep": 0.9361,
+     "late1": 0.3973,
+     "still4": 0.055
+    },
+    "deaths": {
+     "unrep": 0.9214,
+     "late1": 0.3601,
+     "still4": 0.0842
+    }
+   },
+   "clean baselines at full weight": {
+    "multiplier": 1.058,
+    "cases": {
+     "unrep": 0.9396,
+     "late1": 0.3863,
+     "still4": 0.0566
+    },
+    "deaths": {
+     "unrep": 0.9246,
+     "late1": 0.3556,
+     "still4": 0.0844
+    }
+   }
+  },
+  "cfu": {
+   "passthrough=0.0": {
+    "increment": 0.0,
+    "cases": {
+     "unrep": 0.9331,
+     "late1": 0.4064,
+     "still4": 0.053
+    },
+    "deaths": {
+     "unrep": 0.9185,
+     "late1": 0.3649,
+     "still4": 0.0833
+    }
+   },
+   "passthrough=0.1": {
+    "increment": 0.0018,
+    "cases": {
+     "unrep": 0.9334,
+     "late1": 0.4056,
+     "still4": 0.0535
+    },
+    "deaths": {
+     "unrep": 0.9187,
+     "late1": 0.3641,
+     "still4": 0.0837
+    }
+   },
+   "passthrough=0.25": {
+    "increment": 0.0045,
+    "cases": {
+     "unrep": 0.9336,
+     "late1": 0.4044,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.9191,
+     "late1": 0.3626,
+     "still4": 0.0841
+    }
+   },
+   "passthrough=0.5": {
+    "increment": 0.009,
+    "cases": {
+     "unrep": 0.934,
+     "late1": 0.4024,
+     "still4": 0.0555
+    },
+    "deaths": {
+     "unrep": 0.9198,
+     "late1": 0.3607,
+     "still4": 0.0849
+    }
+   },
+   "passthrough=1.0": {
+    "increment": 0.018,
+    "cases": {
+     "unrep": 0.9348,
+     "late1": 0.3984,
+     "still4": 0.0581
+    },
+    "deaths": {
+     "unrep": 0.9212,
+     "late1": 0.3563,
+     "still4": 0.0867
+    }
+   }
+  },
+  "dc_split": {
+   "split_cases=0.0": {
+    "delta_cases": 0.0,
+    "delta_deaths": 0.0149,
+    "cases": {
+     "unrep": 0.9328,
+     "late1": 0.4083,
+     "still4": 0.0517
+    },
+    "deaths": {
+     "unrep": 0.9202,
+     "late1": 0.3593,
+     "still4": 0.0855
+    }
+   },
+   "split_cases=0.25": {
+    "delta_cases": 0.0037,
+    "delta_deaths": 0.0112,
+    "cases": {
+     "unrep": 0.9331,
+     "late1": 0.4066,
+     "still4": 0.0529
+    },
+    "deaths": {
+     "unrep": 0.9196,
+     "late1": 0.361,
+     "still4": 0.0847
+    }
+   },
+   "split_cases=0.55": {
+    "delta_cases": 0.0082,
+    "delta_deaths": 0.0067,
+    "cases": {
+     "unrep": 0.9336,
+     "late1": 0.4045,
+     "still4": 0.0541
+    },
+    "deaths": {
+     "unrep": 0.9191,
+     "late1": 0.363,
+     "still4": 0.0838
+    }
+   },
+   "split_cases=0.75": {
+    "delta_cases": 0.0112,
+    "delta_deaths": 0.0037,
+    "cases": {
+     "unrep": 0.9338,
+     "late1": 0.4033,
+     "still4": 0.055
+    },
+    "deaths": {
+     "unrep": 0.9186,
+     "late1": 0.3645,
+     "still4": 0.0835
+    }
+   },
+   "split_cases=1.0": {
+    "delta_cases": 0.0149,
+    "delta_deaths": 0.0,
+    "cases": {
+     "unrep": 0.9341,
+     "late1": 0.4017,
+     "still4": 0.0561
+    },
+    "deaths": {
+     "unrep": 0.9179,
+     "late1": 0.3661,
+     "still4": 0.0825
+    }
+   },
+   "anomaly absent (passthrough 0)": {
+    "delta_cases": 0.0,
+    "delta_deaths": 0.0,
+    "cases": {
+     "unrep": 0.9328,
+     "late1": 0.4083,
+     "still4": 0.0517
+    },
+    "deaths": {
+     "unrep": 0.9179,
+     "late1": 0.3661,
+     "still4": 0.0825
+    }
+   }
+  },
+  "access": {
+   "share=0.0": {
+    "increment": 0.0,
+    "cases": {
+     "unrep": 0.9314,
+     "late1": 0.4156,
+     "still4": 0.0469
+    },
+    "deaths": {
+     "unrep": 0.9152,
+     "late1": 0.3749,
+     "still4": 0.0791
+    }
+   },
+   "share=0.05": {
+    "increment": 0.0125,
+    "cases": {
+     "unrep": 0.9325,
+     "late1": 0.4099,
+     "still4": 0.0505
+    },
+    "deaths": {
+     "unrep": 0.917,
+     "late1": 0.369,
+     "still4": 0.0816
+    }
+   },
+   "share=0.1": {
+    "increment": 0.025,
+    "cases": {
+     "unrep": 0.9336,
+     "late1": 0.4047,
+     "still4": 0.0541
+    },
+    "deaths": {
+     "unrep": 0.919,
+     "late1": 0.363,
+     "still4": 0.084
+    }
+   },
+   "share=0.2": {
+    "increment": 0.05,
+    "cases": {
+     "unrep": 0.9356,
+     "late1": 0.3938,
+     "still4": 0.0612
+    },
+    "deaths": {
+     "unrep": 0.9228,
+     "late1": 0.3511,
+     "still4": 0.0889
+    }
+   },
+   "share=0.4": {
+    "increment": 0.1,
+    "cases": {
+     "unrep": 0.9398,
+     "late1": 0.3719,
+     "still4": 0.0754
+    },
+    "deaths": {
+     "unrep": 0.9305,
+     "late1": 0.327,
+     "still4": 0.0986
+    }
+   }
+  },
+  "attribution": {
+   "published (this run)": {
+    "cases": {
+     "unrep": 0.9335,
+     "late1": 0.4046,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.9189,
+     "late1": 0.363,
+     "still4": 0.084
+    }
+   },
+   "w_slow held at 2026-12-22": {
+    "cases": {
+     "unrep": 0.9334,
+     "late1": 0.4047,
+     "still4": 0.054
+    },
+    "deaths": {
+     "unrep": 0.9189,
+     "late1": 0.363,
+     "still4": 0.084
+    }
+   },
+   "mu1 band held at 2026-12-22": {
+    "cases": {
+     "unrep": 0.9334,
+     "late1": 0.4051,
+     "still4": 0.0537
+    },
+    "deaths": {
+     "unrep": 0.9188,
+     "late1": 0.3638,
+     "still4": 0.0839
+    }
+   },
+   "2026-12-22 cut bet + its holiday scoping": {
+    "cases": {
+     "unrep": 0.9247,
+     "late1": 0.3882,
+     "still4": 0.0543
+    },
+    "deaths": {
+     "unrep": 0.9096,
+     "late1": 0.3475,
+     "still4": 0.084
+    }
+   },
+   "ALL 2026-12-22 parameters": {
+    "cases": {
+     "unrep": 0.9246,
+     "late1": 0.389,
+     "still4": 0.0538
+    },
+    "deaths": {
+     "unrep": 0.9093,
+     "late1": 0.3486,
+     "still4": 0.084
+    }
+   }
+  }
+ },
+ "evidence_md5": {
+  "daily": "8d179eeae79d406deffbe56e24a7cd24",
+  "metadata": "5de2635465ae44a2e89ad1336a2a91b1",
+  "outdated": "dd45f6e23c75a11f8d14a99c2ed8f27a"
+ },
+ "published": {
+  "cases": {
+   "unreported_this_week": 0.9334756184744359,
+   "late": {
+    "+1": 0.404555533985394,
+    "+2": 0.2922891135181003,
+    "+3": 0.11279106192152,
+    "+4": 0.0524415968102207
+   },
+   "still": {
+    "+1": 0.5269891932714452,
+    "+2": 0.22795779806094846,
+    "+3": 0.10962498826975908,
+    "+4": 0.05417530035194179
+   },
+   "C_medians": [
+    0.066524381525564,
+    0.4730108067285547,
+    0.7720422019390516,
+    0.8903750117302409,
+    0.9458246996480582
+   ],
+   "q": [
+    0.06765777096264317,
+    0.40709533314472546,
+    0.29487886740366714,
+    0.11465139979892514,
+    0.05560525865833876,
+    0.029842014641645043,
+    0.01576303488957631,
+    0.007876985199914865
+   ]
+  },
+  "deaths": {
+   "unreported_this_week": 0.919016938651519,
+   "late": {
+    "+1": 0.3628712088070538,
+    "+2": 0.2404974319338876,
+    "+3": 0.12910705802361822,
+    "+4": 0.07670054907208956
+   },
+   "still": {
+    "+1": 0.5532707412274707,
+    "+2": 0.2995778426349542,
+    "+3": 0.1639165782395025,
+    "+4": 0.0839542062210979
+   },
+   "C_medians": [
+    0.08098306134848099,
+    0.4467292587725293,
+    0.7004221573650458,
+    0.8360834217604975,
+    0.9160457937789022
+   ],
+   "q": [
+    0.08376361746643009,
+    0.3623547285117399,
+    0.24261034970749767,
+    0.13658146579110986,
+    0.08418338849131257,
+    0.04687906238000228,
+    0.0237465220705525,
+    0.011204653881993765
+   ]
+  }
+ },
+ "csv_md5": "1d3bfe6e905db5da4f16d7c6221db81f"
+}
